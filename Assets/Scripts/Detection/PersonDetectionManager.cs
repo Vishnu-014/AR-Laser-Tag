@@ -25,6 +25,9 @@ public sealed class PersonDetectionManager : MonoBehaviour
     [SerializeField, Range(1, 50)] private int maxDetections = 20;
     [SerializeField] private bool preferGpu = true;
 
+    [Header("Overlay camera")]
+    [SerializeField] private Camera arCamera;
+
     [Header("Diagnostics")]
     [SerializeField] private bool showDetectionOverlay = true;
     [SerializeField] private bool showDiagnostics = true;
@@ -44,6 +47,10 @@ public sealed class PersonDetectionManager : MonoBehaviour
     private float lastInferenceCompletedAt;
     private string runtimeStatus = "Waiting for model";
     private string backendName = "Not initialized";
+    private float modelLoadMs;
+    private float workerCreateMs;
+    private float inputTensorCreateMs;
+    private float initializationTotalMs;
     private readonly List<PersonDetection> detections = new List<PersonDetection>(20);
 
     public int FramesReceived { get; private set; }
@@ -75,6 +82,12 @@ public sealed class PersonDetectionManager : MonoBehaviour
 
     private void Awake()
     {
+        if (arCamera == null)
+            arCamera = GetComponent<Camera>();
+
+        if (arCamera == null)
+            arCamera = Camera.main;
+
         if (frameProvider == null)
             frameProvider = FindAnyObjectByType<CameraFrameProvider>();
     }
@@ -120,13 +133,18 @@ public sealed class PersonDetectionManager : MonoBehaviour
             return;
         }
 
+        var initializationWatch = System.Diagnostics.Stopwatch.StartNew();
         try
         {
+            var phaseWatch = System.Diagnostics.Stopwatch.StartNew();
             Model runtimeModel = ModelLoader.Load(modelAsset);
+            modelLoadMs = (float)phaseWatch.Elapsed.TotalMilliseconds;
+
             BackendType backend = preferGpu && SystemInfo.supportsComputeShaders
                 ? BackendType.GPUCompute
                 : BackendType.CPU;
 
+            phaseWatch.Restart();
             try
             {
                 worker = new Worker(runtimeModel, backend);
@@ -137,9 +155,13 @@ public sealed class PersonDetectionManager : MonoBehaviour
                 worker = new Worker(runtimeModel, BackendType.CPU);
                 backend = BackendType.CPU;
             }
+            workerCreateMs = (float)phaseWatch.Elapsed.TotalMilliseconds;
 
             backendName = backend.ToString();
+            phaseWatch.Restart();
             inputTensor = new Tensor<float>(new TensorShape(1, 3, InputSize, InputSize));
+            inputTensorCreateMs = (float)phaseWatch.Elapsed.TotalMilliseconds;
+            initializationTotalMs = (float)initializationWatch.Elapsed.TotalMilliseconds;
             runtimeStatus = "Model ready — waiting for camera frames";
             Debug.Log($"[PersonDetectionManager] Model loaded. Backend: {backendName}", this);
         }
@@ -324,11 +346,19 @@ public sealed class PersonDetectionManager : MonoBehaviour
             {
                 PersonDetection detection = detections[i];
                 Rect box = detection.NormalizedBox;
+                // Model boxes use normalized image coordinates with an origin at
+                // the top-left. IMGUI also uses a top-left origin. Map into the
+                // AR camera viewport rather than the full display, and do not
+                // invert Y a second time.
+                Rect cameraRect = arCamera != null
+                    ? arCamera.pixelRect
+                    : new Rect(0f, 0f, Screen.width, Screen.height);
+                float guiTop = Screen.height - cameraRect.yMax;
                 Rect screenRect = new Rect(
-                    box.xMin * Screen.width,
-                    (1f - box.yMax) * Screen.height,
-                    box.width * Screen.width,
-                    box.height * Screen.height);
+                    cameraRect.xMin + box.xMin * cameraRect.width,
+                    guiTop + box.yMin * cameraRect.height,
+                    box.width * cameraRect.width,
+                    box.height * cameraRect.height);
 
                 GUI.Box(screenRect, $"PERSON {detection.Confidence:0.00}");
             }
@@ -349,7 +379,8 @@ public sealed class PersonDetectionManager : MonoBehaviour
                 $"Camera acquired: {(frameProvider != null ? frameProvider.AcquiredFrameCount : 0)} | Unavailable: {(frameProvider != null ? frameProvider.UnavailableFrameCount : 0)}\n" +
                 $"Conversion failures: {(frameProvider != null ? frameProvider.ConversionFailureCount : 0)}\n" +
                 $"People: {detections.Count} | Skipped: {SkippedFrames}\n" +
-                $"Inference: {LastInferenceMs:0.0} ms | {InferenceFps:0.0} FPS");
+                $"Inference: {LastInferenceMs:0.0} ms | {InferenceFps:0.0} FPS\n" +
+                $"Init ms: model {modelLoadMs:0} | worker {workerCreateMs:0} | tensor {inputTensorCreateMs:0} | total {initializationTotalMs:0}");
         }
     }
 
