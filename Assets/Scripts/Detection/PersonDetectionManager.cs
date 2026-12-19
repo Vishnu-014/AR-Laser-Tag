@@ -76,13 +76,13 @@ public sealed class PersonDetectionManager : MonoBehaviour
     private void Awake()
     {
         if (frameProvider == null)
-            frameProvider = FindFirstObjectByType<CameraFrameProvider>();
+            frameProvider = FindAnyObjectByType<CameraFrameProvider>();
     }
 
     private void OnEnable()
     {
         if (frameProvider == null)
-            frameProvider = FindFirstObjectByType<CameraFrameProvider>();
+            frameProvider = FindAnyObjectByType<CameraFrameProvider>();
 
         if (frameProvider != null)
             frameProvider.FrameImageCaptured += OnFrameImageCaptured;
