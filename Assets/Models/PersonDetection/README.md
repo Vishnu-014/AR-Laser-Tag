@@ -25,14 +25,14 @@ Do not commit the downloaded binary unless the repository owner has decided how 
 
 ## Current runtime contract
 
-The code expects a square RGB24 camera texture and stretches the acquired frame to 640x640, matching the model card's preprocessing. It normalizes RGB values to [0,1] through Sentis texture-to-tensor conversion. The detector selects class index 2 (person), filters by confidence, and applies IoU non-maximum suppression.
+`CameraFrameProvider` converts the ARCore CPU image to RGB24, rotates it into display orientation (`DisplayFrameMapper`) and stretches the whole rotated frame to 640x640, matching the model card's preprocessing. RGB values are normalized to [0,1] in planar CHW layout and uploaded as the input tensor directly (no `TextureConverter`). Returned boxes are mapped through the visible (centre-cropped) screen region into viewport-normalized coordinates. The detector selects class index 2 (person), filters by confidence, and applies IoU non-maximum suppression.
 
 ## Known validation gates
 
 - Confirm Sentis 2.6.1 imports this exact ONNX graph without unsupported operators.
 - Confirm the imported input/output names, shapes and dtypes in Unity.
-- Confirm TextureConverter.ToTensor produces the expected RGB channel order and [0,1] range on the installed package.
-- Confirm XRCpuImage.ConvertAsync output orientation matches the AR camera background on portrait and landscape devices. The initial GUI overlay is a debug overlay; exact viewport alignment remains a device verification task.
+- Confirm the on-screen detector-input preview shows people upright with correct colours in every screen orientation.
+- Confirm overlay boxes line up with people on portrait, landscape and upside-down orientations. The GUI overlay is a debug overlay; alignment remains a device verification task.
 - Measure GPUCompute and CPU backend stability and performance on target Android phones. GPUCompute is attempted first with CPU fallback, but model operator compatibility can differ by device.
 - Test one person, multiple people, partial occlusion, movement, backlighting and low light. Do not use detector output for player identity or hit validation until M4/M6.
 

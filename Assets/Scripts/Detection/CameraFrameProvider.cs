@@ -6,19 +6,30 @@ using Unity.Collections;
 
 /// <summary>
 /// Throttles AR camera CPU-image acquisition and asynchronously converts frames
-/// to a reusable RGB texture for on-device inference. The native CPU image is
-/// disposed immediately after the async conversion request is created.
+/// for on-device inference. The native CPU image is disposed immediately after
+/// the async conversion request is created.
+///
+/// ARCore CPU images are in SENSOR orientation (landscape), while the player
+/// sees a rotated, centre-cropped version of the same picture. This component
+/// rotates each frame into display orientation (see <see cref="DisplayFrameMapper"/>)
+/// and reports which part of that rotated image is actually visible, so
+/// detections can be mapped back onto the screen correctly.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class CameraFrameProvider : MonoBehaviour
 {
+    /// <summary>Side length of the square detector input.</summary>
+    public const int InputSize = 640;
+
     [Header("AR camera")]
     [SerializeField] private ARCameraManager cameraManager;
+    [Tooltip("Camera whose pixel rect the AR background fills. Defaults to the camera on the ARCameraManager, then Camera.main.")]
+    [SerializeField] private Camera viewportCamera;
 
     [Header("Capture")]
     [SerializeField, Min(1f)] private float targetCaptureFps = 2f;
-    [SerializeField, Range(160, 1280)] private int inferenceImageSize = 640;
-    [SerializeField] private bool mirrorY = true;
+    [Tooltip("Only enable if the frame preview shows people upside down in every orientation (rare rear sensors mounted at 270 degrees).")]
+    [SerializeField] private bool sensorOrientationIs270;
     [SerializeField] private bool logFrameAcquisition;
 
     [Header("Diagnostics")]
@@ -27,9 +38,10 @@ public sealed class CameraFrameProvider : MonoBehaviour
     private float nextCaptureTime;
     private bool conversionPending;
     private CameraFrameInfo pendingFrameInfo;
-    private Texture2D convertedTexture;
-    // Reuse the CPU pixel buffer to avoid allocating ~900 KB on every frame.
+    // Reused buffers: avoid per-frame allocations (~0.9 MB bytes, ~4.9 MB floats).
     private byte[] pixelBuffer;
+    private float[] inputBuffer;
+    private int[] columnScratch;
     private int conversionFailureCount;
 
     public int AcquiredFrameCount { get; private set; }
@@ -37,18 +49,33 @@ public sealed class CameraFrameProvider : MonoBehaviour
     public int ConversionFailureCount => conversionFailureCount;
     public int LastFrameWidth { get; private set; }
     public int LastFrameHeight { get; private set; }
+    public int LastRotationDegrees { get; private set; }
     public double LastCaptureTime { get; private set; }
     public bool IsConversionPending => conversionPending;
 
     public event Action<CameraFrameInfo> FrameMetadataCaptured;
-    public event Action<CameraFrameInfo, Texture2D> FrameImageCaptured;
+
+    /// <summary>
+    /// Raised with a planar CHW RGB float buffer (values 0..1, length
+    /// 3 * InputSize * InputSize) of the display-oriented camera image. The
+    /// buffer is REUSED for the next frame: copy it before returning.
+    /// </summary>
+    public event Action<CameraFrameInfo, float[]> FrameInputReady;
 
     public struct CameraFrameInfo
     {
         public int FrameNumber;
+        /// <summary>Source (sensor-orientation) image size.</summary>
         public int Width;
         public int Height;
         public double CaptureTime;
+        /// <summary>Clockwise rotation applied to reach display orientation.</summary>
+        public int RotationDegrees;
+        /// <summary>
+        /// Part of the rotated image that is visible on screen, in normalized
+        /// image coordinates (origin top-left).
+        /// </summary>
+        public Rect VisibleRegion;
     }
 
     private void Awake()
@@ -57,20 +84,9 @@ public sealed class CameraFrameProvider : MonoBehaviour
             cameraManager = FindAnyObjectByType<ARCameraManager>();
     }
 
-    private void OnEnable() { }
-
     private void Update()
     {
         TryAcquireLatestFrame();
-    }
-
-    private void OnDestroy()
-    {
-        if (convertedTexture != null)
-        {
-            Destroy(convertedTexture);
-            convertedTexture = null;
-        }
     }
 
     // Poll the AR camera manager at a controlled rate instead of relying only
@@ -100,32 +116,43 @@ public sealed class CameraFrameProvider : MonoBehaviour
             LastCaptureTime = Time.realtimeSinceStartupAsDouble;
             AcquiredFrameCount++;
 
+            int rotation = CurrentRotationDegrees();
+            DisplayFrameMapper.GetDisplaySize(image.width, image.height, rotation,
+                out int displayWidth, out int displayHeight);
+            Rect viewport = GetViewportPixelRect();
+            DisplayFrameMapper.ComputeVisibleRegion(displayWidth, displayHeight,
+                viewport.width / Mathf.Max(1f, viewport.height),
+                out float regionX, out float regionY, out float regionWidth, out float regionHeight);
+
+            LastRotationDegrees = rotation;
             pendingFrameInfo = new CameraFrameInfo
             {
                 FrameNumber = AcquiredFrameCount,
                 Width = image.width,
                 Height = image.height,
-                CaptureTime = LastCaptureTime
+                CaptureTime = LastCaptureTime,
+                RotationDegrees = rotation,
+                VisibleRegion = new Rect(regionX, regionY, regionWidth, regionHeight)
             };
 
             FrameMetadataCaptured?.Invoke(pendingFrameInfo);
 
-            // XRCpuImage does not upscale during conversion: output dimensions
-            // must fit inside the source image. Most ARCore streams are 4:3
-            // (for example 640x480), while the detector tensor is square.
-            // Convert at the source aspect ratio here; TextureConverter.ToTensor
-            // resizes this texture to the model's 640x640 input tensor.
-            var outputWidth = Mathf.Min(inferenceImageSize, image.width);
-            var outputHeight = Mathf.Min(inferenceImageSize, image.height);
+            // XRCpuImage cannot upscale: output must fit inside the source.
+            // Downscale large streams but KEEP the source aspect ratio, because
+            // the visible-region maths depends on it. The rotation and the
+            // stretch to the square model input happen in DisplayFrameMapper.
+            float scale = Mathf.Min(1f, InputSize / (float)Mathf.Max(image.width, image.height));
+            int outputWidth = Mathf.Max(1, Mathf.RoundToInt(image.width * scale));
+            int outputHeight = Mathf.Max(1, Mathf.RoundToInt(image.height * scale));
 
             var conversionParams = new XRCpuImage.ConversionParams
             {
                 inputRect = new RectInt(0, 0, image.width, image.height),
                 outputDimensions = new Vector2Int(outputWidth, outputHeight),
                 outputFormat = TextureFormat.RGB24,
-                transformation = mirrorY
-                    ? XRCpuImage.Transformation.MirrorY
-                    : XRCpuImage.Transformation.None
+                // Rows stay top-first so DisplayFrameMapper can treat the data
+                // as a normal y-down image.
+                transformation = XRCpuImage.Transformation.None
             };
 
             conversionPending = true;
@@ -143,7 +170,34 @@ public sealed class CameraFrameProvider : MonoBehaviour
         }
 
         if (logFrameAcquisition)
-            Debug.Log($"[CameraFrameProvider] Acquired frame {pendingFrameInfo.FrameNumber}: {pendingFrameInfo.Width}x{pendingFrameInfo.Height}", this);
+            Debug.Log($"[CameraFrameProvider] Acquired frame {pendingFrameInfo.FrameNumber}: {pendingFrameInfo.Width}x{pendingFrameInfo.Height}, rotate {pendingFrameInfo.RotationDegrees}", this);
+    }
+
+    private int CurrentRotationDegrees()
+    {
+        ScreenOrientation orientation = Screen.orientation;
+        if (orientation == ScreenOrientation.AutoRotation)
+            orientation = Screen.width >= Screen.height ? ScreenOrientation.LandscapeLeft : ScreenOrientation.Portrait;
+
+        bool portrait = orientation == ScreenOrientation.Portrait ||
+                        orientation == ScreenOrientation.PortraitUpsideDown;
+        bool flipped = orientation == ScreenOrientation.PortraitUpsideDown ||
+                       orientation == ScreenOrientation.LandscapeRight;
+
+        return DisplayFrameMapper.GetRotationDegrees(portrait, flipped, sensorOrientationIs270);
+    }
+
+    private Rect GetViewportPixelRect()
+    {
+        if (viewportCamera == null && cameraManager != null)
+            viewportCamera = cameraManager.GetComponent<Camera>();
+
+        if (viewportCamera == null)
+            viewportCamera = Camera.main;
+
+        return viewportCamera != null
+            ? viewportCamera.pixelRect
+            : new Rect(0f, 0f, Screen.width, Screen.height);
     }
 
     // The callback overload avoids polling AsyncConversion.status. Unity
@@ -166,8 +220,9 @@ public sealed class CameraFrameProvider : MonoBehaviour
                 return;
             }
 
-            int expectedBytes = conversionParams.outputDimensions.x *
-                                conversionParams.outputDimensions.y * 3;
+            int sizeX = conversionParams.outputDimensions.x;
+            int sizeY = conversionParams.outputDimensions.y;
+            int expectedBytes = sizeX * sizeY * 3;
             if (!data.IsCreated || data.Length < expectedBytes)
             {
                 conversionFailureCount++;
@@ -178,30 +233,18 @@ public sealed class CameraFrameProvider : MonoBehaviour
                 return;
             }
 
-            int sizeX = conversionParams.outputDimensions.x;
-            int sizeY = conversionParams.outputDimensions.y;
-            if (convertedTexture == null ||
-                convertedTexture.width != sizeX ||
-                convertedTexture.height != sizeY)
-            {
-                if (convertedTexture != null)
-                    Destroy(convertedTexture);
-
-                convertedTexture = new Texture2D(sizeX, sizeY, TextureFormat.RGB24, false, false)
-                {
-                    name = "AR Camera Inference Frame",
-                    filterMode = FilterMode.Bilinear,
-                    wrapMode = TextureWrapMode.Clamp
-                };
-            }
-
             if (pixelBuffer == null || pixelBuffer.Length != data.Length)
                 pixelBuffer = new byte[data.Length];
+            if (inputBuffer == null)
+                inputBuffer = new float[3 * InputSize * InputSize];
+            if (columnScratch == null)
+                columnScratch = new int[InputSize];
 
             data.CopyTo(pixelBuffer);
-            convertedTexture.LoadRawTextureData(pixelBuffer);
-            convertedTexture.Apply(false, false);
-            FrameImageCaptured?.Invoke(pendingFrameInfo, convertedTexture);
+            DisplayFrameMapper.RotateToChw(pixelBuffer, sizeX, sizeY,
+                pendingFrameInfo.RotationDegrees, InputSize, inputBuffer, columnScratch);
+
+            FrameInputReady?.Invoke(pendingFrameInfo, inputBuffer);
         }
         catch (Exception exception)
         {
@@ -220,14 +263,15 @@ public sealed class CameraFrameProvider : MonoBehaviour
             return;
 
         const float width = 300f;
-        const float height = 112f;
+        const float height = 128f;
         GUI.Box(new Rect(12f, 12f, width, height), "AR CAMERA");
         string managerState = cameraManager == null
             ? "ARCameraManager: MISSING"
             : cameraManager.enabled ? "ARCameraManager: enabled (polling)" : "ARCameraManager: disabled";
         GUI.Label(new Rect(24f, 38f, width - 24f, height - 38f),
             $"{managerState}\nFrames: {AcquiredFrameCount} | Unavailable: {UnavailableFrameCount}\n" +
-            $"Source: {LastFrameWidth} x {LastFrameHeight}\nConversion failures: {conversionFailureCount}");
+            $"Source: {LastFrameWidth} x {LastFrameHeight} | Rotate: {LastRotationDegrees}\n" +
+            $"Conversion failures: {conversionFailureCount}");
     }
 
     public void SetTargetCaptureFps(float fps)

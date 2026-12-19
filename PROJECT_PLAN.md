@@ -284,13 +284,22 @@ Acceptance:
 
 ## 6. Current task details
 
-### M2 defect follow-up — overlay alignment and startup profiling
+### M2 defect follow-up — overlay alignment and startup delay
 
-**Status:** IMPLEMENTED — Android verification required; startup root cause not yet fixed.
-- Corrected debug overlay mapping to use the AR camera pixel viewport and removed the extra vertical inversion between normalized top-left image coordinates and IMGUI coordinates.
-- Added separate timings for ONNX model load, worker creation, input tensor allocation and total initialization. These measurements are required to identify which synchronous startup phase causes the reported ~10-second delay.
-- The initialization path is still synchronous; do not mark the startup-delay defect fixed until device measurements identify the dominant phase and a follow-up change demonstrably removes the launch stall.
-- Multi-person overlay alignment must be re-tested in portrait and landscape on device. This change does not alter the model's documented stretch-to-square preprocessing, confidence threshold, NMS, CPU backend or capture rate.
+**Status:** IMPLEMENTED — Android device verification required (NOT RUN). Do not mark VERIFIED until the checks below are recorded.
+
+**Defect 1 — multi-person boxes mispositioned. Root cause:** ARCore CPU images are in *sensor* orientation (landscape), not display orientation, and the AR background is scale-to-fill centre-cropped on screen. The previous pipeline fed the unrotated image to the detector (people sideways in portrait) and then treated the returned normalized boxes as screen coordinates, ignoring both the 90° rotation and the crop. The earlier overlay-only change (pixel rect / Y inversion) could not fix this.
+- `DisplayFrameMapper` (new, engine-independent) rotates the frame into display orientation from `Screen.orientation` and computes the visible (cropped) region; `CameraFrameProvider` now converts with `Transformation.None` at the source aspect ratio, rotates, and raises `FrameInputReady` with a planar CHW RGB float buffer plus rotation and `VisibleRegion`. `TextureConverter` and the `mirrorY` / `inferenceImageSize` settings are no longer used.
+- `PersonDetectionManager` runs NMS in detector space, then maps boxes through the frame's visible region. **`PersonDetection.NormalizedBox` is now viewport-normalized (0..1 over the AR camera pixel rect, origin top-left).** Boxes fully outside the visible area are dropped; partially visible ones are clipped.
+- Assumption to verify: rear-camera sensor is upright in Unity `LandscapeLeft` (true for typical ARCore phones). If the on-screen *Detector input* preview shows people upside down, enable `Sensor Orientation Is 270` on `CameraFrameProvider`.
+- Known limitation, not changed: detections come from a frame captured ~1/capture-FPS plus inference latency earlier, so boxes lag fast movement.
+
+**Defect 2 — ~10 s startup delay. Findings:** `ModelLoader.Load` + `new Worker` (FP32 ~18 MB D-FINE, scene currently `preferGpu: 0` = CPU backend) ran synchronously in `Start()`, and the first inference paid lazy setup on a live frame. No other startup path (NetManager, TargetSpawner, UI) does heavy work. The dominant phase was never measured on device.
+- Initialization is now a coroutine: waits `startupDeferFrames` frames so the camera feed and controls render first, then loads, creates the worker, and warms up via `Worker.ScheduleIterable` under a per-frame budget. Inference is gated until `modelReady`.
+- `ModelLoader.Load` and `new Worker` remain single blocking calls and cannot be split. Expect one hitch of the same length as before, but after the UI is up, not before. If the measured hitch is still unacceptable, the next levers are (in order): read the `Init ms` line to find the dominant phase; try `preferGpu`; evaluate `model_quantized.onnx` (operator support unvalidated); consider a smaller/pre-optimized model.
+- Device checks required: record `Init ms: load / worker / warm-up / ready @` from the diagnostics panel on each target phone; verify first camera frame and buttons appear before the model hitch; verify no first-inference spike.
+
+**Device verification checklist (all NOT RUN):** portrait, both landscapes and upside-down portrait; 1, 2 and 3+ people spread across the frame including at the screen edges (boxes must track people, not mirror/shift); detector-input preview upright; rotate device while running.
 
 ### M2-001 — Inference runtime selection
 
@@ -378,6 +387,7 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2026-12-19 | ChatGPT | M2-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added Sentis 2.6.1 dependency and initial detection boundary. | Package resolution/build NOT RUN. |
 | 2026-12-19 | ChatGPT | M2 defect follow-up | IMPLEMENTED — device verification pending | `feature/m2-person-detection` | Corrected top-left normalized detection overlay mapping to the AR camera pixel viewport; added per-phase model initialization timing. | Source inspection only; Android startup and portrait/landscape overlay tests NOT RUN. Startup delay is not yet confirmed fixed. |
 | 2026-12-19 | ChatGPT | M2-002–M2-005 | IMPLEMENTED | `feature/m2-person-detection` | Added async RGB camera conversion, Sentis inference worker, model output decoding, normalized person boxes, NMS and diagnostics; added model setup/license documentation. | Source changes only; ONNX import, Unity compile, Android runtime, orientation and performance tests NOT RUN. |
+| 2026-12-19 | Claude | M2 defect follow-up (v2) | IMPLEMENTED — device verification pending | `feature/m2-person-detection` | Fixed multi-person box placement at the root (rotate frame to display orientation, map boxes through the visible crop; viewport-normalized contract) and moved model init off the launch path (deferred, staged, warmed up over frames). | `DisplayFrameMapper` rotation/crop/mapping math unit-tested outside Unity (20 checks pass, Mono); all three scripts type-checked against API stubs. Unity compile, Sentis API calls, Android device alignment and startup timing NOT RUN. |
 
 ---
 
