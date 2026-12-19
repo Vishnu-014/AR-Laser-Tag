@@ -213,6 +213,8 @@ GameObject:
   - component: {fileID: 132712460}
   - component: {fileID: 132712459}
   - component: {fileID: 2026121901}
+  - component: {fileID: 2026121902}
+  - component: {fileID: 2026121903}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -434,6 +436,39 @@ MonoBehaviour:
   targetCaptureFps: 5
   logFrameAcquisition: 0
   statusText: {fileID: 145062987}
+--- !u!114 &2026121902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132712457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d5e7f90123468ac2d4e6f8a0b1c357, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frameProvider: {fileID: 2026121901}
+  confidenceThreshold: 0.45
+--- !u!114 &2026121903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132712457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c4d6e8f0134579b1c3d5e7f9a0b246, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  topMargin: 28
+  sideMargin: 24
+  buttonHeight: 58
+  buttonGap: 10
+  fireButtonWidth: 220
+  applyOnAwake: 1
+  hideLegacyStatusText: 1
 --- !u!4 &132712463
 Transform:
   m_ObjectHideFlags: 0
