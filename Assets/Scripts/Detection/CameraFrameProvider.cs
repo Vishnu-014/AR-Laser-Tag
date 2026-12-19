@@ -53,7 +53,7 @@ public sealed class CameraFrameProvider : MonoBehaviour
     private void Awake()
     {
         if (cameraManager == null)
-            cameraManager = FindFirstObjectByType<ARCameraManager>();
+            cameraManager = FindAnyObjectByType<ARCameraManager>();
     }
 
     private void OnEnable() => Subscribe();
@@ -87,7 +87,7 @@ public sealed class CameraFrameProvider : MonoBehaviour
             return;
 
         if (cameraManager == null)
-            cameraManager = FindFirstObjectByType<ARCameraManager>();
+            cameraManager = FindAnyObjectByType<ARCameraManager>();
 
         if (cameraManager == null)
         {
