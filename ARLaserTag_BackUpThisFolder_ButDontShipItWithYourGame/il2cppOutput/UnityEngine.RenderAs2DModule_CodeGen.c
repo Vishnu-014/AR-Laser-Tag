@@ -1,0 +1,45 @@
+﻿#include "pch-c.h"
+
+
+#include "codegen/il2cpp-codegen-metadata.h"
+
+
+
+
+
+extern void EmbeddedAttribute__ctor_mEB803648DF667ECA50D661689CE20CD75239CD41 (void);
+extern void RefSafetyRulesAttribute__ctor_m566490389527EEBD269F3F860BDD72D500E5CF83 (void);
+extern void __UnityModuleInitialization_Initialize_m6F9E981B8A6FFBC431F315E651EEC0D313EA1D33 (void);
+extern void UnityEngine__RenderAs2DModule__SFR_FLQJY_mCDD5AF61DC973D25B0D81D403D3124A8D5181E20 (void);
+extern void UnityEngine__RenderAs2DModule__SFR_F4B7h_mF58B7C4145A38CAC18E6DBBE52D85D9496513887 (void);
+extern void UnityEngine__RenderAs2DModule__SFR_Register_m4FF340C44F7DAE8AC7CF0BE0E9A2BD458D018921 (void);
+extern void UnityEngine__RenderAs2DModule__SFR_RegisterLifecycleMethod_m16BD6127AA3F56CF1F37AE8F0B9ABED84E004487 (void);
+extern void RenderAs2DUtil_InitializeCanRenderAs2D_mE5CB68451AF6AE5EBC965EE700A067DA8CF5EEA5 (void);
+extern void RenderAs2DUtil_DisposeCanRenderAs2D_mBCFB3191DF91EBE61CF3A915D17EA2B0121B2997 (void);
+static Il2CppMethodPointer s_methodPointers[9] = 
+{
+	EmbeddedAttribute__ctor_mEB803648DF667ECA50D661689CE20CD75239CD41,
+	RefSafetyRulesAttribute__ctor_m566490389527EEBD269F3F860BDD72D500E5CF83,
+	__UnityModuleInitialization_Initialize_m6F9E981B8A6FFBC431F315E651EEC0D313EA1D33,
+	UnityEngine__RenderAs2DModule__SFR_FLQJY_mCDD5AF61DC973D25B0D81D403D3124A8D5181E20,
+	UnityEngine__RenderAs2DModule__SFR_F4B7h_mF58B7C4145A38CAC18E6DBBE52D85D9496513887,
+	UnityEngine__RenderAs2DModule__SFR_Register_m4FF340C44F7DAE8AC7CF0BE0E9A2BD458D018921,
+	UnityEngine__RenderAs2DModule__SFR_RegisterLifecycleMethod_m16BD6127AA3F56CF1F37AE8F0B9ABED84E004487,
+	RenderAs2DUtil_InitializeCanRenderAs2D_mE5CB68451AF6AE5EBC965EE700A067DA8CF5EEA5,
+	RenderAs2DUtil_DisposeCanRenderAs2D_mBCFB3191DF91EBE61CF3A915D17EA2B0121B2997,
+};
+IL2CPP_EXTERN_C const Il2CppCodeGenModule g_UnityEngine_RenderAs2DModule_CodeGenModule;
+const Il2CppCodeGenModule g_UnityEngine_RenderAs2DModule_CodeGenModule = 
+{
+	"UnityEngine.RenderAs2DModule.dll",
+	9,
+	s_methodPointers,
+	0,
+	NULL,
+	0,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+};

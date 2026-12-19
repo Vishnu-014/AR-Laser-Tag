@@ -1,0 +1,432 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Phase 2: two or more phones on the same Wi-Fi or hotspot share positions.
+// One phone is the HOST, the others JOIN. No internet and no server needed.
+//
+// Messages (plain text over UDP, port 47777):
+//   DISC                      client -> broadcast: "is there a host?"
+//   HOST                      host   -> client:    "yes, I am here"
+//   POS|x|y|z|yaw             client -> host:      my position
+//   ST|id,x,y,z,yaw|id,...    host   -> client:    everyone else's position
+//
+// Each phone has its own AR coordinate system, so players press CALIBRATE
+// while standing at the same spot facing the same direction. Positions are
+// then sent relative to that shared start point.
+public class NetManager : MonoBehaviour
+{
+    public enum Role { None, Host, Client }
+
+    [Header("Scene references")]
+    public Camera arCamera;
+    public GameObject avatarPrefab;
+    public Text statusText;
+
+    [Header("Network")]
+    public int port = 47777;
+    public float sendInterval = 0.1f;   // 10 updates per second
+    public float peerTimeout = 5f;      // seconds of silence before a player is dropped
+    public float avatarYOffset = -0.4f; // capsule centre sits below the camera
+    public bool showDebug = true;       // show shared x,z positions in the status line
+
+    public Role CurrentRole { get; private set; } = Role.None;
+
+    class Peer
+    {
+        public int id;
+        public Vector3 pos;      // shared coordinates
+        public float yaw;        // shared yaw (degrees)
+        public float lastSeen;
+        public bool placed;
+        public GameObject avatar;
+    }
+
+    static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+    static readonly Color[] Colors =
+    {
+        new Color(0.2f, 0.6f, 1f), new Color(0.2f, 0.9f, 0.4f),
+        new Color(1f, 0.8f, 0.2f), new Color(0.9f, 0.3f, 0.9f)
+    };
+
+    UdpClient udp;
+    IPEndPoint hostEp;                                   // client side: where the host is
+    readonly Dictionary<int, Peer> peers = new Dictionary<int, Peer>();
+    readonly Dictionary<string, int> clientIds = new Dictionary<string, int>();   // host side
+    readonly Dictionary<int, IPEndPoint> clientEps = new Dictionary<int, IPEndPoint>();
+    int nextId = 1;
+
+    float sendTimer, discoverTimer, searchStart, lastStateTime;
+    bool calibrated;
+    Vector3 originPos;
+    float originYaw;
+    string error = "";
+
+    void Start()
+    {
+        if (statusText != null) statusText.verticalOverflow = VerticalWrapMode.Overflow;
+    }
+
+    // ---------- buttons ----------
+
+    public void StartHost()
+    {
+        Disconnect();
+        try
+        {
+            udp = new UdpClient(port);
+            udp.EnableBroadcast = true;
+            CurrentRole = Role.Host;
+            error = "";
+        }
+        catch (Exception e)
+        {
+            error = "Host failed: " + e.Message;
+            Disconnect();
+        }
+    }
+
+    public void StartJoin()
+    {
+        Disconnect();
+        try
+        {
+            udp = new UdpClient(0);
+            udp.EnableBroadcast = true;
+            CurrentRole = Role.Client;
+            searchStart = Time.time;
+            discoverTimer = 1f;   // search immediately
+            error = "";
+        }
+        catch (Exception e)
+        {
+            error = "Join failed: " + e.Message;
+            Disconnect();
+        }
+    }
+
+    public void Calibrate()
+    {
+        originPos = arCamera.transform.position;
+        originYaw = Heading(arCamera.transform);
+        calibrated = true;
+    }
+
+    // Direction the player is facing, in degrees. Works even when the phone
+    // is tilted steeply or lying flat on a table (then the top edge of the
+    // phone is used instead of the camera's forward direction).
+    static float Heading(Transform t)
+    {
+        Vector3 f = t.forward;
+        Vector3 flat = new Vector3(f.x, 0f, f.z);
+        if (flat.magnitude < 0.5f)
+        {
+            Vector3 u = t.up;
+            flat = new Vector3(u.x, 0f, u.z) * (f.y < 0f ? 1f : -1f);
+        }
+        return Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg;
+    }
+
+    // ---------- main loop ----------
+
+    void Update()
+    {
+        if (statusText != null) statusText.text = BuildStatus();
+        if (udp == null) return;
+
+        try { ReceiveAll(); }
+        catch (Exception e) { Debug.LogWarning("LaserTag receive: " + e.Message); }
+
+        if (CurrentRole == Role.Client && hostEp == null) DiscoverTick();
+
+        sendTimer += Time.deltaTime;
+        if (sendTimer >= sendInterval)
+        {
+            sendTimer = 0f;
+            try { SendTick(); }
+            catch (Exception e) { Debug.LogWarning("LaserTag send: " + e.Message); }
+        }
+
+        RemoveStalePeers();
+        UpdateAvatars();
+    }
+
+    void ReceiveAll()
+    {
+        while (udp != null && udp.Available > 0)
+        {
+            IPEndPoint from = new IPEndPoint(IPAddress.Any, 0);
+            byte[] data = udp.Receive(ref from);
+            Handle(Encoding.UTF8.GetString(data), from);
+        }
+    }
+
+    void DiscoverTick()
+    {
+        discoverTimer += Time.deltaTime;
+        if (discoverTimer < 1f) return;
+        discoverTimer = 0f;
+
+        byte[] d = Encoding.UTF8.GetBytes("DISC");
+        SendRaw(d, new IPEndPoint(IPAddress.Broadcast, port));
+        // Common default address of an Android phone's hotspot.
+        SendRaw(d, new IPEndPoint(IPAddress.Parse("192.168.43.1"), port));
+    }
+
+    void SendTick()
+    {
+        if (CurrentRole == Role.Client)
+        {
+            if (hostEp == null || !calibrated) return;
+            GetMyShared(out Vector3 s, out float yaw);
+            Send("POS|" + F(s.x) + "|" + F(s.y) + "|" + F(s.z) + "|" + F(yaw), hostEp);
+        }
+        else if (CurrentRole == Role.Host)
+        {
+            foreach (var kv in clientEps) Send(BuildState(kv.Key), kv.Value);
+        }
+    }
+
+    string BuildState(int recipientId)
+    {
+        var sb = new StringBuilder("ST");
+        if (calibrated)
+        {
+            GetMyShared(out Vector3 s, out float yaw);
+            sb.Append('|').Append(Entry(0, s, yaw));
+        }
+        foreach (var kv in peers)
+        {
+            if (kv.Key == recipientId) continue;
+            sb.Append('|').Append(Entry(kv.Key, kv.Value.pos, kv.Value.yaw));
+        }
+        return sb.ToString();
+    }
+
+    static string Entry(int id, Vector3 p, float yaw)
+    {
+        return id + "," + F(p.x) + "," + F(p.y) + "," + F(p.z) + "," + F(yaw);
+    }
+
+    static string F(float v) { return v.ToString("F2", Inv); }
+
+    // ---------- incoming messages ----------
+
+    void Handle(string msg, IPEndPoint from)
+    {
+        string[] p = msg.Split('|');
+        switch (p[0])
+        {
+            case "DISC":
+                if (CurrentRole == Role.Host) Send("HOST", from);
+                break;
+
+            case "HOST":
+                if (CurrentRole == Role.Client && hostEp == null)
+                {
+                    hostEp = from;
+                    lastStateTime = Time.time;
+                }
+                break;
+
+            case "POS":
+                if (CurrentRole == Role.Host && p.Length >= 5)
+                {
+                    string key = from.ToString();
+                    if (!clientIds.TryGetValue(key, out int id))
+                    {
+                        id = nextId++;
+                        clientIds[key] = id;
+                        clientEps[id] = from;
+                    }
+                    Peer peer = GetPeer(id);
+                    peer.pos = new Vector3(P(p[1]), P(p[2]), P(p[3]));
+                    peer.yaw = P(p[4]);
+                    peer.lastSeen = Time.time;
+                }
+                break;
+
+            case "ST":
+                if (CurrentRole == Role.Client && from.Equals(hostEp))
+                {
+                    lastStateTime = Time.time;
+                    var seen = new HashSet<int>();
+                    for (int i = 1; i < p.Length; i++)
+                    {
+                        string[] e = p[i].Split(',');
+                        if (e.Length < 5) continue;
+                        int id = int.Parse(e[0], Inv);
+                        seen.Add(id);
+                        Peer peer = GetPeer(id);
+                        peer.pos = new Vector3(P(e[1]), P(e[2]), P(e[3]));
+                        peer.yaw = P(e[4]);
+                        peer.lastSeen = Time.time;
+                    }
+                    var gone = new List<int>();
+                    foreach (var kv in peers) if (!seen.Contains(kv.Key)) gone.Add(kv.Key);
+                    foreach (int id in gone) RemovePeer(id);
+                }
+                break;
+        }
+    }
+
+    static float P(string s) { return float.Parse(s, Inv); }
+
+    // ---------- players ----------
+
+    Peer GetPeer(int id)
+    {
+        if (peers.TryGetValue(id, out Peer peer)) return peer;
+
+        peer = new Peer { id = id, lastSeen = Time.time };
+        if (avatarPrefab != null)
+        {
+            peer.avatar = Instantiate(avatarPrefab);
+            peer.avatar.name = "Player " + id;
+            peer.avatar.SetActive(false);
+            Color c = Colors[id % Colors.Length];
+            foreach (var r in peer.avatar.GetComponentsInChildren<Renderer>())
+            {
+                r.material.color = c;
+                if (r.material.HasProperty("_BaseColor")) r.material.SetColor("_BaseColor", c);
+            }
+        }
+        peers[id] = peer;
+        return peer;
+    }
+
+    void RemovePeer(int id)
+    {
+        if (!peers.TryGetValue(id, out Peer peer)) return;
+        if (peer.avatar != null) Destroy(peer.avatar);
+        peers.Remove(id);
+    }
+
+    void RemoveStalePeers()
+    {
+        if (CurrentRole == Role.Host)
+        {
+            var stale = new List<int>();
+            foreach (var kv in peers)
+                if (Time.time - kv.Value.lastSeen > peerTimeout) stale.Add(kv.Key);
+            foreach (int id in stale)
+            {
+                RemovePeer(id);
+                clientEps.Remove(id);
+                string key = null;
+                foreach (var kv in clientIds) if (kv.Value == id) key = kv.Key;
+                if (key != null) clientIds.Remove(key);
+            }
+        }
+        else if (CurrentRole == Role.Client && hostEp != null &&
+                 Time.time - lastStateTime > peerTimeout)
+        {
+            // Host went quiet: forget it and search again.
+            hostEp = null;
+            searchStart = Time.time;
+            foreach (int id in new List<int>(peers.Keys)) RemovePeer(id);
+        }
+    }
+
+    void UpdateAvatars()
+    {
+        foreach (var kv in peers)
+        {
+            Peer peer = kv.Value;
+            if (peer.avatar == null) continue;
+
+            peer.avatar.SetActive(calibrated);
+            if (!calibrated) continue;
+
+            Vector3 target = FromShared(peer.pos) + Vector3.up * avatarYOffset;
+            Transform t = peer.avatar.transform;
+            if (!peer.placed) { t.position = target; peer.placed = true; }
+            else t.position = Vector3.Lerp(t.position, target, 10f * Time.deltaTime);
+            t.rotation = Quaternion.Euler(0f, peer.yaw + originYaw, 0f);
+        }
+    }
+
+    // ---------- shared coordinates ----------
+
+    void GetMyShared(out Vector3 pos, out float yaw)
+    {
+        Transform c = arCamera.transform;
+        pos = Quaternion.Euler(0f, -originYaw, 0f) * (c.position - originPos);
+        yaw = Heading(c) - originYaw;
+    }
+
+    Vector3 FromShared(Vector3 s)
+    {
+        return originPos + Quaternion.Euler(0f, originYaw, 0f) * s;
+    }
+
+    // ---------- sockets ----------
+
+    void Send(string text, IPEndPoint to)
+    {
+        byte[] b = Encoding.UTF8.GetBytes(text);
+        SendRaw(b, to);
+    }
+
+    void SendRaw(byte[] b, IPEndPoint to)
+    {
+        try { udp.Send(b, b.Length, to); }
+        catch (Exception e) { Debug.LogWarning("LaserTag send: " + e.Message); }
+    }
+
+    void Disconnect()
+    {
+        if (udp != null) { udp.Close(); udp = null; }
+        foreach (int id in new List<int>(peers.Keys)) RemovePeer(id);
+        peers.Clear();
+        clientIds.Clear();
+        clientEps.Clear();
+        hostEp = null;
+        nextId = 1;
+        CurrentRole = Role.None;
+    }
+
+    void OnDestroy() { Disconnect(); }
+    void OnApplicationQuit() { Disconnect(); }
+
+    // ---------- status text ----------
+
+    string BuildStatus()
+    {
+        string cal = calibrated ? "calibrated" : "NOT calibrated: tap CALIBRATE";
+        string s;
+        switch (CurrentRole)
+        {
+            case Role.Host:
+                s = "HOST | players joined: " + peers.Count + " | " + cal;
+                break;
+            case Role.Client:
+                if (hostEp == null)
+                {
+                    s = "Searching for host...";
+                    if (Time.time - searchStart > 10f)
+                        s += "\nNot found. Same Wi-Fi or hotspot? Host tapped HOST?";
+                }
+                else s = "CONNECTED to " + hostEp.Address + " | others: " + peers.Count + " | " + cal;
+                break;
+            default:
+                s = "Tap HOST on one phone, JOIN on the other";
+                break;
+        }
+        if (showDebug && calibrated)
+        {
+            GetMyShared(out Vector3 me, out float myYaw);
+            s += "\nme " + F(me.x) + "," + F(me.z) + " (" + F(myYaw) + ")";
+            foreach (var kv in peers)
+                s += " | P" + kv.Key + " " + F(kv.Value.pos.x) + "," + F(kv.Value.pos.z) +
+                     " (" + F(kv.Value.yaw) + ")";
+        }
+        if (error.Length > 0) s += "\n" + error;
+        return s;
+    }
+}

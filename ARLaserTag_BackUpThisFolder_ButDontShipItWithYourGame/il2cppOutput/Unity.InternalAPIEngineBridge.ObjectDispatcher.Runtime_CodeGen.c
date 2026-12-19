@@ -1,0 +1,67 @@
+﻿#include "pch-c.h"
+
+
+#include "codegen/il2cpp-codegen-metadata.h"
+
+
+
+
+
+extern void TypeDispatchData_get_changed_mCFFFB6A60732B0D28881BF299E3F458310FEF8DD (void);
+extern void TypeDispatchData_get_changedID_mD3FD757C15B27CC6B078179DA9EC07A0D6562A68 (void);
+extern void TypeDispatchData_get_destroyedID_m7EC41041A4E55DC222860F8757AE8320B8AA0650 (void);
+extern void TypeDispatchData__ctor_m65D9D008EA366F451FD093F1E3D32717BBBAB01D (void);
+extern void TypeDispatchData_Dispose_m4543C6861A01136D93A632DF295D8E49D9DD381B (void);
+extern void TransformDispatchData_get_transformedID_mA88E116D50617F5D1EC03B9EA68C7A483E2F8EFA (void);
+extern void TransformDispatchData_get_localToWorldMatrices_m749EB7AB762C8CBAF7F4DCB523194455D6822424 (void);
+extern void TransformDispatchData__ctor_mF3FDCCA327F7DB485F602B2937A88EDCA44C7D19 (void);
+extern void TransformDispatchData_Dispose_m5427CD4AF071D67D6AD2F8FAB094901B012AEC8B (void);
+extern void ObjectDispatcher__ctor_mC1AF006C0E05502D547060682F185880341F545F (void);
+extern void ObjectDispatcher_Dispose_m4F6E7916635A9F3C443179EEA47350B0E7DAD6D3 (void);
+extern void ObjectDispatcher_get_maxDispatchHistoryFramesCount_m450EC5B8EB5FE00A05B0B80AC7C2668FBA5DE2BA (void);
+extern void ObjectDispatcher_set_maxDispatchHistoryFramesCount_mE31D6397A6A063DA1264C65F032EC583A7D34016 (void);
+extern void ObjectDispatcher_MapPublicToInternal_mF4C1F04EB0DBA4D7C511B357077064DA9E872F97 (void);
+static Il2CppMethodPointer s_methodPointers[19] = 
+{
+	TypeDispatchData_get_changed_mCFFFB6A60732B0D28881BF299E3F458310FEF8DD,
+	TypeDispatchData_get_changedID_mD3FD757C15B27CC6B078179DA9EC07A0D6562A68,
+	TypeDispatchData_get_destroyedID_m7EC41041A4E55DC222860F8757AE8320B8AA0650,
+	TypeDispatchData__ctor_m65D9D008EA366F451FD093F1E3D32717BBBAB01D,
+	TypeDispatchData_Dispose_m4543C6861A01136D93A632DF295D8E49D9DD381B,
+	TransformDispatchData_get_transformedID_mA88E116D50617F5D1EC03B9EA68C7A483E2F8EFA,
+	TransformDispatchData_get_localToWorldMatrices_m749EB7AB762C8CBAF7F4DCB523194455D6822424,
+	TransformDispatchData__ctor_mF3FDCCA327F7DB485F602B2937A88EDCA44C7D19,
+	TransformDispatchData_Dispose_m5427CD4AF071D67D6AD2F8FAB094901B012AEC8B,
+	ObjectDispatcher__ctor_mC1AF006C0E05502D547060682F185880341F545F,
+	ObjectDispatcher_Dispose_m4F6E7916635A9F3C443179EEA47350B0E7DAD6D3,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	ObjectDispatcher_get_maxDispatchHistoryFramesCount_m450EC5B8EB5FE00A05B0B80AC7C2668FBA5DE2BA,
+	ObjectDispatcher_set_maxDispatchHistoryFramesCount_mE31D6397A6A063DA1264C65F032EC583A7D34016,
+	ObjectDispatcher_MapPublicToInternal_mF4C1F04EB0DBA4D7C511B357077064DA9E872F97,
+};
+extern void TypeDispatchData_Dispose_m4543C6861A01136D93A632DF295D8E49D9DD381B_AdjustorThunk (void);
+extern void TransformDispatchData_Dispose_m5427CD4AF071D67D6AD2F8FAB094901B012AEC8B_AdjustorThunk (void);
+static Il2CppTokenAdjustorThunkPair s_adjustorThunks[2] = 
+{
+	{ 0x06000005, TypeDispatchData_Dispose_m4543C6861A01136D93A632DF295D8E49D9DD381B_AdjustorThunk },
+	{ 0x06000009, TransformDispatchData_Dispose_m5427CD4AF071D67D6AD2F8FAB094901B012AEC8B_AdjustorThunk },
+};
+IL2CPP_EXTERN_C const Il2CppCodeGenModule g_Unity_InternalAPIEngineBridge_ObjectDispatcher_Runtime_CodeGenModule;
+const Il2CppCodeGenModule g_Unity_InternalAPIEngineBridge_ObjectDispatcher_Runtime_CodeGenModule = 
+{
+	"Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll",
+	19,
+	s_methodPointers,
+	2,
+	s_adjustorThunks,
+	0,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+};

@@ -1,0 +1,43 @@
+﻿#include "pch-c.h"
+
+
+#include "codegen/il2cpp-codegen-metadata.h"
+
+
+
+
+
+extern void EmbeddedAttribute__ctor_mD1F1EF0EB61F129446D60FB364EF88BC80AAE4F9 (void);
+extern void RefSafetyRulesAttribute__ctor_m1C4F824B010FB2AE4A0E74431DC0F0B8B91A0D9E (void);
+extern void __UnityModuleInitialization_Initialize_mAF26012A842415D3A891FE5DF80F773E83CFF04F (void);
+extern void UnityEngine__SpriteShapeModule__SFR_F4Kwi_m052DB1B1DA834B39B098D89B6F50D53709268BB1 (void);
+extern void UnityEngine__SpriteShapeModule__SFR_FAvMd_m38A2ECADDC4F5077B3DFB515B06E78CE37BCA2C4 (void);
+extern void UnityEngine__SpriteShapeModule__SFR_Register_mEAF0B46834DA625AAC5DF377ABFE030E1EE2BFCB (void);
+extern void UnityEngine__SpriteShapeModule__SFR_RegisterLifecycleMethod_mE732141F8B66BDE972AB11DB3906CBC7BBDD9E96 (void);
+extern void SpriteShapeRenderer__ctor_m44BF2C8BE32D32910B2E162D0830BFC36694D6A6 (void);
+static Il2CppMethodPointer s_methodPointers[8] = 
+{
+	EmbeddedAttribute__ctor_mD1F1EF0EB61F129446D60FB364EF88BC80AAE4F9,
+	RefSafetyRulesAttribute__ctor_m1C4F824B010FB2AE4A0E74431DC0F0B8B91A0D9E,
+	__UnityModuleInitialization_Initialize_mAF26012A842415D3A891FE5DF80F773E83CFF04F,
+	UnityEngine__SpriteShapeModule__SFR_F4Kwi_m052DB1B1DA834B39B098D89B6F50D53709268BB1,
+	UnityEngine__SpriteShapeModule__SFR_FAvMd_m38A2ECADDC4F5077B3DFB515B06E78CE37BCA2C4,
+	UnityEngine__SpriteShapeModule__SFR_Register_mEAF0B46834DA625AAC5DF377ABFE030E1EE2BFCB,
+	UnityEngine__SpriteShapeModule__SFR_RegisterLifecycleMethod_mE732141F8B66BDE972AB11DB3906CBC7BBDD9E96,
+	SpriteShapeRenderer__ctor_m44BF2C8BE32D32910B2E162D0830BFC36694D6A6,
+};
+IL2CPP_EXTERN_C const Il2CppCodeGenModule g_UnityEngine_SpriteShapeModule_CodeGenModule;
+const Il2CppCodeGenModule g_UnityEngine_SpriteShapeModule_CodeGenModule = 
+{
+	"UnityEngine.SpriteShapeModule.dll",
+	8,
+	s_methodPointers,
+	0,
+	NULL,
+	0,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+};

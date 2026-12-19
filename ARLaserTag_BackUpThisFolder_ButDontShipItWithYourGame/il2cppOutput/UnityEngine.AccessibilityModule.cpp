@@ -1,0 +1,11919 @@
+﻿#include "pch-cpp.hpp"
+
+
+
+
+
+template <typename R>
+struct VirtualFuncInvoker0
+{
+	typedef R (*Func)(void*,const RuntimeMethod*);
+
+	static inline R Invoke (Il2CppMethodSlot slot, RuntimeObject* obj)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_virtual_invoke_data(slot, obj);
+		return ((Func)invokeData.methodPtr)(obj,invokeData.method);
+	}
+};
+struct InterfaceActionInvoker0
+{
+	typedef void (*Action)(void*,const RuntimeMethod*);
+
+	static inline void Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		((Action)invokeData.methodPtr)(obj,invokeData.method);
+	}
+};
+template <typename T1>
+struct InterfaceActionInvoker1
+{
+	typedef void (*Action)(void*,T1,const RuntimeMethod*);
+
+	static inline void Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj, T1 p1)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		((Action)invokeData.methodPtr)(obj,p1,invokeData.method);
+	}
+};
+template <typename T1, typename T2>
+struct InterfaceActionInvoker2
+{
+	typedef void (*Action)(void*,T1,T2,const RuntimeMethod*);
+
+	static inline void Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj, T1 p1, T2 p2)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		((Action)invokeData.methodPtr)(obj,p1,p2,invokeData.method);
+	}
+};
+template <typename R>
+struct InterfaceFuncInvoker0
+{
+	typedef R (*Func)(void*,const RuntimeMethod*);
+
+	static inline R Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		return ((Func)invokeData.methodPtr)(obj,invokeData.method);
+	}
+};
+template <typename R, typename T1>
+struct InterfaceFuncInvoker1
+{
+	typedef R (*Func)(void*,T1,const RuntimeMethod*);
+
+	static inline R Invoke (Il2CppMethodSlot slot, RuntimeClass* declaringInterface, RuntimeObject* obj, T1 p1)
+	{
+		const VirtualInvokeData& invokeData = il2cpp_codegen_get_interface_invoke_data(slot, obj, declaringInterface);
+		return ((Func)invokeData.methodPtr)(obj,p1,invokeData.method);
+	}
+};
+
+struct Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7;
+struct Action_1_tB953813A651C365D3872C6813072676763767BA5;
+struct Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C;
+struct Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A;
+struct Action_1_tF0E1373A391479E6E235E0D82CE1EF1DE6B6C505;
+struct Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22;
+struct Action_2_t9CBDCD394DC135C8A18AB5AF521F1ABF69C12D0E;
+struct Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F;
+struct Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7;
+struct Dictionary_2_t5C32AF17A5801FB3109E5B0E622BA8402A04E08E;
+struct Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457;
+struct Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27;
+struct Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075;
+struct Func_2_t47E09CDFE1D3A7BB08314AC4D14D2A4D3B138AC2;
+struct IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED;
+struct IEnumerable_1_t6D5FFB1B4A97F30426C5D394135AD0D2FAEAE680;
+struct IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C;
+struct IEqualityComparer_1_tDBFC8496F14612776AF930DBF84AFE7D06D1F0E9;
+struct IList_1_t93ED4703263DD1FF8DBAB437D9860EA0A809A58F;
+struct IObjectPool_1_t9AAD85B405B23EE259990FD41FB257D2FFBB330B;
+struct IObjectPool_1_t4505FAB1BE69641AC15F9D5223A50EB7FE3B0EB0;
+struct IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794;
+struct IReadOnlyList_1_t3CBC808A39DC158675C56B5C68B705D11B58CEA6;
+struct KeyCollection_t591D45C659CF62C0E006EF25400D1907F766580E;
+struct List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95;
+struct List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53;
+struct List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73;
+struct List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E;
+struct List_1_tDBA89B0E21BAC58CFBD3C1F76E4668E3B562761A;
+struct Queue_1_t00794C5F46E3254E713B03F949E6AB3A1AB1FD41;
+struct Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF;
+struct Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08;
+struct Stack_1_t0CA5713F7DD620D4C839FC6F19CEA972026B8212;
+struct ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182;
+struct ValueCollection_t20B4A413B40603707CB912BD61898CA43B3C28FF;
+struct WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642;
+struct WeakReference_1_t1F6FA975EAE72BD674152D029627A536B687C180;
+struct EntryU5BU5D_t47D7E4DA14127ED7B0FD5B7B16174CB7E48EDDEC;
+struct WeakReference_1U5BU5D_t0034577176930ADAC42414BDBAB77A9C81A1A623;
+struct AccessibilityNodeU5BU5D_t7DC2918BC1F06A7C80A3715179B2FBE0012C7FEB;
+struct ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031;
+struct CharU5BU5D_t799905CF001DD5F13F7DBB310181FC4D8B7D0AAB;
+struct DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771;
+struct Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C;
+struct IntPtrU5BU5D_tFD177F8C806A6921AD7150264CCC62FA00CAD832;
+struct StackTraceU5BU5D_t32FBCB20930EAF5BAE3F450FF75228E5450DA0DF;
+struct TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB;
+struct __CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979;
+struct __Il2CppFullySharedGenericTypeU5BU5D_tCAB6D060972DD49223A834B7EEFEB9FE2D003BEC;
+struct NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152;
+struct AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5;
+struct AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8;
+struct AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A;
+struct Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07;
+struct ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263;
+struct Attribute_tFDA8EFEFB0711976D22474794576DAF28F7440AA;
+struct Binder_t91BFCE95A7057FADF4D8A1A342AFE52872246235;
+struct Delegate_t;
+struct DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68;
+struct DelegateData_t9B286B493293CD2D23A5B2B5EF0E5B1324C2B77E;
+struct EmbeddedAttribute_tD5BE4591FEE9C650E97B2358E074FEB3BADBF132;
+struct IAccessibilityNotificationDispatcher_tD658A5E653A35BD981B0CA47C69660F39046A805;
+struct IDictionary_t6D03155AF1FA9083817AA5B6AD7DEEACC26AB220;
+struct IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5;
+struct InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB;
+struct MemberFilter_tF644F1AE82F611B677CE1964D5A3277DDA21D553;
+struct MethodInfo_t;
+struct RefSafetyRulesAttribute_t085291F6DFFD20957415AA6E9A1C226C3C7B0BC7;
+struct SafeSerializationManager_tCBB85B95DFD1634237140CD892E82D06ECB3F5E6;
+struct String_t;
+struct Type_t;
+struct Void_t4861ACF8F4594C3437BB48B6E56783494B843915;
+struct ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98;
+struct NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5;
+
+IL2CPP_EXTERN_C RuntimeClass* AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* CollectionPool_2_t5B361942F59C43867F72F5B0D244C2D537EC0694_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* GC_t920F9CF6EBB7C787E5010A4352E1B587F356DC58_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IAccessibilityNotificationDispatcher_tD658A5E653A35BD981B0CA47C69660F39046A805_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* ICollection_1_t1A630FA95772D922E7E91E15B46C12790269682E_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IList_1_t93ED4703263DD1FF8DBAB437D9860EA0A809A58F_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* RuntimePlatform_t9A8AAF204603076FCAAECCCC05DA386AEE7BF66E_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Type_t_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeField* NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var;
+IL2CPP_EXTERN_C String_t* _stringLiteral05E410762E243B20BD871FEAB4497457C1123568;
+IL2CPP_EXTERN_C String_t* _stringLiteral0ACBFFFF51064B84AB95359E2AFFCB6767A432FD;
+IL2CPP_EXTERN_C String_t* _stringLiteral0E2FAD4DBEAFFDA68A98E59461DD0FA15F515510;
+IL2CPP_EXTERN_C String_t* _stringLiteral0E8D75E31D270782B5CCB556A9E558D7DE2C03D4;
+IL2CPP_EXTERN_C String_t* _stringLiteral1BCAFD142AFA0E3F362C57A772001714CA66D113;
+IL2CPP_EXTERN_C String_t* _stringLiteral21C54BF860BF41F6CB5FA90618AD96345DB385CD;
+IL2CPP_EXTERN_C String_t* _stringLiteral243746E215ACA2E695944AE17E3171AC51D4EA25;
+IL2CPP_EXTERN_C String_t* _stringLiteral2E632FC67B483BF47E034B148D80A18D41E548EC;
+IL2CPP_EXTERN_C String_t* _stringLiteral31D67DAB94FE522EFFF95FDE4C3BCDCCC565E4B1;
+IL2CPP_EXTERN_C String_t* _stringLiteral3D2B1049E64CD10260EDF71EBB42AACC03299752;
+IL2CPP_EXTERN_C String_t* _stringLiteral3DBEB515B28790D99DF3F13B4A5F0E360911E7B9;
+IL2CPP_EXTERN_C String_t* _stringLiteral43E1BAD959437AACD878A260717FB0D9464DB166;
+IL2CPP_EXTERN_C String_t* _stringLiteral44AB418A1A265E63B19DC4BA3723A3DE158C5D21;
+IL2CPP_EXTERN_C String_t* _stringLiteral4A5BEB1AA028A30BE0655679D114D9925E90BE4A;
+IL2CPP_EXTERN_C String_t* _stringLiteral5B755DC0CC04A09A8C98DA9A0683FAC9DB3BBD6D;
+IL2CPP_EXTERN_C String_t* _stringLiteral659D4890EBD121012C53CC3709267194711B5DA5;
+IL2CPP_EXTERN_C String_t* _stringLiteral84B515F22A134B0A397813E735775804F005CD74;
+IL2CPP_EXTERN_C String_t* _stringLiteral86FADB31129B6F40C720A97600D69389EA3567E3;
+IL2CPP_EXTERN_C String_t* _stringLiteral87225F17CB90893F94C79FA2AC35DCD5E65CE2D0;
+IL2CPP_EXTERN_C String_t* _stringLiteral9B7111EBDFA774FA03BF79E08D6CE7E1C1B8C4E9;
+IL2CPP_EXTERN_C String_t* _stringLiteral9EDC9D12F7E8BC76D03455130B5C462540A2D471;
+IL2CPP_EXTERN_C String_t* _stringLiteralA1CC1BD2197F63D8F40F03E0F3612707D252DFCE;
+IL2CPP_EXTERN_C String_t* _stringLiteralA994CA4255380CB394C355A97037688782170E70;
+IL2CPP_EXTERN_C String_t* _stringLiteralAB81EA7989EC4E39551FD78C2010886CC14F527A;
+IL2CPP_EXTERN_C String_t* _stringLiteralAF9DE1E70DEB06B6CA1FF6223632105482BE628B;
+IL2CPP_EXTERN_C String_t* _stringLiteralBA6097BAD76C455DECC0F311AD261B678E812DB6;
+IL2CPP_EXTERN_C String_t* _stringLiteralC512D4D281C7C1D490155C7812147A9BA4F1137F;
+IL2CPP_EXTERN_C String_t* _stringLiteralCEF8D8F083F7AE8174BBE567A70F891437246062;
+IL2CPP_EXTERN_C String_t* _stringLiteralDD1E5EB3A205B3479D7891158323D45DE6C3261D;
+IL2CPP_EXTERN_C String_t* _stringLiteralE16C16FEA0023FD0107C53D4A3CDE780A2911300;
+IL2CPP_EXTERN_C String_t* _stringLiteralE62CA9C7F466CB56A65AC5D682383DF2C8C06F1C;
+IL2CPP_EXTERN_C String_t* _stringLiteralF50F5CAC4482F6E4CF71491FC64AC7F66DAB0906;
+IL2CPP_EXTERN_C String_t* _stringLiteralFF42A0E9B62571F7A6A00248398ED7DC46A6421C;
+IL2CPP_EXTERN_C const RuntimeMethod* AccessibilityHierarchyService___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mE11040790D5D96B1D1689EB220B20F896F923329_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AccessibilityHierarchy_CreateNode_mA10B824E6DAEF531112DB8E9F5B6E5C143DEBF31_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AccessibilityManager_Internal_GetNextOrPreviousSiblingId_m4C7E836D7C74A7C3220A098AD132DD3787E1C141_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AccessibilityManager_U3CInternal_GetNextOrPreviousSiblingIdU3Eg__IndexOfU7C32_0_TisAccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_m3F20D97314A4DC2A7496FB77FD560CE21210FC4F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AccessibilityManager___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m0F1709A40B7FFD52D876488E743DE7561F8481B4_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AccessibilityNode_CreateNativeNodeWithData_mA6533DA65D858C259935FEFA43F0E81E69425F5F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AccessibilitySettings___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m93AC19F1591E3B818ADEFCB200E572CE6982AE32_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Array_Empty_TisInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_m4D53E0E0F90F37AD5DBFD2DC75E52406F90C7ABC_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AssistiveSupport_NodeFocusChanged_m6BD85DF234861058E6F0DEA12F458314689237CF_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AssistiveSupport_ScreenReaderStatusChanged_mF3DF822627A448D7DD95294E673244A3CECF813D_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* AssistiveSupport___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mEEC144194A4CFBAFC565F7B6B4C4739078179919_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* CollectionPool_2_Get_mAC90788170550C49BE7E07E08DC24C6F4B1F282B_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_ContainsKey_mBEA0D054AA5F682DB07255C27E0E3E8B70C0CD7E_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2__ctor_m86E825F9B6B18DCC7FC2D402D2FA015E5EBBDA5B_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_get_Values_m0867288B2AD4F06BEB7ECB9856E06E40DBA57733_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Dictionary_2_set_Item_m10E50615279BFECF8431BD96DF3BBE370DDB904C_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_AddRange_mBF34D4B0380753E4685214AA9BF57E7CAD181B79_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_Add_m0D5F1CC955E95EF0D789C2D031BC6B6C9F0BFB1E_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_Add_m9F40E1835847D643D5EE5E5C9EF4615E4AA5042B_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_Contains_m95E63664A22F06510F56F7447EE6508B82E68A90_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_IndexOf_mD50FAD5448793455C1A26B0A581301859EB1BF32_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1_ToArray_m65479FB75A5FE539EA1A0D6681172717D23CEAAA_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1__ctor_m003D4A023A979C577026CC62EE00C1CF61630C22_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* PooledObject_1_System_IDisposable_Dispose_m8625488F4A366060C813FE28136D9DF4F3CE5287_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Queue_1_Enqueue_m841A6D1049C0BCBDFA331052CB187AE4E7B4B377_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Queue_1_ToArray_m0D55F3F75F7C3F833E385896B9F9D2C3BAF5B805_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* Stack_1__ctor_m93F6B832714F6F57FD517F5873763DD334A5C827_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* WeakReference_1_TryGetTarget_mBA1E97C1C431EDB12CF9934BC1DC9C110C87BC1F_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeType* CodeLoadedScope_t991AD106C7BA1C38DC99282B021A0E0986A8B811_0_0_0_var;
+IL2CPP_EXTERN_C const RuntimeType* NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_0_0_0_var;
+IL2CPP_EXTERN_C const char* U3CPrivateImplementationDetailsU3E_t0231CEE312AE0A8C8F1775957786F90C403EA501_StaticFields____4636993D3E1DA4E9D6B8F87B79E8F7C6D018580D52661950EABC3845C5897A4D_RVAStorage;
+struct Delegate_t_marshaled_com;
+struct Delegate_t_marshaled_pinvoke;
+struct Exception_t_marshaled_com;
+struct Exception_t_marshaled_pinvoke;
+
+struct DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771;
+struct Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C;
+struct __CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979;
+struct NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152;
+
+IL2CPP_EXTERN_C_BEGIN
+IL2CPP_EXTERN_C_END
+
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+struct U3CModuleU3E_t6ADC7EC6D9EFCC82440E98136352618CA1F72735 
+{
+};
+struct Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F  : public RuntimeObject
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____buckets;
+	EntryU5BU5D_t47D7E4DA14127ED7B0FD5B7B16174CB7E48EDDEC* ____entries;
+	int32_t ____count;
+	int32_t ____freeList;
+	int32_t ____freeCount;
+	int32_t ____version;
+	RuntimeObject* ____comparer;
+	KeyCollection_t591D45C659CF62C0E006EF25400D1907F766580E* ____keys;
+	ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182* ____values;
+	RuntimeObject* ____syncRoot;
+};
+struct EmptyArray_1_tE700FA647008891EF64C31436B092B253493667F  : public RuntimeObject
+{
+};
+struct List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95  : public RuntimeObject
+{
+	WeakReference_1U5BU5D_t0034577176930ADAC42414BDBAB77A9C81A1A623* ____items;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53  : public RuntimeObject
+{
+	AccessibilityNodeU5BU5D_t7DC2918BC1F06A7C80A3715179B2FBE0012C7FEB* ____items;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73  : public RuntimeObject
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ____items;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E  : public RuntimeObject
+{
+	__CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979* ____items;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct List_1_tDBA89B0E21BAC58CFBD3C1F76E4668E3B562761A  : public RuntimeObject
+{
+	__Il2CppFullySharedGenericTypeU5BU5D_tCAB6D060972DD49223A834B7EEFEB9FE2D003BEC* ____items;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct Queue_1_t00794C5F46E3254E713B03F949E6AB3A1AB1FD41  : public RuntimeObject
+{
+	__Il2CppFullySharedGenericTypeU5BU5D_tCAB6D060972DD49223A834B7EEFEB9FE2D003BEC* ____array;
+	int32_t ____head;
+	int32_t ____tail;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF  : public RuntimeObject
+{
+	NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* ____array;
+	int32_t ____head;
+	int32_t ____tail;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08  : public RuntimeObject
+{
+	AccessibilityNodeU5BU5D_t7DC2918BC1F06A7C80A3715179B2FBE0012C7FEB* ____array;
+	int32_t ____size;
+	int32_t ____version;
+	RuntimeObject* ____syncRoot;
+};
+struct ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182  : public RuntimeObject
+{
+	Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* ____dictionary;
+};
+struct U3CPrivateImplementationDetailsU3E_t0231CEE312AE0A8C8F1775957786F90C403EA501  : public RuntimeObject
+{
+};
+struct AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5  : public RuntimeObject
+{
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* ___m_Changed;
+	Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* ___nodes;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* ___m_RootNodes;
+	Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08* ___m_FirstLowestCommonAncestorChain;
+	Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08* ___m_SecondLowestCommonAncestorChain;
+};
+struct AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3  : public RuntimeObject
+{
+};
+struct AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8  : public RuntimeObject
+{
+	bool ___m_RefreshNodeFramesRequested;
+};
+struct AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211  : public RuntimeObject
+{
+};
+struct AccessibilityNodeManager_t288E7EFA87F883D55909ACD8A76492B215EB84C3  : public RuntimeObject
+{
+};
+struct AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49  : public RuntimeObject
+{
+};
+struct AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001  : public RuntimeObject
+{
+};
+struct Attribute_tFDA8EFEFB0711976D22474794576DAF28F7440AA  : public RuntimeObject
+{
+};
+struct ClassAutoCleanup_t363F826FB3BAC8F257F45346F861A1D9BC70B419  : public RuntimeObject
+{
+};
+struct MemberInfo_t  : public RuntimeObject
+{
+};
+struct String_t  : public RuntimeObject
+{
+	int32_t ____stringLength;
+	Il2CppChar ____firstChar;
+};
+struct ValueType_t6D9B272BD21782F0A9A14F2E41F85A50E97A986F  : public RuntimeObject
+{
+};
+struct ValueType_t6D9B272BD21782F0A9A14F2E41F85A50E97A986F_marshaled_pinvoke
+{
+};
+struct ValueType_t6D9B272BD21782F0A9A14F2E41F85A50E97A986F_marshaled_com
+{
+};
+struct ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98  : public RuntimeObject
+{
+	bool ___m_Disposed;
+};
+struct Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032  : public RuntimeObject
+{
+};
+struct U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7  : public RuntimeObject
+{
+};
+struct NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5  : public RuntimeObject
+{
+};
+struct Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F 
+{
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* ____list;
+	int32_t ____index;
+	int32_t ____version;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ____current;
+};
+struct Enumerator_tC367FBE981D257FF6A6357382526F6EC9FF3B2F9 
+{
+	List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* ____list;
+	int32_t ____index;
+	int32_t ____version;
+	Il2CppSharedGenericObject* ____current;
+};
+typedef Il2CppFullySharedGenericStruct Enumerator_tF5AC6CD19D283FBD724440520CEE68FE2602F7AF;
+struct Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D 
+{
+	Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* ____dictionary;
+	int32_t ____index;
+	int32_t ____version;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ____currentValue;
+};
+struct Enumerator_t009460ACB28A61E6296F82664EEC01F252DB11B6 
+{
+	Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7* ____dictionary;
+	int32_t ____index;
+	int32_t ____version;
+	Il2CppSharedGenericObject* ____currentValue;
+};
+typedef Il2CppFullySharedGenericStruct Enumerator_tEEF12A9EDAAA0461A72ED9491F6AC20B22440222;
+struct PooledObject_1_t9CB3B8254592D2A8A28461F56F28442CBB5BE8DE 
+{
+	List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* ___m_ToReturn;
+	RuntimeObject* ___m_Pool;
+};
+struct PooledObject_1_t2C2287E441A351DB1EDBB6A3671E06D7AE5E5F79 
+{
+	Il2CppSharedGenericObject* ___m_ToReturn;
+	RuntimeObject* ___m_Pool;
+};
+struct Boolean_t09A6377A54BE2F9E6985A8149F19234FD7DDFE22 
+{
+	bool ___m_value;
+};
+struct Char_t521A6F19B456D956AF452D926C32709DC03D6B17 
+{
+	Il2CppChar ___m_value;
+};
+struct DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68  : public ClassAutoCleanup_t363F826FB3BAC8F257F45346F861A1D9BC70B419
+{
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ____cleanup;
+	String_t* ____ownerDescription;
+};
+struct EmbeddedAttribute_tD5BE4591FEE9C650E97B2358E074FEB3BADBF132  : public Attribute_tFDA8EFEFB0711976D22474794576DAF28F7440AA
+{
+};
+struct Enum_t2A1A94B24E3B776EEF4E5E485E290BB9D4D072E2  : public ValueType_t6D9B272BD21782F0A9A14F2E41F85A50E97A986F
+{
+};
+struct Enum_t2A1A94B24E3B776EEF4E5E485E290BB9D4D072E2_marshaled_pinvoke
+{
+};
+struct Enum_t2A1A94B24E3B776EEF4E5E485E290BB9D4D072E2_marshaled_com
+{
+};
+struct Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C 
+{
+	int32_t ___m_value;
+};
+struct IntPtr_t 
+{
+	void* ___m_value;
+};
+struct ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455 
+{
+	void* ___begin;
+	int32_t ___length;
+};
+struct Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D 
+{
+	float ___m_XMin;
+	float ___m_YMin;
+	float ___m_Width;
+	float ___m_Height;
+};
+struct RefSafetyRulesAttribute_t085291F6DFFD20957415AA6E9A1C226C3C7B0BC7  : public Attribute_tFDA8EFEFB0711976D22474794576DAF28F7440AA
+{
+	int32_t ___Version;
+};
+struct Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C 
+{
+	float ___m_value;
+};
+struct UInt64_t8F12534CC8FC4B5860F2A2CD1EE79D322E7A41AF 
+{
+	uint64_t ___m_value;
+};
+struct UIntPtr_t 
+{
+	void* ____pointer;
+};
+struct Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 
+{
+	float ___x;
+	float ___y;
+};
+struct Void_t4861ACF8F4594C3437BB48B6E56783494B843915 
+{
+	union
+	{
+		struct
+		{
+		};
+		uint8_t Void_t4861ACF8F4594C3437BB48B6E56783494B843915__padding[1];
+	};
+};
+#pragma pack(push, tp, 1)
+struct __StaticArrayInitTypeSizeU3D12_tCADB9E5CBE8311A3DA48042F8B452E19612B6ED5 
+{
+	union
+	{
+		struct
+		{
+			union
+			{
+			};
+		};
+		uint8_t __StaticArrayInitTypeSizeU3D12_tCADB9E5CBE8311A3DA48042F8B452E19612B6ED5__padding[12];
+	};
+};
+#pragma pack(pop, tp)
+struct ByReference_1_t7BA5A6CA164F770BC688F21C5978D368716465F5 
+{
+	intptr_t ____value;
+};
+struct ByReference_1_t607C1F3BC28B0E21B969461CDB0720FB01A82141 
+{
+	intptr_t ____value;
+};
+struct AccessibilityRole_tE81C1DB448A52DE82A7028F7E363D33A14F929C1 
+{
+	uint8_t ___value__;
+};
+struct AccessibilityScrollDirection_t626D55C3DD113D73AC5D0A8F201860BFC8150FD9 
+{
+	uint8_t ___value__;
+};
+struct AccessibilityState_t3EAB273904DC3E524AAD83A4CB285981C0E1ECF0 
+{
+	uint8_t ___value__;
+};
+struct Delegate_t  : public RuntimeObject
+{
+	intptr_t ___method_ptr;
+	intptr_t ___invoke_impl;
+	RuntimeObject* ___m_target;
+	intptr_t ___method;
+	intptr_t ___delegate_trampoline;
+	intptr_t ___extra_arg;
+	intptr_t ___method_code;
+	intptr_t ___interp_method;
+	intptr_t ___interp_invoke_impl;
+	MethodInfo_t* ___method_info;
+	MethodInfo_t* ___original_method_info;
+	DelegateData_t9B286B493293CD2D23A5B2B5EF0E5B1324C2B77E* ___data;
+	bool ___method_is_virtual;
+};
+struct Delegate_t_marshaled_pinvoke
+{
+	intptr_t ___method_ptr;
+	intptr_t ___invoke_impl;
+	Il2CppIUnknown* ___m_target;
+	intptr_t ___method;
+	intptr_t ___delegate_trampoline;
+	intptr_t ___extra_arg;
+	intptr_t ___method_code;
+	intptr_t ___interp_method;
+	intptr_t ___interp_invoke_impl;
+	MethodInfo_t* ___method_info;
+	MethodInfo_t* ___original_method_info;
+	DelegateData_t9B286B493293CD2D23A5B2B5EF0E5B1324C2B77E* ___data;
+	int32_t ___method_is_virtual;
+};
+struct Delegate_t_marshaled_com
+{
+	intptr_t ___method_ptr;
+	intptr_t ___invoke_impl;
+	Il2CppIUnknown* ___m_target;
+	intptr_t ___method;
+	intptr_t ___delegate_trampoline;
+	intptr_t ___extra_arg;
+	intptr_t ___method_code;
+	intptr_t ___interp_method;
+	intptr_t ___interp_invoke_impl;
+	MethodInfo_t* ___method_info;
+	MethodInfo_t* ___original_method_info;
+	DelegateData_t9B286B493293CD2D23A5B2B5EF0E5B1324C2B77E* ___data;
+	int32_t ___method_is_virtual;
+};
+struct Exception_t  : public RuntimeObject
+{
+	String_t* ____className;
+	String_t* ____message;
+	RuntimeObject* ____data;
+	Exception_t* ____innerException;
+	String_t* ____helpURL;
+	RuntimeObject* ____stackTrace;
+	String_t* ____stackTraceString;
+	String_t* ____remoteStackTraceString;
+	int32_t ____remoteStackIndex;
+	RuntimeObject* ____dynamicMethods;
+	int32_t ____HResult;
+	String_t* ____source;
+	SafeSerializationManager_tCBB85B95DFD1634237140CD892E82D06ECB3F5E6* ____safeSerializationManager;
+	StackTraceU5BU5D_t32FBCB20930EAF5BAE3F450FF75228E5450DA0DF* ___captured_traces;
+	IntPtrU5BU5D_tFD177F8C806A6921AD7150264CCC62FA00CAD832* ___native_trace_ips;
+	int32_t ___caught_in_unmanaged;
+};
+struct Exception_t_marshaled_pinvoke
+{
+	char* ____className;
+	char* ____message;
+	RuntimeObject* ____data;
+	Exception_t_marshaled_pinvoke* ____innerException;
+	char* ____helpURL;
+	Il2CppIUnknown* ____stackTrace;
+	char* ____stackTraceString;
+	char* ____remoteStackTraceString;
+	int32_t ____remoteStackIndex;
+	Il2CppIUnknown* ____dynamicMethods;
+	int32_t ____HResult;
+	char* ____source;
+	SafeSerializationManager_tCBB85B95DFD1634237140CD892E82D06ECB3F5E6* ____safeSerializationManager;
+	StackTraceU5BU5D_t32FBCB20930EAF5BAE3F450FF75228E5450DA0DF* ___captured_traces;
+	Il2CppSafeArray* ___native_trace_ips;
+	int32_t ___caught_in_unmanaged;
+};
+struct Exception_t_marshaled_com
+{
+	Il2CppChar* ____className;
+	Il2CppChar* ____message;
+	RuntimeObject* ____data;
+	Exception_t_marshaled_com* ____innerException;
+	Il2CppChar* ____helpURL;
+	Il2CppIUnknown* ____stackTrace;
+	Il2CppChar* ____stackTraceString;
+	Il2CppChar* ____remoteStackTraceString;
+	int32_t ____remoteStackIndex;
+	Il2CppIUnknown* ____dynamicMethods;
+	int32_t ____HResult;
+	Il2CppChar* ____source;
+	SafeSerializationManager_tCBB85B95DFD1634237140CD892E82D06ECB3F5E6* ____safeSerializationManager;
+	StackTraceU5BU5D_t32FBCB20930EAF5BAE3F450FF75228E5450DA0DF* ___captured_traces;
+	Il2CppSafeArray* ___native_trace_ips;
+	int32_t ___caught_in_unmanaged;
+};
+struct GCHandle_tC44F6F72EE68BD4CFABA24309DA7A179D41127DC 
+{
+	intptr_t ___handle;
+};
+struct RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 
+{
+	intptr_t ___value;
+};
+struct RuntimePlatform_t9A8AAF204603076FCAAECCCC05DA386AEE7BF66E 
+{
+	int32_t ___value__;
+};
+struct RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B 
+{
+	intptr_t ___value;
+};
+struct ScopeTransitionType_t90517899E2686A0715E122C66E11ABF26A02FE8B 
+{
+	int32_t ___value__;
+};
+struct Notification_tED870867AF530FAEB6362B7549AE12223A56C542 
+{
+	uint8_t ___value__;
+};
+struct ScreenReaderStatusOverride_t95BC78D4177D1B8E178BAE4F0D192A040FBE31A6 
+{
+	uint8_t ___value__;
+};
+struct ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 
+{
+	ByReference_1_t7BA5A6CA164F770BC688F21C5978D368716465F5 ____pointer;
+	int32_t ____length;
+};
+struct ReadOnlySpan_1_tC416A5627E04F69CA2947A2A13F0A1DF096CABAC 
+{
+	ByReference_1_t607C1F3BC28B0E21B969461CDB0720FB01A82141 ____pointer;
+	int32_t ____length;
+};
+struct WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642  : public RuntimeObject
+{
+	GCHandle_tC44F6F72EE68BD4CFABA24309DA7A179D41127DC ___handle;
+	bool ___trackResurrection;
+};
+struct AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A  : public RuntimeObject
+{
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* ___focusChanged;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* ___invoked;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___incremented;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___decremented;
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* ___scrolled;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* ___dismissed;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___m_Hierarchy;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* ___childList;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___U3CparentU3Ek__BackingField;
+	String_t* ___m_Label;
+	String_t* ___m_Value;
+	String_t* ___m_Hint;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___m_Frame;
+	Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* ___m_FrameGetter;
+	int32_t ___U3CidU3Ek__BackingField;
+	uint8_t ___m_Role;
+	uint8_t ___m_State;
+	bool ___m_IsActive;
+	bool ___m_AllowsDirectInteraction;
+};
+struct AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ___U3CchildIdsU3Ek__BackingField;
+	String_t* ___U3ClabelU3Ek__BackingField;
+	String_t* ___U3CvalueU3Ek__BackingField;
+	String_t* ___U3ChintU3Ek__BackingField;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___U3CframeU3Ek__BackingField;
+	int32_t ___U3CnodeIdU3Ek__BackingField;
+	int32_t ___U3CparentIdU3Ek__BackingField;
+	uint8_t ___U3CroleU3Ek__BackingField;
+	uint8_t ___U3CstateU3Ek__BackingField;
+	bool ___U3CisActiveU3Ek__BackingField;
+	bool ___U3CallowsDirectInteractionU3Ek__BackingField;
+	bool ___U3CimplementsInvokedU3Ek__BackingField;
+	bool ___U3CimplementsScrolledU3Ek__BackingField;
+	bool ___U3CimplementsDismissedU3Ek__BackingField;
+};
+struct AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_pinvoke
+{
+	Il2CppSafeArray* ___U3CchildIdsU3Ek__BackingField;
+	char* ___U3ClabelU3Ek__BackingField;
+	char* ___U3CvalueU3Ek__BackingField;
+	char* ___U3ChintU3Ek__BackingField;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___U3CframeU3Ek__BackingField;
+	int32_t ___U3CnodeIdU3Ek__BackingField;
+	int32_t ___U3CparentIdU3Ek__BackingField;
+	uint8_t ___U3CroleU3Ek__BackingField;
+	uint8_t ___U3CstateU3Ek__BackingField;
+	int32_t ___U3CisActiveU3Ek__BackingField;
+	int32_t ___U3CallowsDirectInteractionU3Ek__BackingField;
+	int32_t ___U3CimplementsInvokedU3Ek__BackingField;
+	int32_t ___U3CimplementsScrolledU3Ek__BackingField;
+	int32_t ___U3CimplementsDismissedU3Ek__BackingField;
+};
+struct AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_com
+{
+	Il2CppSafeArray* ___U3CchildIdsU3Ek__BackingField;
+	Il2CppChar* ___U3ClabelU3Ek__BackingField;
+	Il2CppChar* ___U3CvalueU3Ek__BackingField;
+	Il2CppChar* ___U3ChintU3Ek__BackingField;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___U3CframeU3Ek__BackingField;
+	int32_t ___U3CnodeIdU3Ek__BackingField;
+	int32_t ___U3CparentIdU3Ek__BackingField;
+	uint8_t ___U3CroleU3Ek__BackingField;
+	uint8_t ___U3CstateU3Ek__BackingField;
+	int32_t ___U3CisActiveU3Ek__BackingField;
+	int32_t ___U3CallowsDirectInteractionU3Ek__BackingField;
+	int32_t ___U3CimplementsInvokedU3Ek__BackingField;
+	int32_t ___U3CimplementsScrolledU3Ek__BackingField;
+	int32_t ___U3CimplementsDismissedU3Ek__BackingField;
+};
+struct MulticastDelegate_t  : public Delegate_t
+{
+	DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* ___delegates;
+};
+struct MulticastDelegate_t_marshaled_pinvoke : public Delegate_t_marshaled_pinvoke
+{
+	Delegate_t_marshaled_pinvoke** ___delegates;
+};
+struct MulticastDelegate_t_marshaled_com : public Delegate_t_marshaled_com
+{
+	Delegate_t_marshaled_com** ___delegates;
+};
+struct SystemException_tCC48D868298F4C0705279823E34B00F4FBDB7295  : public Exception_t
+{
+};
+struct Type_t  : public MemberInfo_t
+{
+	RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B ____impl;
+};
+struct NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A 
+{
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___U3CfocusedNodeU3Ek__BackingField;
+	float ___U3CfontScaleU3Ek__BackingField;
+	bool ___U3CisBoldTextEnabledU3Ek__BackingField;
+	bool ___U3CisClosedCaptioningEnabledU3Ek__BackingField;
+	bool ___U3CisScreenReaderEnabledU3Ek__BackingField;
+	uint8_t ___U3CnotificationU3Ek__BackingField;
+};
+struct NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_pinvoke
+{
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___U3CfocusedNodeU3Ek__BackingField;
+	float ___U3CfontScaleU3Ek__BackingField;
+	int32_t ___U3CisBoldTextEnabledU3Ek__BackingField;
+	int32_t ___U3CisClosedCaptioningEnabledU3Ek__BackingField;
+	int32_t ___U3CisScreenReaderEnabledU3Ek__BackingField;
+	uint8_t ___U3CnotificationU3Ek__BackingField;
+};
+struct NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_com
+{
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___U3CfocusedNodeU3Ek__BackingField;
+	float ___U3CfontScaleU3Ek__BackingField;
+	int32_t ___U3CisBoldTextEnabledU3Ek__BackingField;
+	int32_t ___U3CisClosedCaptioningEnabledU3Ek__BackingField;
+	int32_t ___U3CisScreenReaderEnabledU3Ek__BackingField;
+	uint8_t ___U3CnotificationU3Ek__BackingField;
+};
+struct Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7  : public MulticastDelegate_t
+{
+};
+struct Action_1_tB953813A651C365D3872C6813072676763767BA5  : public MulticastDelegate_t
+{
+};
+struct Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C  : public MulticastDelegate_t
+{
+};
+struct Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A  : public MulticastDelegate_t
+{
+};
+struct Action_1_tF0E1373A391479E6E235E0D82CE1EF1DE6B6C505  : public MulticastDelegate_t
+{
+};
+struct Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22  : public MulticastDelegate_t
+{
+};
+struct Action_2_t9CBDCD394DC135C8A18AB5AF521F1ABF69C12D0E  : public MulticastDelegate_t
+{
+};
+struct Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457  : public MulticastDelegate_t
+{
+};
+struct Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27  : public MulticastDelegate_t
+{
+};
+struct Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075  : public MulticastDelegate_t
+{
+};
+struct Func_2_t47E09CDFE1D3A7BB08314AC4D14D2A4D3B138AC2  : public MulticastDelegate_t
+{
+};
+struct Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07  : public MulticastDelegate_t
+{
+};
+struct ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263  : public SystemException_tCC48D868298F4C0705279823E34B00F4FBDB7295
+{
+	String_t* ____paramName;
+};
+struct InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB  : public SystemException_tCC48D868298F4C0705279823E34B00F4FBDB7295
+{
+};
+struct EmptyArray_1_tE700FA647008891EF64C31436B092B253493667F_StaticFields
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ___Value;
+};
+struct List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95_StaticFields
+{
+	WeakReference_1U5BU5D_t0034577176930ADAC42414BDBAB77A9C81A1A623* ___s_emptyArray;
+};
+struct List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53_StaticFields
+{
+	AccessibilityNodeU5BU5D_t7DC2918BC1F06A7C80A3715179B2FBE0012C7FEB* ___s_emptyArray;
+};
+struct List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73_StaticFields
+{
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ___s_emptyArray;
+};
+struct List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E_StaticFields
+{
+	__CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979* ___s_emptyArray;
+};
+struct List_1_tDBA89B0E21BAC58CFBD3C1F76E4668E3B562761A_StaticFields
+{
+	__Il2CppFullySharedGenericTypeU5BU5D_tCAB6D060972DD49223A834B7EEFEB9FE2D003BEC* ___s_emptyArray;
+};
+struct U3CPrivateImplementationDetailsU3E_t0231CEE312AE0A8C8F1775957786F90C403EA501_StaticFields
+{
+	alignas(1) __StaticArrayInitTypeSizeU3D12_tCADB9E5CBE8311A3DA48042F8B452E19612B6ED5 ___4636993D3E1DA4E9D6B8F87B79E8F7C6D018580D52661950EABC3845C5897A4D;
+};
+struct AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields
+{
+	int32_t ___nextUniqueNodeId;
+	List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* ___s_LiveHierarchies;
+};
+struct AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields
+{
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___s_ActiveHierarchy;
+	DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* _____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting;
+};
+struct AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields
+{
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___screenReaderStatusChanged;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* ___nodeFocusChanged;
+	Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* ___asyncNotificationContexts;
+	DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* _____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting;
+};
+struct AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_StaticFields
+{
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 ___nodeDataFromNative;
+};
+struct AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields
+{
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* ___fontScaleChanged;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___boldTextStatusChanged;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___closedCaptioningStatusChanged;
+	DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* _____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting;
+};
+struct AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields
+{
+	RuntimeObject* ___s_NotificationDispatcher;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___screenReaderStatusChanged;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* ___s_ActiveHierarchyChanged;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* ___nodeFocusChanged;
+	uint8_t ___s_ScreenReaderStatusOverride;
+	DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* _____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting;
+};
+struct String_t_StaticFields
+{
+	String_t* ___Empty;
+};
+struct Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticFields
+{
+	AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* ___s_Instance;
+};
+struct U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_StaticFields
+{
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___U3C0U3E__ScreenReaderStatusChanged;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* ___U3C1U3E__NodeFocusChanged;
+};
+struct Boolean_t09A6377A54BE2F9E6985A8149F19234FD7DDFE22_StaticFields
+{
+	String_t* ___TrueString;
+	String_t* ___FalseString;
+};
+struct Char_t521A6F19B456D956AF452D926C32709DC03D6B17_StaticFields
+{
+	ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* ___s_categoryForLatin1;
+};
+struct IntPtr_t_StaticFields
+{
+	intptr_t ___Zero;
+};
+struct Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticFields
+{
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___kZero;
+};
+struct UIntPtr_t_StaticFields
+{
+	uintptr_t ___Zero;
+};
+struct Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7_StaticFields
+{
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___zeroVector;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___oneVector;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___upVector;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___downVector;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___leftVector;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___rightVector;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___positiveInfinityVector;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___negativeInfinityVector;
+};
+struct Type_t_StaticFields
+{
+	Binder_t91BFCE95A7057FADF4D8A1A342AFE52872246235* ___s_defaultBinder;
+	Il2CppChar ___Delimiter;
+	TypeU5BU5D_t97234E1129B564EB38B8D85CAC2AD8B5B9522FFB* ___EmptyTypes;
+	RuntimeObject* ___Missing;
+	MemberFilter_tF644F1AE82F611B677CE1964D5A3277DDA21D553* ___FilterAttribute;
+	MemberFilter_tF644F1AE82F611B677CE1964D5A3277DDA21D553* ___FilterName;
+	MemberFilter_tF644F1AE82F611B677CE1964D5A3277DDA21D553* ___FilterNameIgnoreCase;
+};
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+struct NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152  : public RuntimeArray
+{
+	ALIGN_FIELD (8) NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A m_Items[1];
+
+	inline NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)&((m_Items + index)->___U3CfocusedNodeU3Ek__BackingField), (void*)NULL);
+	}
+	inline NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A value)
+	{
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)&((m_Items + index)->___U3CfocusedNodeU3Ek__BackingField), (void*)NULL);
+	}
+};
+struct Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C  : public RuntimeArray
+{
+	ALIGN_FIELD (8) int32_t m_Items[1];
+
+	inline int32_t GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline int32_t* GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, int32_t value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+	}
+	inline int32_t GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline int32_t* GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, int32_t value)
+	{
+		m_Items[index] = value;
+	}
+};
+struct DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771  : public RuntimeArray
+{
+	ALIGN_FIELD (8) Delegate_t* m_Items[1];
+
+	inline Delegate_t* GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline Delegate_t** GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, Delegate_t* value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+	inline Delegate_t* GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline Delegate_t** GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, Delegate_t* value)
+	{
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+};
+struct __CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979  : public RuntimeArray
+{
+	ALIGN_FIELD (8) Il2CppSharedGenericObject* m_Items[1];
+
+	inline Il2CppSharedGenericObject* GetAt(il2cpp_array_size_t index) const
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items[index];
+	}
+	inline Il2CppSharedGenericObject** GetAddressAt(il2cpp_array_size_t index)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		return m_Items + index;
+	}
+	inline void SetAt(il2cpp_array_size_t index, Il2CppSharedGenericObject* value)
+	{
+		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+	inline Il2CppSharedGenericObject* GetAtUnchecked(il2cpp_array_size_t index) const
+	{
+		return m_Items[index];
+	}
+	inline Il2CppSharedGenericObject** GetAddressAtUnchecked(il2cpp_array_size_t index)
+	{
+		return m_Items + index;
+	}
+	inline void SetAtUnchecked(il2cpp_array_size_t index, Il2CppSharedGenericObject* value)
+	{
+		m_Items[index] = value;
+		Il2CppCodeGenWriteBarrier((void**)m_Items + index, (void*)value);
+	}
+};
+
+
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppFullySharedGenericAny* ReadOnlySpan_1_GetPinnableReference_m9D6823661F0B12D72F4403789EFBE9FB85F765B0_fshared (ReadOnlySpan_1_tC416A5627E04F69CA2947A2A13F0A1DF096CABAC* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t ReadOnlySpan_1_get_Length_m4430960CA0D0458B1A1106DD246CA9AB746B5DB2_fshared_inline (ReadOnlySpan_1_tC416A5627E04F69CA2947A2A13F0A1DF096CABAC* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Queue_1_get_Count_mE6103188ACDEC07F90F2D2986554730D18029750_fshared_inline (Queue_1_t00794C5F46E3254E713B03F949E6AB3A1AB1FD41* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* Queue_1_ToArray_m0D55F3F75F7C3F833E385896B9F9D2C3BAF5B805 (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Queue_1_Clear_mC0664AD9450C784FED4111974E4E74294B79E87C (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_inline (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* __this, bool ___0_obj, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_mDB8F7C7381C08B4DCE4E409D2FA4073BC17F90B5_gshared_inline (Action_1_tF0E1373A391479E6E235E0D82CE1EF1DE6B6C505* __this, Il2CppSharedGenericObject* ___0_obj, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR PooledObject_1_t2C2287E441A351DB1EDBB6A3671E06D7AE5E5F79 CollectionPool_2_Get_m250273D478FE8CF478F26693DB52E9AF1C2C20F7_gshared (Il2CppSharedGenericObject** ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PooledObject_1_System_IDisposable_Dispose_mC102934D159282FC2B8B099CF254B3F72613CC6B_gshared (PooledObject_1_t2C2287E441A351DB1EDBB6A3671E06D7AE5E5F79* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, int32_t ___0_item, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t List_1_get_Count_mD2ED26ACAF3BAF386FFEA83893BA51DB9FD8BA30_fshared_inline (List_1_tDBA89B0E21BAC58CFBD3C1F76E4668E3B562761A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* List_1_ToArray_m65479FB75A5FE539EA1A0D6681172717D23CEAAA (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AccessibilityManager_U3CInternal_GetNextOrPreviousSiblingIdU3Eg__IndexOfU7C32_0_TisIl2CppSharedGenericObject_m4647974F233F099461A5180AF868DBC8DB7051F2_gshared (Il2CppSharedGenericObject* ___0_elementToFind, RuntimeObject* ___1_list, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Queue_1_Enqueue_m841A6D1049C0BCBDFA331052CB187AE4E7B4B377 (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A ___0_item, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559 (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* Array_Empty_TisInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_m4D53E0E0F90F37AD5DBFD2DC75E52406F90C7ABC_inline (const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline (Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* __this, float ___0_obj, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mA8C3AC97D1F076EA5D1D0C10CEE6BD3E94711501 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mDF5EF31AC1ADD4373D136754E84CC2A4BA4E065C_gshared (Action_1_tF0E1373A391479E6E235E0D82CE1EF1DE6B6C505* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Dictionary_2__ctor_m543A280CD3F7D7BB017BDEE2AAB95327542DD8A2_gshared (Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1__ctor_m7378BA5FBCA1E88080985FB810820B3F47DAD54C_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Stack_1__ctor_mA82336FCC2F6212A9F630B99D6A20C2A8AD20347_gshared (Stack_1_t0CA5713F7DD620D4C839FC6F19CEA972026B8212* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void WeakReference_1__ctor_m2DF2E9240755AD44CD007215336336988FB94970_gshared (WeakReference_1_t1F6FA975EAE72BD674152D029627A536B687C180* __this, Il2CppSharedGenericObject* ___0_target, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void List_1_Add_m0CE6E39234ED33F5195AABC8029D06D4756C75C1_gshared_inline (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, Il2CppSharedGenericObject* ___0_item, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Dictionary_2_TryGetValue_mE84CAE1C2C3C804992294A454700ECB3273CA55C_gshared (Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7* __this, int32_t ___0_key, Il2CppSharedGenericObject** ___1_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t List_1_IndexOf_m4B13B6BE7AA6327431F1BE406264329892975DE9_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, Il2CppSharedGenericObject* ___0_item, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Dictionary_2_Remove_m07FA12992B3DAD86BD9CD3797525EBC22BE69E15_gshared (Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7* __this, int32_t ___0_key, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool List_1_Contains_m63E643DC9A821297E2EBF9085D93B39BFC2F9DCE_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, Il2CppSharedGenericObject* ___0_item, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool List_1_Remove_m0AC731A08F1400089DD478E2D366804833660796_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, Il2CppSharedGenericObject* ___0_item, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1_AddRange_m655A34E010FCB41069350D2D616558180A0C0AFF_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, RuntimeObject* ___0_collection, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueCollection_t20B4A413B40603707CB912BD61898CA43B3C28FF* Dictionary_2_get_Values_mE0B10BA7C459A85A1EE51D0C9A9145C5926D35ED_gshared (Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Enumerator_t009460ACB28A61E6296F82664EEC01F252DB11B6 ValueCollection_GetEnumerator_mA810B6E3E914E5129B988B8976D4360D0ABD3832_gshared (ValueCollection_t20B4A413B40603707CB912BD61898CA43B3C28FF* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Enumerator_Dispose_mB05777B182DD6D8C5ED21811C2CA95405D2743F8_fshared (Enumerator_tEEF12A9EDAAA0461A72ED9491F6AC20B22440222* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Il2CppSharedGenericObject* Enumerator_get_Current_m49F2B2DBCDA25DE9085A4620D74BA65B2F86F2EE_gshared_inline (Enumerator_t009460ACB28A61E6296F82664EEC01F252DB11B6* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Func_1_Invoke_mB159D2E8978B240577A1C7A203FACF1B0F811011_inline (Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Enumerator_MoveNext_m0EA71912BE05E7C2562CC12823908BB575EC828A_gshared (Enumerator_t009460ACB28A61E6296F82664EEC01F252DB11B6* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppSharedGenericObject* List_1_get_Item_m02336594E8F76D7313E2BCB7A3ED5ABD13B4D515_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, int32_t ___0_index, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool WeakReference_1_TryGetTarget_mBE4F373E7AC9285E659FCC2CE05E7820CF84C814_gshared (WeakReference_1_t1F6FA975EAE72BD674152D029627A536B687C180* __this, Il2CppSharedGenericObject** ___0_target, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Dictionary_2_ContainsKey_m4A4E98C56B428A238653A5D58BD1E9AA00496B6C_gshared (Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7* __this, int32_t ___0_key, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void List_1_RemoveAt_m36F68EA689DB109415094085A496D5EA21E2F23C_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, int32_t ___0_index, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Dictionary_2_set_Item_m2BB6CF3A683DE145DB22935870F3C63F3E8E3027_gshared (Dictionary_2_t36B17C1CDA9BE4EE8C94D25A0DC9A7F4C75D51D7* __this, int32_t ___0_key, Il2CppSharedGenericObject* ___1_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Enumerator_tC367FBE981D257FF6A6357382526F6EC9FF3B2F9 List_1_GetEnumerator_mD48177D95D4B5D6A9D8E84E2477668C2850DD5D9_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Enumerator_Dispose_mFE1EBE6F6425283FEAEAE7C79D02CDE4F9D367E8_fshared (Enumerator_tF5AC6CD19D283FBD724440520CEE68FE2602F7AF* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Il2CppSharedGenericObject* Enumerator_get_Current_mA50CED82C4671CC4E1D82333FAC2587F700565D0_gshared_inline (Enumerator_tC367FBE981D257FF6A6357382526F6EC9FF3B2F9* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Enumerator_MoveNext_m2B096A69E95EF2C7A223BA853D66AEC59C4A5C25_gshared (Enumerator_tC367FBE981D257FF6A6357382526F6EC9FF3B2F9* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void List_1_Clear_mCCC05B98943E8F4E0F6FBF47063A269048AE71E5_gshared_inline (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_2_Invoke_m693D2029CB84EAEDE9664FF5FB93998D9BE987D9_gshared_inline (Action_2_t9CBDCD394DC135C8A18AB5AF521F1ABF69C12D0E* __this, Il2CppSharedGenericObject* ___0_arg1, bool ___1_arg2, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Func_1_Invoke_mBB7F37C468451AF57FAF31635C544D6B8C4373B2_inline (Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Func_2_Invoke_mDD5AFB4E5492F56E47B3CC8A9784395B31C1720C_gshared_inline (Func_2_t47E09CDFE1D3A7BB08314AC4D14D2A4D3B138AC2* __this, uint8_t ___0_arg, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ReadOnlySpan_1__ctor_mFA6EE52BCF39100AE30C79E73F0F972182D0CA2A_fshared_inline (ReadOnlySpan_1_tC416A5627E04F69CA2947A2A13F0A1DF096CABAC* __this, Il2CppFullySharedGenericAny* ___0_ptr, int32_t ___1_length, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_NO_INLINE IL2CPP_METHOD_ATTR void List_1_AddWithResize_m378B392086AAB6F400944FA9839516326B3F7BB8 (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, int32_t ___0_item, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_NO_INLINE IL2CPP_METHOD_ATTR void List_1_AddWithResize_mCC24A812DFC30C3DE2230E3C8EE705871C1DFF81_gshared (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, Il2CppSharedGenericObject* ___0_item, const RuntimeMethod* method) ;
+
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Attribute__ctor_m79ED1BF1EE36D1E417BA89A0D9F91F8AAD8D19E2 (Attribute_tFDA8EFEFB0711976D22474794576DAF28F7440AA* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2 (RuntimeObject* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Delegate_t* Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00 (Delegate_t* ___0_a, Delegate_t* ___1_b, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Delegate_t* Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3 (Delegate_t* ___0_source, Delegate_t* ___1_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Application_get_platform_m59EF7D6155D18891B24767F83F388160B1FF2138 (const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool StringMarshaller_TryMarshalEmptyOrNullString_mA7E06E9C8BEF97EC745F7DE392C854F5F5B49999_inline (String_t* ___0_s, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___1_managedSpanWrapper, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 MemoryExtensions_AsSpan_m0EB07912D71097A8B05F586158966837F5C3DB38_inline (String_t* ___0_text, const RuntimeMethod* method) ;
+inline Il2CppChar* ReadOnlySpan_1_GetPinnableReference_mB710059C1A1A30270065958DE8345808C6683638 (ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1* __this, const RuntimeMethod* method)
+{
+	return ((  Il2CppChar* (*) (ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1*, const RuntimeMethod*))ReadOnlySpan_1_GetPinnableReference_m9D6823661F0B12D72F4403789EFBE9FB85F765B0_fshared)(__this, method);
+}
+inline int32_t ReadOnlySpan_1_get_Length_m36BD32453530B535FE60A8123643219FEAABC351_inline (ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1* __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1*, const RuntimeMethod*))ReadOnlySpan_1_get_Length_m4430960CA0D0458B1A1106DD246CA9AB746B5DB2_fshared_inline)(__this, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ManagedSpanWrapper__ctor_m64EF660BE4BF42BC17706387C68D2BCE779802EF (ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* __this, void* ___0_begin, int32_t ___1_length, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendPageScrolledNotification_Injected_mF4FFCF588FA56D0EEA598190DB95735EF80E145E (ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___0_announcement, int32_t ___1_nodeId, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_Initialize_mDB3A5CE4DA477AF876D3A1DAB0577B559CEA1063 (const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B_inline (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Internal_Update_Impl_mD9FEB20F1BCAE0DF4BE6895B28BBD4F9A5AF66E7 (AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* __this, const RuntimeMethod* method) ;
+inline int32_t Queue_1_get_Count_mFCF6B2262BA68FBF7AD3DE1B323BC76126AC7E6F_inline (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF*, const RuntimeMethod*))Queue_1_get_Count_mE6103188ACDEC07F90F2D2986554730D18029750_fshared_inline)(__this, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Monitor_Exit_m05B2CF037E2214B3208198C282490A2A475653FA (RuntimeObject* ___0_obj, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Monitor_Enter_m3CDB589DA1300B513D55FDCFB52B63E879794149 (RuntimeObject* ___0_obj, bool* ___1_lockTaken, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* Queue_1_ToArray_m0D55F3F75F7C3F833E385896B9F9D2C3BAF5B805 (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Queue_1_Clear_mC0664AD9450C784FED4111974E4E74294B79E87C (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityManager_GetExclusiveLock_m81EB3F3F7018C08A22AE25AB3554AA1EF02EC2C7 (const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t NotificationContext_get_notification_m2A2FA41995A0BD094609638A31DD54477795B268_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool NotificationContext_get_isScreenReaderEnabled_mCA89CB7D5277069EA548AB04D450D1A3FA43251C_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_inline (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* __this, bool ___0_obj, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* NotificationContext_get_focusedNode_mF9BD07AF6E1342F91F7238AEC886D6D1BB1F72F9_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_InvokeFocusChanged_m79E2A5C2D663F133B2633467738C18F117E6BE8A (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_isNodeFocused, const RuntimeMethod* method) ;
+inline void Action_1_Invoke_m7C5AFCE416A088DEAF3A2C7AC190C5D3E3F02EAB_inline (Action_1_tB953813A651C365D3872C6813072676763767BA5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_obj, const RuntimeMethod* method)
+{
+	((  void (*) (Action_1_tB953813A651C365D3872C6813072676763767BA5*, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, const RuntimeMethod*))Action_1_Invoke_mDB8F7C7381C08B4DCE4E409D2FA4073BC17F90B5_gshared_inline)(__this, ___0_obj, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float NotificationContext_get_fontScale_mF7F3CCC0FA60799DA2F89923A247B6AB0CB82CEC_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_InvokeFontScaleChanged_m01DE529AC72A0FBE344F62C7E03FF028E7C196D0 (float ___0_newFontScale, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool NotificationContext_get_isBoldTextEnabled_mFC0C3B09FC0FE5BF822D07DFC0961402F5084E11_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_InvokeBoldTextStatusChanged_mE3FAB90ED74180EF706A8AA160628EB14C202E7D (bool ___0_enabled, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool NotificationContext_get_isClosedCaptioningEnabled_mDEE8525771D32877ECF4A722E21C7A8EEF4477F2_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_InvokeClosedCaptionStatusChanged_m501523ED4BB118A6FE6370D1C617ADDB007EE8A4 (bool ___0_enabled, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* AssistiveSupport_get_activeHierarchy_m6D7A736CDA7CF9F386474EF3FCE76AEAF6429FCE (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_RefreshNodeFramesWithoutResetting_m65F99FCC00539444FA3C6E6EE58913A6CDB64A06 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityHierarchyService_GetRootNodes_mBC616F3C465ADCD98C5E1C89C61DBABB9D4F869E (const RuntimeMethod* method) ;
+inline PooledObject_1_t9CB3B8254592D2A8A28461F56F28442CBB5BE8DE CollectionPool_2_Get_mAC90788170550C49BE7E07E08DC24C6F4B1F282B (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73** ___0_value, const RuntimeMethod* method)
+{
+	return ((  PooledObject_1_t9CB3B8254592D2A8A28461F56F28442CBB5BE8DE (*) (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73**, const RuntimeMethod*))CollectionPool_2_Get_m250273D478FE8CF478F26693DB52E9AF1C2C20F7_gshared)(___0_value, method);
+}
+inline void PooledObject_1_System_IDisposable_Dispose_m8625488F4A366060C813FE28136D9DF4F3CE5287 (PooledObject_1_t9CB3B8254592D2A8A28461F56F28442CBB5BE8DE* __this, const RuntimeMethod* method)
+{
+	((  void (*) (PooledObject_1_t9CB3B8254592D2A8A28461F56F28442CBB5BE8DE*, const RuntimeMethod*))PooledObject_1_System_IDisposable_Dispose_mC102934D159282FC2B8B099CF254B3F72613CC6B_gshared)(__this, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, int32_t ___0_item, const RuntimeMethod* method) ;
+inline int32_t List_1_get_Count_mF590592E32D421DE2C6E2F0D5C2F62FB14CCEFDF_inline (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73*, const RuntimeMethod*))List_1_get_Count_mD2ED26ACAF3BAF386FFEA83893BA51DB9FD8BA30_fshared_inline)(__this, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* List_1_ToArray_m65479FB75A5FE539EA1A0D6681172717D23CEAAA (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SetAccessibilityNodeDataPtr_Injected_m37C361324A4DEEE4DF1E840D68AAA368ED250EE4 (intptr_t ___0_destNodeDataPtr, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___1_sourceNodeData, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData__ctor_m53E494CD6046C06089BF891F0B58B60AEEAA57D8 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70 (int32_t ___0_id, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___1_node, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_GetNodeData_m6C7765891167AB6E820D68F4AF89F891F03ACE2C (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___0_nodeData, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_Internal_GetNode_mA5DBEEE6012BF17E04200FCC028B0729E3F67CA1 (int32_t ___0_nodeId, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___1_nodeData, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SetAccessibilityNodeDataPtr_m357846DF16057EF0615E77BEF8C200C387BD007B (intptr_t ___0_destNodeDataPtr, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 ___1_sourceNodeData, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchyService_TryGetNodeAt_m55903BDF489201293F536EA723DE3E0C0CC78538 (float ___0_x, float ___1_y, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___2_node, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8 (String_t* ___0_format, RuntimeObject* ___1_arg0, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ArgumentException__ctor_m026938A67AF9D36BB7ED27F80425D7194B514465 (ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263* __this, String_t* ___0_message, const RuntimeMethod* method) ;
+inline int32_t AccessibilityManager_U3CInternal_GetNextOrPreviousSiblingIdU3Eg__IndexOfU7C32_0_TisAccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_m3F20D97314A4DC2A7496FB77FD560CE21210FC4F (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_elementToFind, RuntimeObject* ___1_list, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, RuntimeObject*, const RuntimeMethod*))AccessibilityManager_U3CInternal_GetNextOrPreviousSiblingIdU3Eg__IndexOfU7C32_0_TisIl2CppSharedGenericObject_m4647974F233F099461A5180AF868DBC8DB7051F2_gshared)(___0_elementToFind, ___1_list, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, uint8_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_isScreenReaderEnabled_m3EE5C6A100E4C21E0B1E160A379BE5CF493E8174_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_QueueNotification_m78C7248860B35C51F688B0BE377A54155D6CC9C5 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A ___0_notification, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_QueueNotification_Impl_m79A6F61FECB1C141C29CB5C6A48098027502C8A6 (AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* __this, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A ___0_notification, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Queue_1_Enqueue_m841A6D1049C0BCBDFA331052CB187AE4E7B4B377 (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A ___0_item, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExclusiveLock__ctor_m875188F2E41DC8113A37A71CE4DC8B6707D265F5 (ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559 (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_remove_screenReaderStatusChanged_m2D03E603E74E4418CBA1C91C107AAB82ACABB010 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_remove_nodeFocusChanged_mE608913E1DAAD6F32EA974A9B26E66E6EE0C2203 (Action_1_tB953813A651C365D3872C6813072676763767BA5* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Type_t* Type_GetTypeFromHandle_m6062B81682F79A4D6DF2640692EE6D9987858C57 (RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B ___0_handle, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DelegateAutoCleanup__ctor_mB474BD27BE760BFCB12ECA971C91A5626570CCB1 (DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* __this, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_cleanup, Type_t* ___1_scopeType, int32_t ___2_cleanOn, String_t* ___3_ownerDescription, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager__ctor_mD7167E062476143EA738D3027E235244C4F59AAC (AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Lock_m8B3C3A53D1D61AA599B54EF84C945C85E052816C (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Object_Finalize_mC98C96301CCABFE00F1A7EF8E15DF507CACD42B2 (RuntimeObject* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExclusiveLock_InternalDispose_mE29AF9E4A0FDD5CBB3D5E0D0D9BD5B9DD2602BD3 (ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Unlock_mFD453A428800D2A59908EF9AA62791E497028110 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GC_SuppressFinalize_m71815DBD5A0CD2EA1BE43317B08B7A14949EDC65 (RuntimeObject* ___0_obj, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, int32_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_parentId_mCD60B5E43B15577CE8DFBDE445F2F154FE5858A3_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, int32_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* Array_Empty_TisInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_m4D53E0E0F90F37AD5DBFD2DC75E52406F90C7ABC_inline (const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_childIds_m8C2EBFEC9C66F77099AB7A4344C82445D436E036_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_isActive_mE75907C1ADFCF6526A00AB5B3C9601C0C69698AD_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_frame_m6FF1A016E9D607D767C76F3BD3182824EFB4CF78_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_label_mE1C2F563B22C49F0D6D5F4C6CB504D0D0ED89714_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_value_mE50F323A25771EDC248C28C56677EB3C1F166B2F_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_hint_m06DFA8DE490A72C91BDD9A2CE5C8160E02FF617C_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_role_m3DCC606228DB09F8B56B4B89E99D8DE4A24648C3_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, uint8_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_state_m6C38957BE9C08063A104D6EEFACC0206581F29D1_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, uint8_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_allowsDirectInteraction_m62C76A306BD2E6D07BFE16BAF71F80B12A8E70F2_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsInvoked_m8720CC94405189346F209D963414FDE9BBFD33E7_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsScrolled_mBBBEABF249F6D8DE3B6F813F7A949447132CE75D_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsDismissed_m9737F36ADF034BB82CFC756370949F79724542CD_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_Injected_m5B17DDB4460B41758AF6FF7B4B3D11295C331F72 (intptr_t ___0_nodeDataPtr, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___1_ret, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, float ___0_x, float ___1_y, float ___2_width, float ___3_height, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_m05C26559A9F244250CAC1D57A6AEB8E87136BBDD (intptr_t ___0_nodeDataPtr, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_CreateNativeNodeWithData_Injected_m852E2BE2401AD54201003B764313F70B94084373 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___0_nodeData, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetLabel_Injected_mB96FB032C53FF6BB86DDE08B9187F804B88D18CC (int32_t ___0_nodeId, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___1_label, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetValue_Injected_mAA23F61815EA7A85A2DD8DE825266B278718878E (int32_t ___0_nodeId, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___1_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetFrame_Injected_mE6A1B2BE1CB65747C9A702A529AB1FC60D6CCFA0 (int32_t ___0_nodeId, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* ___1_frame, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_NotifyFocusChanged_mEA14C3D3534CB0920ECD5AFF32350855BC6FD5E8 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_isNodeFocused, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeNodeInvoked_m459CEC909DA79CBFEEA137F60F334AA463FBF508 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeIncremented_m07CDEB499EB9E270A5EAF773DF91453CCF4D0E0A (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeDecremented_m7033425C8A2EDEDCABFF5B6D92C49B5EB40ADFAE (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeScrolled_m0A399DA9A91A6947DE618048D4398B2E0B6F91ED (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, uint8_t ___0_direction, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeDismissed_mDBB249D553944DD2A427121AB9A8ECB673456129 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_fontScale_m896C4DD01D56C9589F4B1D0C36E601D228E18611_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, float ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_isBoldTextEnabled_m3A37BD8251B1174EE2814AD7301429338B611E39_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_isClosedCaptioningEnabled_mCAC73C4CB87325895FEAF8BDD027AB37FFABEBDF_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline (Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* __this, float ___0_obj, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_remove_fontScaleChanged_mFE56D064F033FDC21BE20EBB25394F91D0558B76 (Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_remove_boldTextStatusChanged_m08DCA1B84D6E5B8281E644C7108B14388DD530D8 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_remove_closedCaptioningStatusChanged_m00634FB22C7BA06DFC9972F741BF90EA02EB48DA (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* AccessibilityHierarchyService_get_activeHierarchy_mED5C156331C7012F530911AF84C50A96F476BB78_inline (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Application_get_isEditor_mEAC51E3ACE6DCE438087FB14BD75A3C219D354D0 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_get_isSupportedPlatform_m4DC359E2182A34E264B3F4BE4F4268E84EB19B25 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987 (String_t* ___0_format, RuntimeObject* ___1_arg0, RuntimeObject* ___2_arg1, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Concat_m9E3155FB84015C823606188F53B47CB44C444991 (String_t* ___0_str0, String_t* ___1_str1, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2 (RuntimeObject* ___0_message, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AssistiveSupport_get_isScreenReaderEnabled_m9769DC0E61E158E2E11AC637C4122B29D1239B80 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchyService_set_activeHierarchy_mA205CD1E11ACCDDC9A7894B9FD85240DC7C2414A (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___0_value, const RuntimeMethod* method) ;
+inline void Action_1_Invoke_mF48A6C9F2CE7D5BAD51D668ED3073713A875F132_inline (Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* __this, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___0_obj, const RuntimeMethod* method)
+{
+	((  void (*) (Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*, const RuntimeMethod*))Action_1_Invoke_mDB8F7C7381C08B4DCE4E409D2FA4073BC17F90B5_gshared_inline)(__this, ___0_obj, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t AssistiveSupport_get_screenReaderStatusOverride_m7E99863A89441D5D13986E1ACF47D1B0F88DAED0_inline (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_IsScreenReaderEnabled_m23258F035C878DE1E60F45AADDAB82701592B2F2 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_mA8C3AC97D1F076EA5D1D0C10CEE6BD3E94711501 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_add_screenReaderStatusChanged_m3F58FA8BC33AA1A47825CE70167A3CCB2B71B696 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) ;
+inline void Action_1__ctor_mE888483BBBD9EFB1BAAEF97D4FEB78FC03F6DDDD (Action_1_tB953813A651C365D3872C6813072676763767BA5* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method)
+{
+	((  void (*) (Action_1_tB953813A651C365D3872C6813072676763767BA5*, RuntimeObject*, intptr_t, const RuntimeMethod*))Action_1__ctor_mDF5EF31AC1ADD4373D136754E84CC2A4BA4E065C_gshared)(__this, ___0_object, ___1_method, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_add_nodeFocusChanged_m5BFCE49D472600D1544C25A28931D8FBCD032CFA (Action_1_tB953813A651C365D3872C6813072676763767BA5* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationDispatcher__ctor_m4C2107C7F72DA9205175A3D3F5832F328E548F68 (NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_remove_screenReaderStatusChanged_mCABFE605338A13DF4674ED40028E8977D9DA4683 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_remove_s_ActiveHierarchyChanged_mE75EBA7457E6FAE643BC013EA0597E64E53CFC7F (Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_remove_nodeFocusChanged_m689CEE72AFFECB856FF990402548D3DFF4A73A73 (Action_1_tB953813A651C365D3872C6813072676763767BA5* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendPageScrolledNotification_m0EEDD73A091FD235AEAA7B961E6A2B36DFB5E82F (String_t* ___0_announcement, int32_t ___1_nodeId, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendScreenChangedNotification_mC1D8C4C4AF086E421F5F2D8D73B94A25BC4719A3 (int32_t ___0_nodeId, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendLayoutChangedNotification_m4EFEC2788E036F10F9F842FFB0526B6D40392806 (int32_t ___0_nodeId, const RuntimeMethod* method) ;
+inline void Dictionary_2__ctor_m86E825F9B6B18DCC7FC2D402D2FA015E5EBBDA5B (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* __this, const RuntimeMethod* method)
+{
+	((  void (*) (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F*, const RuntimeMethod*))Dictionary_2__ctor_m543A280CD3F7D7BB017BDEE2AAB95327542DD8A2_gshared)(__this, method);
+}
+inline void List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, const RuntimeMethod*))List_1__ctor_m7378BA5FBCA1E88080985FB810820B3F47DAD54C_gshared)(__this, method);
+}
+inline void Stack_1__ctor_m93F6B832714F6F57FD517F5873763DD334A5C827 (Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08* __this, const RuntimeMethod* method)
+{
+	((  void (*) (Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08*, const RuntimeMethod*))Stack_1__ctor_mA82336FCC2F6212A9F630B99D6A20C2A8AD20347_gshared)(__this, method);
+}
+inline void WeakReference_1__ctor_m23529785797972D83A05E54FBED766B6FF222F6E (WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642* __this, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___0_target, const RuntimeMethod* method)
+{
+	((  void (*) (WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642*, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*, const RuntimeMethod*))WeakReference_1__ctor_m2DF2E9240755AD44CD007215336336988FB94970_gshared)(__this, ___0_target, method);
+}
+inline void List_1_Add_m0D5F1CC955E95EF0D789C2D031BC6B6C9F0BFB1E_inline (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* __this, WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642* ___0_item, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95*, WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642*, const RuntimeMethod*))List_1_Add_m0CE6E39234ED33F5195AABC8029D06D4756C75C1_gshared_inline)(__this, ___0_item, method);
+}
+inline bool Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* __this, int32_t ___0_key, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___1_value, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F*, int32_t, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A**, const RuntimeMethod*))Dictionary_2_TryGetValue_mE84CAE1C2C3C804992294A454700ECB3273CA55C_gshared)(__this, ___0_key, ___1_value, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityHierarchy_U3CTryGetNodeAtU3Eg__FindNodeContainingPointU7C17_0_mEC7D67B953CAA59CECFBC33103783504CA59F3BC (RuntimeObject* ___0_nodes, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_pos, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_ContainsNode_mAB1C985B282D3A6C87BE7FB024A2045C4C688661 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityHierarchy_CreateNodeAndSetParent_mC87E1ECF938242DD49D7FF794AAFD96E076AF2A7 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, int32_t ___0_childIndex, String_t* ___1_label, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___2_parent, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C (String_t* ___0_format, RuntimeObject* ___1_arg0, RuntimeObject* ___2_arg1, RuntimeObject* ___3_arg2, const RuntimeMethod* method) ;
+inline int32_t List_1_IndexOf_mD50FAD5448793455C1A26B0A581301859EB1BF32 (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_item, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, const RuntimeMethod*))List_1_IndexOf_m4B13B6BE7AA6327431F1BE406264329892975DE9_gshared)(__this, ___0_item, method);
+}
+inline int32_t List_1_get_Count_mC7892BF561DF2D70FECAA89AAC2EBF945FB23519_inline (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, const RuntimeMethod*))List_1_get_Count_mD2ED26ACAF3BAF386FFEA83893BA51DB9FD8BA30_fshared_inline)(__this, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_CheckForLoopsAndSetParent_mCF97702E30A1795242B5C548D5B276781B789715 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___1_parent, int32_t ___2_index, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_NotifyHierarchyChanged_mCFBFDB73080EC9C8A52EBA4E08B12EF7EDB7A158 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_U3CRemoveNodeU3Eg__RemoveFromNodesU7C21_0_m67C4EF9F0CF1E1EDAC81BC7C16798D4CB518A327 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_child, const RuntimeMethod* method) ;
+inline bool Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4 (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* __this, int32_t ___0_key, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F*, int32_t, const RuntimeMethod*))Dictionary_2_Remove_m07FA12992B3DAD86BD9CD3797525EBC22BE69E15_gshared)(__this, ___0_key, method);
+}
+inline bool List_1_Contains_m95E63664A22F06510F56F7447EE6508B82E68A90 (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_item, const RuntimeMethod* method)
+{
+	return ((  bool (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, const RuntimeMethod*))List_1_Contains_m63E643DC9A821297E2EBF9085D93B39BFC2F9DCE_gshared)(__this, ___0_item, method);
+}
+inline bool List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708 (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_item, const RuntimeMethod* method)
+{
+	return ((  bool (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, const RuntimeMethod*))List_1_Remove_m0AC731A08F1400089DD478E2D366804833660796_gshared)(__this, ___0_item, method);
+}
+inline void List_1_AddRange_mBF34D4B0380753E4685214AA9BF57E7CAD181B79 (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, RuntimeObject* ___0_collection, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, RuntimeObject*, const RuntimeMethod*))List_1_AddRange_m655A34E010FCB41069350D2D616558180A0C0AFF_gshared)(__this, ___0_collection, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_Destroy_m54D5AB2D3C8554C7A46EB17EEECBA2A988FAFF32 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_destroyChildren, const RuntimeMethod* method) ;
+inline ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182* Dictionary_2_get_Values_m0867288B2AD4F06BEB7ECB9856E06E40DBA57733 (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* __this, const RuntimeMethod* method)
+{
+	return ((  ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182* (*) (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F*, const RuntimeMethod*))Dictionary_2_get_Values_mE0B10BA7C459A85A1EE51D0C9A9145C5926D35ED_gshared)(__this, method);
+}
+inline Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D ValueCollection_GetEnumerator_mDF548D11AA632D4C75A3210EBCE291F4453CFA36 (ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182* __this, const RuntimeMethod* method)
+{
+	return ((  Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D (*) (ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182*, const RuntimeMethod*))ValueCollection_GetEnumerator_mA810B6E3E914E5129B988B8976D4360D0ABD3832_gshared)(__this, method);
+}
+inline void Enumerator_Dispose_mCC93554BD6085AD9E91D749F73BB3128079BC3C5 (Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D* __this, const RuntimeMethod* method)
+{
+	((  void (*) (Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D*, const RuntimeMethod*))Enumerator_Dispose_mB05777B182DD6D8C5ED21811C2CA95405D2743F8_fshared)(__this, method);
+}
+inline AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* Enumerator_get_Current_m74C98BEE6C39636BFEBB9DCCC83C4C37172AA7FA_inline (Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D* __this, const RuntimeMethod* method)
+{
+	return ((  AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* (*) (Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D*, const RuntimeMethod*))Enumerator_get_Current_m49F2B2DBCDA25DE9085A4620D74BA65B2F86F2EE_gshared_inline)(__this, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* AccessibilityNode_get_frameGetter_mF34AC4C142A58E66A2D86C1F9947E99B2948CEFB_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D AccessibilityNode_get_frame_m20553D15C2ACFD776F44C9BDA3EE0FDB5CBB1C59 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Func_1_Invoke_mB159D2E8978B240577A1C7A203FACF1B0F811011_inline (Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_frame_m3A1CFA5A12F99EE52B78CCECE7E4E5B8A1CCCF1B (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_value, const RuntimeMethod* method) ;
+inline bool Enumerator_MoveNext_mFDA40BAF1C9E1A4370166809E09F7FA52B6FD9FA (Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D* __this, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D*, const RuntimeMethod*))Enumerator_MoveNext_m0EA71912BE05E7C2562CC12823908BB575EC828A_gshared)(__this, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RuntimeObject* AssistiveSupport_get_notificationDispatcher_m5F6A698706FC3CE7A105ED9505B4B223630A74FC_inline (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Concat_m8855A6DE10F84DA7F4EC113CADDB59873A25573B (String_t* ___0_str0, String_t* ___1_str1, String_t* ___2_str2, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InvalidOperationException__ctor_mE4CB6F4712AB6D99A2358FBAE2E052B3EE976162 (InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB* __this, String_t* ___0_message, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_IsNodeIdInUse_m00F672FA3A77E64C8AEEE1324C35733BD65296EB (int32_t ___0_id, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode__ctor_m93029EA494070BE3A34D60598195C7FF030EDC60 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, int32_t ___0_nodeId, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___1_hierarchy, const RuntimeMethod* method) ;
+inline int32_t List_1_get_Count_m3B19C0F7F72FC6AE00647F2A21CD7535B5E438F0_inline (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* __this, const RuntimeMethod* method)
+{
+	return ((  int32_t (*) (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95*, const RuntimeMethod*))List_1_get_Count_mD2ED26ACAF3BAF386FFEA83893BA51DB9FD8BA30_fshared_inline)(__this, method);
+}
+inline WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642* List_1_get_Item_mCFEE27DE161F0650C4BAFAFBFC23F8F2CC8077DF (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* __this, int32_t ___0_index, const RuntimeMethod* method)
+{
+	return ((  WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642* (*) (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95*, int32_t, const RuntimeMethod*))List_1_get_Item_m02336594E8F76D7313E2BCB7A3ED5ABD13B4D515_gshared)(__this, ___0_index, method);
+}
+inline bool WeakReference_1_TryGetTarget_mBA1E97C1C431EDB12CF9934BC1DC9C110C87BC1F (WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642* __this, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5** ___0_target, const RuntimeMethod* method)
+{
+	return ((  bool (*) (WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642*, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5**, const RuntimeMethod*))WeakReference_1_TryGetTarget_mBE4F373E7AC9285E659FCC2CE05E7820CF84C814_gshared)(__this, ___0_target, method);
+}
+inline bool Dictionary_2_ContainsKey_mBEA0D054AA5F682DB07255C27E0E3E8B70C0CD7E (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* __this, int32_t ___0_key, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F*, int32_t, const RuntimeMethod*))Dictionary_2_ContainsKey_m4A4E98C56B428A238653A5D58BD1E9AA00496B6C_gshared)(__this, ___0_key, method);
+}
+inline void List_1_RemoveAt_m36095976EF54DB189FA39C4D5EB635D946658996 (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* __this, int32_t ___0_index, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95*, int32_t, const RuntimeMethod*))List_1_RemoveAt_m36F68EA689DB109415094085A496D5EA21E2F23C_gshared)(__this, ___0_index, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityHierarchy_CreateNode_mA10B824E6DAEF531112DB8E9F5B6E5C143DEBF31 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) ;
+inline void Dictionary_2_set_Item_m10E50615279BFECF8431BD96DF3BBE370DDB904C (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* __this, int32_t ___0_key, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___1_value, const RuntimeMethod* method)
+{
+	((  void (*) (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F*, int32_t, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, const RuntimeMethod*))Dictionary_2_set_Item_m2BB6CF3A683DE145DB22935870F3C63F3E8E3027_gshared)(__this, ___0_key, ___1_value, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_label_m341B41C1F9938E48B4324279524F11BA665112E1 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, String_t* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_SetParent_m10F3D1F9ACDEC555C616847CF16C586A7254CED3 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___1_parent, RuntimeObject* ___2_previousParentChildren, RuntimeObject* ___3_newParentChildren, int32_t ___4_index, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_SetParent_m2C3D47E83B9146A1D404A9917030BFB5595B23F1 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_nodeParent, int32_t ___1_index, const RuntimeMethod* method) ;
+inline Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F List_1_GetEnumerator_m3E320BF6EF20F80BB468E899EAD811296875BD2B (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, const RuntimeMethod* method)
+{
+	return ((  Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, const RuntimeMethod*))List_1_GetEnumerator_mD48177D95D4B5D6A9D8E84E2477668C2850DD5D9_gshared)(__this, method);
+}
+inline void Enumerator_Dispose_mA0CAC0931F7997449B2A845BCC80BFF6201931D7 (Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F* __this, const RuntimeMethod* method)
+{
+	((  void (*) (Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F*, const RuntimeMethod*))Enumerator_Dispose_mFE1EBE6F6425283FEAEAE7C79D02CDE4F9D367E8_fshared)(__this, method);
+}
+inline AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* Enumerator_get_Current_mA221CF61A78EDEF724FBF689237EAF6255FAB0D1_inline (Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F* __this, const RuntimeMethod* method)
+{
+	return ((  AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* (*) (Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F*, const RuntimeMethod*))Enumerator_get_Current_mA50CED82C4671CC4E1D82333FAC2587F700565D0_gshared_inline)(__this, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_AllocateNative_m1371C219C80F72A3AB16A166B37549F5DD95D69B (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+inline bool Enumerator_MoveNext_m8F631C235E82B173EBC9A21DA4F36945BBCFBBE7 (Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F* __this, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F*, const RuntimeMethod*))Enumerator_MoveNext_m2B096A69E95EF2C7A223BA853D66AEC59C4A5C25_gshared)(__this, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_FreeNative_m5AA2FF6DAD9ACB892651A2E5D7ECCBA4FBC09C5E (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_freeChildren, const RuntimeMethod* method) ;
+inline void List_1__ctor_m003D4A023A979C577026CC62EE00C1CF61630C22 (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* __this, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95*, const RuntimeMethod*))List_1__ctor_m7378BA5FBCA1E88080985FB810820B3F47DAD54C_gshared)(__this, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool AccessibilityNode_get_isActive_mC25CBD54BA64A903D2876F7E14892FA7E88C272D_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Rect_Contains_mAB270D6B7E3B0009A50D142C569D63E8FE59F48B_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_point, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_FreeNative_m335828EAF3E5F150C16550316584F71CCAFB2758 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_AllocateNative_mD05041579C732E98D0C4430000956850B126558F (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityHierarchy_get_rootNodes_mAA17EECFB71C0003EB34EDAFD5F11D45ECA73ACF_inline (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_TryGetNode_m98DF2D49C160054D599F9895E32F2D8877962EB1 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, int32_t ___0_id, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___1_node, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_TryGetNodeAt_m22C5D534645D8EFC73811373C2050E7E775F1990 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, float ___0_horizontalPosition, float ___1_verticalPosition, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___2_node, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool String_Equals_m3354EFE6393BED8DD6E18F69BEA131AAADCC622D (String_t* ___0_a, String_t* ___1_b, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetLabel_mEEF861DD2796A96966892781229A639377F4D94F (int32_t ___0_nodeId, String_t* ___1_label, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetValue_mFC0BD252768662992AFF165043E46F6223BB4272 (int32_t ___0_nodeId, String_t* ___1_value, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Rect_op_Equality_mF2A038255CAF5F1E86079B9EE0FC96DE54307C1F_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_lhs, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___1_rhs, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Rect_get_zero_m5341D8B63DEF1F4C308A685EEC8CFEA12A396C8D_inline (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetFrame_mE47923B10A1592690CEF29D975C2C22654AA6E0A (int32_t ___0_nodeId, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___1_frame, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetRole_m0C3CCA8A3679DCEAF08ED8F8ABB7A571138DDA35 (int32_t ___0_nodeId, uint8_t ___1_role, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetState_m85F57B79FD50670468DD3CD163F9DE40E44ADDF7 (int32_t ___0_nodeId, uint8_t ___1_state, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetIsActive_mBF658E933C9D4900DCC56CDCACFB994B30CB37CF (int32_t ___0_nodeId, bool ___1_isActive, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNode_set_id_mC6FC0B4682948931F82B775177532DB1B5A71C5B_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, int32_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_CreateNativeNodeWithData_mA6533DA65D858C259935FEFA43F0E81E69425F5F (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___0_nodeData, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_CreateNativeNodeWithData_m47FB2C0F8ADBC25609F2969723C63C897C8FA53E (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 ___0_nodeData, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t AccessibilityNodeData_get_nodeId_mD8E0E7E0771AF2CD014B92E37D5CE2BA8F758E29_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_label_m80F6E9460938846F7849B4C9D493C60FC88281B2_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_value_m3A4869063576AD5BE456D9FD79AB8B89B6B9E657_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_hint_m147DAEAD18359CB6D226A60299634F7A2D0D056A_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t AccessibilityNode_get_role_mA3324691B787FB85DD4837CCB8BF6DEC471D806F_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t AccessibilityNode_get_state_mB27D6E233B11A28AAEDD615D8D33A55BCF1A768F_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool AccessibilityNode_get_allowsDirectInteraction_mA4018A0411797DC5E7DCDD7EF38F8F353BAE9AD1_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_DestroyNativeNode_mCB0579B1D0D484FC4C1893A9E89BA4196F99F70E (int32_t ___0_nodeId, const RuntimeMethod* method) ;
+inline AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* List_1_get_Item_m5EA27E87D7DFA62DC75B612A6793C777A0CBC984 (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, int32_t ___0_index, const RuntimeMethod* method)
+{
+	return ((  AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, int32_t, const RuntimeMethod*))List_1_get_Item_m02336594E8F76D7313E2BCB7A3ED5ABD13B4D515_gshared)(__this, ___0_index, method);
+}
+inline void List_1_Add_m9F40E1835847D643D5EE5E5C9EF4615E4AA5042B_inline (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_item, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, const RuntimeMethod*))List_1_Add_m0CE6E39234ED33F5195AABC8029D06D4756C75C1_gshared_inline)(__this, ___0_item, method);
+}
+inline void List_1_Clear_mF8DFDFF5E4DD4BBF8CCDF5CAA1C2262A6D393D59_inline (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* __this, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*, const RuntimeMethod*))List_1_Clear_mCCC05B98943E8F4E0F6FBF47063A269048AE71E5_gshared_inline)(__this, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNode_set_parent_mAD4DD6BDED5E8772F57048887C1827865BA8830F_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetParent_mD90BF32E8BBAB201907FC2EA4F12F87E48ED3A55 (int32_t ___0_nodeId, int32_t ___1_parentId, int32_t ___2_index, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_focusedNode_m1E4D89E6B35C5F0ACFDB733B04C98603DBB5602D_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_value, const RuntimeMethod* method) ;
+inline void Action_2_Invoke_m30CDE1DE68599A78DD318994DC64A3BE51FC7081_inline (Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_arg1, bool ___1_arg2, const RuntimeMethod* method)
+{
+	((  void (*) (Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22*, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, bool, const RuntimeMethod*))Action_2_Invoke_m693D2029CB84EAEDE9664FF5FB93998D9BE987D9_gshared_inline)(__this, ___0_arg1, ___1_arg2, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Func_1_Invoke_mBB7F37C468451AF57FAF31635C544D6B8C4373B2_inline (Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* __this, const RuntimeMethod* method) ;
+inline bool Func_2_Invoke_mBCD5BF3EDD7C11592D21B5A6457B55EFF9B4A35B_inline (Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* __this, uint8_t ___0_arg, const RuntimeMethod* method)
+{
+	return ((  bool (*) (Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*, uint8_t, const RuntimeMethod*))Func_2_Invoke_mDD5AFB4E5492F56E47B3CC8A9784395B31C1720C_gshared_inline)(__this, ___0_arg, method);
+}
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline (String_t* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uintptr_t UIntPtr_op_Explicit_mF1E7911DD5AC13B5E59EE8C7903469D12A3861E8 (uint64_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void* UIntPtr_op_Explicit_m42C3EA82465934F505B4274A7CE320550A48B7B9 (uintptr_t ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Il2CppChar* String_GetRawStringData_m87BC50B7B314C055E27A28032D1003D42FDE411D (String_t* __this, const RuntimeMethod* method) ;
+inline void ReadOnlySpan_1__ctor_m0152E50B40750679B83FF9F30CA539FFBB98EEE8_inline (ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1* __this, Il2CppChar* ___0_ptr, int32_t ___1_length, const RuntimeMethod* method)
+{
+	((  void (*) (ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1*, Il2CppChar*, int32_t, const RuntimeMethod*))ReadOnlySpan_1__ctor_mFA6EE52BCF39100AE30C79E73F0F972182D0CA2A_fshared_inline)(__this, ___0_ptr, ___1_length, method);
+}
+IL2CPP_EXTERN_C IL2CPP_NO_INLINE IL2CPP_METHOD_ATTR void List_1_AddWithResize_m378B392086AAB6F400944FA9839516326B3F7BB8 (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, int32_t ___0_item, const RuntimeMethod* method) ;
+inline void List_1_AddWithResize_mCC24A812DFC30C3DE2230E3C8EE705871C1DFF81 (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, Il2CppSharedGenericObject* ___0_item, const RuntimeMethod* method)
+{
+	((  void (*) (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E*, Il2CppSharedGenericObject*, const RuntimeMethod*))List_1_AddWithResize_mCC24A812DFC30C3DE2230E3C8EE705871C1DFF81_gshared)(__this, ___0_item, method);
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Array_Clear_m50BAA3751899858B097D3FF2ED31F284703FE5CB (RuntimeArray* ___0_array, int32_t ___1_index, int32_t ___2_length, const RuntimeMethod* method) ;
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63765
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmbeddedAttribute__ctor_mFA5297C4F4E831BC37861EC20F5C25D41A0FA200 (EmbeddedAttribute_tD5BE4591FEE9C650E97B2358E074FEB3BADBF132* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Attribute__ctor_m79ED1BF1EE36D1E417BA89A0D9F91F8AAD8D19E2((Attribute_tFDA8EFEFB0711976D22474794576DAF28F7440AA*)__this, NULL);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63766
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RefSafetyRulesAttribute__ctor_m51A7BC9D950D092CD60F1DE0A4C997988EB0F669 (RefSafetyRulesAttribute_t085291F6DFFD20957415AA6E9A1C226C3C7B0BC7* __this, int32_t ___0_p, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Attribute__ctor_m79ED1BF1EE36D1E417BA89A0D9F91F8AAD8D19E2((Attribute_tFDA8EFEFB0711976D22474794576DAF28F7440AA*)__this, NULL);
+		int32_t L_0 = ___0_p;
+		__this->___Version = L_0;
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63767
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager__ctor_mD7167E062476143EA738D3027E235244C4F59AAC (AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:114>
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2((RuntimeObject*)__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:116>
+		return;
+	}
+}
+// Method Definition Index: 63768
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:118>
+		CHECKED_LOCAL_INIT(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticInit,(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_0 = ((Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticFields*)il2cpp_codegen_static_fields_for(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var))->___s_Instance;
+		return L_0;
+	}
+}
+// Method Definition Index: 63769
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_add_screenReaderStatusChanged_m3F58FA8BC33AA1A47825CE70167A3CCB2B71B696 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___screenReaderStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63770
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_remove_screenReaderStatusChanged_m2D03E603E74E4418CBA1C91C107AAB82ACABB010 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___screenReaderStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63771
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_add_nodeFocusChanged_m5BFCE49D472600D1544C25A28931D8FBCD032CFA (Action_1_tB953813A651C365D3872C6813072676763767BA5* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_1 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_0 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_2 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_tB953813A651C365D3872C6813072676763767BA5*)Castclass((RuntimeObject*)L_4, Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_5 = V_2;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_6 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___nodeFocusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_8 = V_0;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_8) == ((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63772
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_remove_nodeFocusChanged_mE608913E1DAAD6F32EA974A9B26E66E6EE0C2203 (Action_1_tB953813A651C365D3872C6813072676763767BA5* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_1 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_0 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_2 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_tB953813A651C365D3872C6813072676763767BA5*)Castclass((RuntimeObject*)L_4, Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_5 = V_2;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_6 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___nodeFocusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_8 = V_0;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_8) == ((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63773
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_get_isSupportedPlatform_m4DC359E2182A34E264B3F4BE4F4268E84EB19B25 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit);
+	int32_t V_0 = 0;
+	bool V_1 = false;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:155>
+		CHECKED_LOCAL_INIT(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit,(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_0;
+		L_0 = Application_get_platform_m59EF7D6155D18891B24767F83F388160B1FF2138(NULL);
+		V_0 = L_0;
+		int32_t L_1 = V_0;
+		if ((!(((uint32_t)((int32_t)il2cpp_codegen_subtract((int32_t)L_1, 1))) > ((uint32_t)1))))
+		{
+			goto IL_0015;
+		}
+	}
+	{
+		int32_t L_2 = V_0;
+		if ((((int32_t)L_2) == ((int32_t)8)))
+		{
+			goto IL_0015;
+		}
+	}
+	{
+		int32_t L_3 = V_0;
+		if ((!(((uint32_t)L_3) == ((uint32_t)((int32_t)11)))))
+		{
+			goto IL_0019;
+		}
+	}
+
+IL_0015:
+	{
+		V_1 = (bool)1;
+		goto IL_001b;
+	}
+
+IL_0019:
+	{
+		V_1 = (bool)0;
+	}
+
+IL_001b:
+	{
+		bool L_4 = V_1;
+		return L_4;
+	}
+}
+// Method Definition Index: 63774
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_IsScreenReaderEnabled_m23258F035C878DE1E60F45AADDAB82701592B2F2 (const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef bool (*AccessibilityManager_IsScreenReaderEnabled_m23258F035C878DE1E60F45AADDAB82701592B2F2_ftn) ();
+	static AccessibilityManager_IsScreenReaderEnabled_m23258F035C878DE1E60F45AADDAB82701592B2F2_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityManager_IsScreenReaderEnabled_m23258F035C878DE1E60F45AADDAB82701592B2F2_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityManager::IsScreenReaderEnabled()");
+	bool icallRetVal = _il2cpp_icall_func();
+	return icallRetVal;
+}
+// Method Definition Index: 63775
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendPageScrolledNotification_m0EEDD73A091FD235AEAA7B961E6A2B36DFB5E82F (String_t* ___0_announcement, int32_t ___1_nodeId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	//<source_info:<no-source>:1>
+	ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Il2CppChar* V_1 = NULL;
+	ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455 V_2;
+	memset((&V_2), 0, sizeof(V_2));
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0034:
+			{
+				uintptr_t L_0 = (il2cpp_codegen_conv<uintptr_t,int32_t,int32_t,false,false>(0,NULL));
+				V_1 = (Il2CppChar*)L_0;
+				return;
+			}
+		});
+		try
+		{
+			{
+				String_t* L_1 = ___0_announcement;
+				bool L_2;
+				L_2 = StringMarshaller_TryMarshalEmptyOrNullString_mA7E06E9C8BEF97EC745F7DE392C854F5F5B49999_inline(L_1, (&V_2), NULL);
+				if (L_2)
+				{
+					goto IL_0029_1;
+				}
+			}
+			{
+				String_t* L_3 = ___0_announcement;
+				ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 L_4;
+				L_4 = MemoryExtensions_AsSpan_m0EB07912D71097A8B05F586158966837F5C3DB38_inline(L_3, NULL);
+				V_0 = L_4;
+				Il2CppChar* L_5;
+				L_5 = ReadOnlySpan_1_GetPinnableReference_mB710059C1A1A30270065958DE8345808C6683638((&V_0), NULL);
+				V_1 = L_5;
+				Il2CppChar* L_6 = V_1;
+				uintptr_t L_7 = (il2cpp_codegen_conv<uintptr_t,Il2CppChar*,intptr_t,false,false>(L_6,NULL));
+				int32_t L_8;
+				L_8 = ReadOnlySpan_1_get_Length_m36BD32453530B535FE60A8123643219FEAABC351_inline((&V_0), NULL);
+				ManagedSpanWrapper__ctor_m64EF660BE4BF42BC17706387C68D2BCE779802EF((&V_2), (void*)L_7, L_8, NULL);
+			}
+
+IL_0029_1:
+			{
+				int32_t L_9 = ___1_nodeId;
+				CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				AccessibilityManager_SendPageScrolledNotification_Injected_mF4FFCF588FA56D0EEA598190DB95735EF80E145E((&V_2), L_9, NULL);
+				goto IL_0038;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0038:
+	{
+		return;
+	}
+}
+// Method Definition Index: 63776
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendScreenChangedNotification_mC1D8C4C4AF086E421F5F2D8D73B94A25BC4719A3 (int32_t ___0_nodeId, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityManager_SendScreenChangedNotification_mC1D8C4C4AF086E421F5F2D8D73B94A25BC4719A3_ftn) (int32_t);
+	static AccessibilityManager_SendScreenChangedNotification_mC1D8C4C4AF086E421F5F2D8D73B94A25BC4719A3_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityManager_SendScreenChangedNotification_mC1D8C4C4AF086E421F5F2D8D73B94A25BC4719A3_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityManager::SendScreenChangedNotification(System.Int32)");
+	_il2cpp_icall_func(___0_nodeId);
+}
+// Method Definition Index: 63777
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendLayoutChangedNotification_m4EFEC2788E036F10F9F842FFB0526B6D40392806 (int32_t ___0_nodeId, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityManager_SendLayoutChangedNotification_m4EFEC2788E036F10F9F842FFB0526B6D40392806_ftn) (int32_t);
+	static AccessibilityManager_SendLayoutChangedNotification_m4EFEC2788E036F10F9F842FFB0526B6D40392806_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityManager_SendLayoutChangedNotification_m4EFEC2788E036F10F9F842FFB0526B6D40392806_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityManager::SendLayoutChangedNotification(System.Int32)");
+	_il2cpp_icall_func(___0_nodeId);
+}
+// Method Definition Index: 63778
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Internal_Initialize_mBCC892503DA42AF7A8AD91918E0C5BB04DF62B84 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:191>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AssistiveSupport_Initialize_mDB3A5CE4DA477AF876D3A1DAB0577B559CEA1063(NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:192>
+		return;
+	}
+}
+// Method Definition Index: 63779
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Internal_Update_m14966B56AEA0950BC940AB264999BCC172EE1DCE (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:197>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_0;
+		L_0 = AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B_inline(NULL);
+		NullCheck(L_0);
+		AccessibilityManager_Internal_Update_Impl_mD9FEB20F1BCAE0DF4BE6895B28BBD4F9A5AF66E7(L_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:198>
+		return;
+	}
+}
+// Method Definition Index: 63780
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Internal_Update_Impl_mD9FEB20F1BCAE0DF4BE6895B28BBD4F9A5AF66E7 (AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Queue_1_ToArray_m0D55F3F75F7C3F833E385896B9F9D2C3BAF5B805_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* V_0 = NULL;
+	RuntimeObject* V_1 = NULL;
+	Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* V_2 = NULL;
+	bool V_3 = false;
+	NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* V_4 = NULL;
+	int32_t V_5 = 0;
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A V_6;
+	memset((&V_6), 0, sizeof(V_6));
+	uint8_t V_7 = 0;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B15_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B14_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* G_B18_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* G_B17_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:203>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_0 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts;
+		NullCheck(L_0);
+		int32_t L_1;
+		L_1 = Queue_1_get_Count_mFCF6B2262BA68FBF7AD3DE1B323BC76126AC7E6F_inline(L_0, NULL);
+		if (L_1)
+		{
+			goto IL_000d;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:205>
+		return;
+	}
+
+IL_000d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:210>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_2 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts;
+		V_2 = L_2;
+		V_3 = (bool)0;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0045:
+			{
+				{
+					bool L_3 = V_3;
+					if (!L_3)
+					{
+						goto IL_004e;
+					}
+				}
+				{
+					Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_4 = V_2;
+					Monitor_Exit_m05B2CF037E2214B3208198C282490A2A475653FA((RuntimeObject*)L_4, NULL);
+				}
+
+IL_004e:
+				{
+					return;
+				}
+			}
+		});
+		try
+		{
+			{
+				Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_5 = V_2;
+				Monitor_Enter_m3CDB589DA1300B513D55FDCFB52B63E879794149((RuntimeObject*)L_5, (&V_3), NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:212>
+				CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_6 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts;
+				NullCheck(L_6);
+				int32_t L_7;
+				L_7 = Queue_1_get_Count_mFCF6B2262BA68FBF7AD3DE1B323BC76126AC7E6F_inline(L_6, NULL);
+				if (L_7)
+				{
+					goto IL_002e_1;
+				}
+			}
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:214>
+				goto IL_012a;
+			}
+
+IL_002e_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:217>
+				CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_8 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts;
+				NullCheck(L_8);
+				NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* L_9;
+				L_9 = Queue_1_ToArray_m0D55F3F75F7C3F833E385896B9F9D2C3BAF5B805(L_8, Queue_1_ToArray_m0D55F3F75F7C3F833E385896B9F9D2C3BAF5B805_RuntimeMethod_var);
+				V_0 = L_9;
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:218>
+				Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_10 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts;
+				NullCheck(L_10);
+				Queue_1_Clear_mC0664AD9450C784FED4111974E4E74294B79E87C(L_10, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:219>
+				goto IL_004f;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_004f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:221>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_11;
+		L_11 = AccessibilityManager_GetExclusiveLock_m81EB3F3F7018C08A22AE25AB3554AA1EF02EC2C7(NULL);
+		V_1 = L_11;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0120:
+			{
+				{
+					RuntimeObject* L_12 = V_1;
+					if (!L_12)
+					{
+						goto IL_0129;
+					}
+				}
+				{
+					RuntimeObject* L_13 = V_1;
+					NullCheck(L_13);
+					InterfaceActionInvoker0::Invoke(0, IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var, L_13);
+				}
+
+IL_0129:
+				{
+					return;
+				}
+			}
+		});
+		try
+		{
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:223>
+				NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* L_14 = V_0;
+				V_4 = L_14;
+				V_5 = 0;
+				goto IL_0113_1;
+			}
+
+IL_0060_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:223>
+				NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* L_15 = V_4;
+				int32_t L_16 = V_5;
+				NullCheck(L_15);
+				int32_t L_17 = L_16;
+				NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_18 = (L_15)->GetAt(static_cast<il2cpp_array_size_t>(L_17));
+				V_6 = L_18;
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:225>
+				uint8_t L_19;
+				L_19 = NotificationContext_get_notification_m2A2FA41995A0BD094609638A31DD54477795B268_inline((&V_6), NULL);
+				V_7 = L_19;
+				uint8_t L_20 = V_7;
+				switch (((int32_t)il2cpp_codegen_subtract((int32_t)L_20, 1)))
+				{
+					case 0:
+					{
+						goto IL_0097_1;
+					}
+					case 1:
+					{
+						goto IL_00b0_1;
+					}
+					case 2:
+					{
+						goto IL_00d6_1;
+					}
+					case 3:
+					{
+						goto IL_00e5_1;
+					}
+					case 4:
+					{
+						goto IL_00f3_1;
+					}
+					case 5:
+					{
+						goto IL_0101_1;
+					}
+				}
+			}
+			{
+				goto IL_010d_1;
+			}
+
+IL_0097_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:229>
+				CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_21 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+				Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_22 = L_21;
+				if (L_22)
+				{
+					G_B15_0 = L_22;
+					goto IL_00a2_1;
+				}
+				G_B14_0 = L_22;
+			}
+			{
+				goto IL_010d_1;
+			}
+
+IL_00a2_1:
+			{
+				bool L_23;
+				L_23 = NotificationContext_get_isScreenReaderEnabled_mCA89CB7D5277069EA548AB04D450D1A3FA43251C_inline((&V_6), NULL);
+				NullCheck(G_B15_0);
+				Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_inline(G_B15_0, L_23, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:230>
+				goto IL_010d_1;
+			}
+
+IL_00b0_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:234>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_24;
+				L_24 = NotificationContext_get_focusedNode_mF9BD07AF6E1342F91F7238AEC886D6D1BB1F72F9_inline((&V_6), NULL);
+				NullCheck(L_24);
+				AccessibilityNode_InvokeFocusChanged_m79E2A5C2D663F133B2633467738C18F117E6BE8A(L_24, (bool)1, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:235>
+				CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				Action_1_tB953813A651C365D3872C6813072676763767BA5* L_25 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+				Action_1_tB953813A651C365D3872C6813072676763767BA5* L_26 = L_25;
+				if (L_26)
+				{
+					G_B18_0 = L_26;
+					goto IL_00c8_1;
+				}
+				G_B17_0 = L_26;
+			}
+			{
+				goto IL_010d_1;
+			}
+
+IL_00c8_1:
+			{
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_27;
+				L_27 = NotificationContext_get_focusedNode_mF9BD07AF6E1342F91F7238AEC886D6D1BB1F72F9_inline((&V_6), NULL);
+				NullCheck(G_B18_0);
+				Action_1_Invoke_m7C5AFCE416A088DEAF3A2C7AC190C5D3E3F02EAB_inline(G_B18_0, L_27, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:236>
+				goto IL_010d_1;
+			}
+
+IL_00d6_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:240>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_28;
+				L_28 = NotificationContext_get_focusedNode_mF9BD07AF6E1342F91F7238AEC886D6D1BB1F72F9_inline((&V_6), NULL);
+				NullCheck(L_28);
+				AccessibilityNode_InvokeFocusChanged_m79E2A5C2D663F133B2633467738C18F117E6BE8A(L_28, (bool)0, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:241>
+				goto IL_010d_1;
+			}
+
+IL_00e5_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:245>
+				float L_29;
+				L_29 = NotificationContext_get_fontScale_mF7F3CCC0FA60799DA2F89923A247B6AB0CB82CEC_inline((&V_6), NULL);
+				CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				AccessibilitySettings_InvokeFontScaleChanged_m01DE529AC72A0FBE344F62C7E03FF028E7C196D0(L_29, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:246>
+				goto IL_010d_1;
+			}
+
+IL_00f3_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:250>
+				bool L_30;
+				L_30 = NotificationContext_get_isBoldTextEnabled_mFC0C3B09FC0FE5BF822D07DFC0961402F5084E11_inline((&V_6), NULL);
+				CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				AccessibilitySettings_InvokeBoldTextStatusChanged_mE3FAB90ED74180EF706A8AA160628EB14C202E7D(L_30, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:251>
+				goto IL_010d_1;
+			}
+
+IL_0101_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:255>
+				bool L_31;
+				L_31 = NotificationContext_get_isClosedCaptioningEnabled_mDEE8525771D32877ECF4A722E21C7A8EEF4477F2_inline((&V_6), NULL);
+				CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				AccessibilitySettings_InvokeClosedCaptionStatusChanged_m501523ED4BB118A6FE6370D1C617ADDB007EE8A4(L_31, NULL);
+			}
+
+IL_010d_1:
+			{
+				int32_t L_32 = V_5;
+				V_5 = ((int32_t)il2cpp_codegen_add(L_32, 1));
+			}
+
+IL_0113_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:223>
+				int32_t L_33 = V_5;
+				NotificationContextU5BU5D_t78BADDD46F29D1568CF037DB21E3CE3950642152* L_34 = V_4;
+				NullCheck(L_34);
+				int32_t L_35 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_34)->max_length),NULL));
+				if ((((int32_t)L_33) < ((int32_t)L_35)))
+				{
+					goto IL_0060_1;
+				}
+			}
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:260>
+				goto IL_012a;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_012a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:260>
+		return;
+	}
+}
+// Method Definition Index: 63781
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Internal_LateUpdate_m3C265907328E3D101124B09BDB1E7568FA9F3757 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B3_0 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B2_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:265>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_0;
+		L_0 = AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B_inline(NULL);
+		NullCheck(L_0);
+		bool L_1 = L_0->___m_RefreshNodeFramesRequested;
+		if (!L_1)
+		{
+			goto IL_0026;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:267>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_2;
+		L_2 = AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B_inline(NULL);
+		NullCheck(L_2);
+		L_2->___m_RefreshNodeFramesRequested = (bool)0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:269>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_3;
+		L_3 = AssistiveSupport_get_activeHierarchy_m6D7A736CDA7CF9F386474EF3FCE76AEAF6429FCE(NULL);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_4 = L_3;
+		if (L_4)
+		{
+			G_B3_0 = L_4;
+			goto IL_0021;
+		}
+		G_B2_0 = L_4;
+	}
+	{
+		return;
+	}
+
+IL_0021:
+	{
+		NullCheck(G_B3_0);
+		AccessibilityHierarchy_RefreshNodeFramesWithoutResetting_m65F99FCC00539444FA3C6E6EE58913A6CDB64A06(G_B3_0, NULL);
+	}
+
+IL_0026:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:271>
+		return;
+	}
+}
+// Method Definition Index: 63782
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* AccessibilityManager_Internal_GetRootNodeIds_mCB3855E8EDB937C5D097FD7CCD84BE50A6ADB6A5 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CollectionPool_2_Get_mAC90788170550C49BE7E07E08DC24C6F4B1F282B_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CollectionPool_2_t5B361942F59C43867F72F5B0D244C2D537EC0694_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_ToArray_m65479FB75A5FE539EA1A0D6681172717D23CEAAA_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&PooledObject_1_System_IDisposable_Dispose_m8625488F4A366060C813FE28136D9DF4F3CE5287_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	CHECKED_LOCAL(CollectionPool_2_t5B361942F59C43867F72F5B0D244C2D537EC0694_StaticInit);
+	RuntimeObject* V_0 = NULL;
+	List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* V_1 = NULL;
+	PooledObject_1_t9CB3B8254592D2A8A28461F56F28442CBB5BE8DE V_2;
+	memset((&V_2), 0, sizeof(V_2));
+	RuntimeObject* V_3 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_4 = NULL;
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* V_5 = NULL;
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* G_B15_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:276>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_0;
+		L_0 = AccessibilityHierarchyService_GetRootNodes_mBC616F3C465ADCD98C5E1C89C61DBABB9D4F869E(NULL);
+		V_0 = L_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:278>
+		RuntimeObject* L_1 = V_0;
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+	{
+		RuntimeObject* L_2 = V_0;
+		NullCheck(L_2);
+		int32_t L_3;
+		L_3 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_2);
+		if (L_3)
+		{
+			goto IL_0013;
+		}
+	}
+
+IL_0011:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:280>
+		return (Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)NULL;
+	}
+
+IL_0013:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:283>
+		CHECKED_LOCAL_INIT(CollectionPool_2_t5B361942F59C43867F72F5B0D244C2D537EC0694_StaticInit,(CollectionPool_2_t5B361942F59C43867F72F5B0D244C2D537EC0694_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		PooledObject_1_t9CB3B8254592D2A8A28461F56F28442CBB5BE8DE L_4;
+		L_4 = CollectionPool_2_Get_mAC90788170550C49BE7E07E08DC24C6F4B1F282B((&V_1), CollectionPool_2_Get_mAC90788170550C49BE7E07E08DC24C6F4B1F282B_RuntimeMethod_var);
+		V_2 = L_4;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0062:
+			{
+				PooledObject_1_System_IDisposable_Dispose_m8625488F4A366060C813FE28136D9DF4F3CE5287((&V_2), PooledObject_1_System_IDisposable_Dispose_m8625488F4A366060C813FE28136D9DF4F3CE5287_RuntimeMethod_var);
+				return;
+			}
+		});
+		try
+		{
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:285>
+				RuntimeObject* L_5 = V_0;
+				NullCheck(L_5);
+				RuntimeObject* L_6;
+				L_6 = InterfaceFuncInvoker0< RuntimeObject* >::Invoke(0, IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var, L_5);
+				V_3 = L_6;
+			}
+			{
+				auto __finallyBlock = il2cpp::utils::Finally([&]
+				{
+
+FINALLY_0043_1:
+					{
+						{
+							RuntimeObject* L_7 = V_3;
+							if (!L_7)
+							{
+								goto IL_004c_1;
+							}
+						}
+						{
+							RuntimeObject* L_8 = V_3;
+							NullCheck(L_8);
+							InterfaceActionInvoker0::Invoke(0, IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var, L_8);
+						}
+
+IL_004c_1:
+						{
+							return;
+						}
+					}
+				});
+				try
+				{
+					{
+						goto IL_0039_2;
+					}
+
+IL_0024_2:
+					{
+						//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:285>
+						RuntimeObject* L_9 = V_3;
+						NullCheck(L_9);
+						AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_10;
+						L_10 = InterfaceFuncInvoker0< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(0, IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var, L_9);
+						V_4 = L_10;
+						//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:287>
+						List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_11 = V_1;
+						AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_12 = V_4;
+						NullCheck(L_12);
+						int32_t L_13;
+						L_13 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_12, NULL);
+						NullCheck(L_11);
+						List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline(L_11, L_13, List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_RuntimeMethod_var);
+					}
+
+IL_0039_2:
+					{
+						//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:285>
+						RuntimeObject* L_14 = V_3;
+						NullCheck(L_14);
+						bool L_15;
+						L_15 = InterfaceFuncInvoker0< bool >::Invoke(0, IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var, L_14);
+						if (L_15)
+						{
+							goto IL_0024_2;
+						}
+					}
+					{
+						goto IL_004d_1;
+					}
+				}
+				catch(Il2CppNativeThreadAbortException&)
+				{
+					__finallyBlock.SetNativeThreadAbortOccurred();
+				}
+				catch(Il2CppExceptionWrapper& e)
+				{
+					__finallyBlock.StoreException(e.ex);
+				}
+			}
+
+IL_004d_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:290>
+				List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_16 = V_1;
+				NullCheck(L_16);
+				int32_t L_17;
+				L_17 = List_1_get_Count_mF590592E32D421DE2C6E2F0D5C2F62FB14CCEFDF_inline(L_16, NULL);
+				if (!L_17)
+				{
+					goto IL_005d_1;
+				}
+			}
+			{
+				List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* L_18 = V_1;
+				NullCheck(L_18);
+				Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_19;
+				L_19 = List_1_ToArray_m65479FB75A5FE539EA1A0D6681172717D23CEAAA(L_18, List_1_ToArray_m65479FB75A5FE539EA1A0D6681172717D23CEAAA_RuntimeMethod_var);
+				G_B15_0 = L_19;
+				goto IL_005e_1;
+			}
+
+IL_005d_1:
+			{
+				G_B15_0 = ((Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)(NULL));
+			}
+
+IL_005e_1:
+			{
+				V_5 = G_B15_0;
+				goto IL_0070;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0070:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:292>
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_20 = V_5;
+		return L_20;
+	}
+}
+// Method Definition Index: 63783
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SetAccessibilityNodeDataPtr_m357846DF16057EF0615E77BEF8C200C387BD007B (intptr_t ___0_destNodeDataPtr, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 ___1_sourceNodeData, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	//<source_info:<no-source>:1>
+	{
+		intptr_t L_0 = ___0_destNodeDataPtr;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_SetAccessibilityNodeDataPtr_Injected_m37C361324A4DEEE4DF1E840D68AAA368ED250EE4(L_0, (&___1_sourceNodeData), NULL);
+		return;
+	}
+}
+// Method Definition Index: 63784
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_Internal_GetNode_mA5DBEEE6012BF17E04200FCC028B0729E3F67CA1 (int32_t ___0_nodeId, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___1_nodeData, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:303>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_0 = ___1_nodeData;
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_1;
+		memset((&L_1), 0, sizeof(L_1));
+		AccessibilityNodeData__ctor_m53E494CD6046C06089BF891F0B58B60AEEAA57D8((&L_1), NULL);
+		*(AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*)L_0 = L_1;
+		Il2CppCodeGenWriteBarrier((void**)&(((AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*)L_0)->___U3CchildIdsU3Ek__BackingField), (void*)NULL);
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*)L_0)->___U3ClabelU3Ek__BackingField), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*)L_0)->___U3CvalueU3Ek__BackingField), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*)L_0)->___U3ChintU3Ek__BackingField), (void*)NULL);
+		#endif
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:305>
+		int32_t L_2 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_3;
+		L_3 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_2, (&V_0), NULL);
+		if (!L_3)
+		{
+			goto IL_001e;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:307>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4 = V_0;
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_5 = ___1_nodeData;
+		NullCheck(L_4);
+		AccessibilityNode_GetNodeData_m6C7765891167AB6E820D68F4AF89F891F03ACE2C(L_4, L_5, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:308>
+		return (bool)1;
+	}
+
+IL_001e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:311>
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63785
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_Internal_GetNode_Native_mE2A93648AFBC21785F0F13FDE8B70619040FD068 (int32_t ___0_nodeId, intptr_t ___1_nodeDataPtr, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:320>
+		int32_t L_0 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityManager_Internal_GetNode_mA5DBEEE6012BF17E04200FCC028B0729E3F67CA1(L_0, (&V_0), NULL);
+		if (!L_1)
+		{
+			goto IL_0013;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:322>
+		intptr_t L_2 = ___1_nodeDataPtr;
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_3 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_SetAccessibilityNodeDataPtr_m357846DF16057EF0615E77BEF8C200C387BD007B(L_2, L_3, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:323>
+		return (bool)1;
+	}
+
+IL_0013:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:326>
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63786
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AccessibilityManager_Internal_GetNodeIdAt_m55E20752B5F8C3ED7910ED649F0BD70627D974B3 (float ___0_x, float ___1_y, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:332>
+		float L_0 = ___0_x;
+		float L_1 = ___1_y;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_2;
+		L_2 = AccessibilityHierarchyService_TryGetNodeAt_m55903BDF489201293F536EA723DE3E0C0CC78538(L_0, L_1, (&V_0), NULL);
+		if (L_2)
+		{
+			goto IL_000d;
+		}
+	}
+	{
+		return (-1);
+	}
+
+IL_000d:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3 = V_0;
+		NullCheck(L_3);
+		int32_t L_4;
+		L_4 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_3, NULL);
+		return L_4;
+	}
+}
+// Method Definition Index: 63787
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_Internal_GetFirstOrLastRootNodeId_m2EAD79EE2D3DAF7930B5E37B6CEE742D8FCBF422 (bool ___0_first, int32_t* ___1_managedRootId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	RuntimeObject* V_0 = NULL;
+	int32_t* G_B5_0 = NULL;
+	int32_t* G_B4_0 = NULL;
+	int32_t G_B6_0 = 0;
+	int32_t* G_B6_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:342>
+		int32_t* L_0 = ___1_managedRootId;
+		*(L_0) = (-1);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:344>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_1;
+		L_1 = AccessibilityHierarchyService_GetRootNodes_mBC616F3C465ADCD98C5E1C89C61DBABB9D4F869E(NULL);
+		V_0 = L_1;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:346>
+		RuntimeObject* L_2 = V_0;
+		if (L_2)
+		{
+			goto IL_000e;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:348>
+		return (bool)0;
+	}
+
+IL_000e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:351>
+		RuntimeObject* L_3 = V_0;
+		NullCheck(L_3);
+		int32_t L_4;
+		L_4 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_3);
+		if (!L_4)
+		{
+			goto IL_003c;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:353>
+		int32_t* L_5 = ___1_managedRootId;
+		bool L_6 = ___0_first;
+		if (L_6)
+		{
+			G_B5_0 = L_5;
+			goto IL_002f;
+		}
+		G_B4_0 = L_5;
+	}
+	{
+		RuntimeObject* L_7 = V_0;
+		RuntimeObject* L_8 = L_7;
+		NullCheck(L_8);
+		int32_t L_9;
+		L_9 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_8);
+		NullCheck(L_8);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_10;
+		L_10 = InterfaceFuncInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, int32_t >::Invoke(0, IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var, L_8, ((int32_t)il2cpp_codegen_subtract(L_9, 1)));
+		NullCheck(L_10);
+		int32_t L_11;
+		L_11 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_10, NULL);
+		G_B6_0 = L_11;
+		G_B6_1 = G_B4_0;
+		goto IL_003b;
+	}
+
+IL_002f:
+	{
+		RuntimeObject* L_12 = V_0;
+		NullCheck(L_12);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_13;
+		L_13 = InterfaceFuncInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, int32_t >::Invoke(0, IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var, L_12, 0);
+		NullCheck(L_13);
+		int32_t L_14;
+		L_14 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_13, NULL);
+		G_B6_0 = L_14;
+		G_B6_1 = G_B5_0;
+	}
+
+IL_003b:
+	{
+		*(G_B6_1) = G_B6_0;
+	}
+
+IL_003c:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:356>
+		return (bool)1;
+	}
+}
+// Method Definition Index: 63788
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_Internal_GetFirstOrLastChildId_m4651C57EB437A9919BDEA7AE7BDA2D7BCBA3E79D (int32_t ___0_nodeId, bool ___1_first, int32_t* ___2_childId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	int32_t* G_B5_0 = NULL;
+	int32_t* G_B4_0 = NULL;
+	int32_t G_B6_0 = 0;
+	int32_t* G_B6_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:365>
+		int32_t* L_0 = ___2_childId;
+		*(L_0) = (-1);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:367>
+		int32_t L_1 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_2;
+		L_2 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_1, (&V_0), NULL);
+		if (L_2)
+		{
+			goto IL_000f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:369>
+		return (bool)0;
+	}
+
+IL_000f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:372>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3 = V_0;
+		NullCheck(L_3);
+		RuntimeObject* L_4;
+		L_4 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(L_3, NULL);
+		NullCheck(L_4);
+		int32_t L_5;
+		L_5 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_4);
+		if (!L_5)
+		{
+			goto IL_004c;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:374>
+		int32_t* L_6 = ___2_childId;
+		bool L_7 = ___1_first;
+		if (L_7)
+		{
+			G_B5_0 = L_6;
+			goto IL_003a;
+		}
+		G_B4_0 = L_6;
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_8 = V_0;
+		NullCheck(L_8);
+		RuntimeObject* L_9;
+		L_9 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(L_8, NULL);
+		RuntimeObject* L_10 = L_9;
+		NullCheck(L_10);
+		int32_t L_11;
+		L_11 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_10);
+		NullCheck(L_10);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_12;
+		L_12 = InterfaceFuncInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, int32_t >::Invoke(0, IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var, L_10, ((int32_t)il2cpp_codegen_subtract(L_11, 1)));
+		NullCheck(L_12);
+		int32_t L_13;
+		L_13 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_12, NULL);
+		G_B6_0 = L_13;
+		G_B6_1 = G_B4_0;
+		goto IL_004b;
+	}
+
+IL_003a:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_14 = V_0;
+		NullCheck(L_14);
+		RuntimeObject* L_15;
+		L_15 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(L_14, NULL);
+		NullCheck(L_15);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_16;
+		L_16 = InterfaceFuncInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, int32_t >::Invoke(0, IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var, L_15, 0);
+		NullCheck(L_16);
+		int32_t L_17;
+		L_17 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_16, NULL);
+		G_B6_0 = L_17;
+		G_B6_1 = G_B5_0;
+	}
+
+IL_004b:
+	{
+		*(G_B6_1) = G_B6_0;
+	}
+
+IL_004c:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:377>
+		return (bool)1;
+	}
+}
+// Method Definition Index: 63789
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityManager_Internal_GetNextOrPreviousSiblingId_m4C7E836D7C74A7C3220A098AD132DD3787E1C141 (int32_t ___0_nodeId, bool ___1_next, int32_t* ___2_siblingId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_U3CInternal_GetNextOrPreviousSiblingIdU3Eg__IndexOfU7C32_0_TisAccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_m3F20D97314A4DC2A7496FB77FD560CE21210FC4F_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	RuntimeObject* V_1 = NULL;
+	int32_t V_2 = 0;
+	int32_t V_3 = 0;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_0 = NULL;
+	RuntimeObject* G_B5_0 = NULL;
+	RuntimeObject* G_B7_0 = NULL;
+	RuntimeObject* G_B6_0 = NULL;
+	String_t* G_B12_0 = NULL;
+	int32_t G_B18_0 = 0;
+	int32_t* G_B20_0 = NULL;
+	int32_t* G_B19_0 = NULL;
+	int32_t* G_B21_0 = NULL;
+	int32_t G_B22_0 = 0;
+	int32_t* G_B22_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:386>
+		int32_t* L_0 = ___2_siblingId;
+		*(L_0) = (-1);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:388>
+		int32_t L_1 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_2;
+		L_2 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_1, (&V_0), NULL);
+		if (L_2)
+		{
+			goto IL_000f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:390>
+		return (bool)0;
+	}
+
+IL_000f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:394>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3 = V_0;
+		NullCheck(L_3);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4;
+		L_4 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_3, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_5 = L_4;
+		if (L_5)
+		{
+			G_B4_0 = L_5;
+			goto IL_001c;
+		}
+		G_B3_0 = L_5;
+	}
+	{
+		G_B5_0 = ((RuntimeObject*)(NULL));
+		goto IL_0021;
+	}
+
+IL_001c:
+	{
+		NullCheck(G_B4_0);
+		RuntimeObject* L_6;
+		L_6 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(G_B4_0, NULL);
+		G_B5_0 = L_6;
+	}
+
+IL_0021:
+	{
+		RuntimeObject* L_7 = G_B5_0;
+		if (L_7)
+		{
+			G_B7_0 = L_7;
+			goto IL_002a;
+		}
+		G_B6_0 = L_7;
+	}
+	{
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_8;
+		L_8 = AccessibilityHierarchyService_GetRootNodes_mBC616F3C465ADCD98C5E1C89C61DBABB9D4F869E(NULL);
+		G_B7_0 = L_8;
+	}
+
+IL_002a:
+	{
+		V_1 = G_B7_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:396>
+		RuntimeObject* L_9 = V_1;
+		if (!L_9)
+		{
+			goto IL_0036;
+		}
+	}
+	{
+		RuntimeObject* L_10 = V_1;
+		NullCheck(L_10);
+		int32_t L_11;
+		L_11 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_10);
+		if (L_11)
+		{
+			goto IL_0066;
+		}
+	}
+
+IL_0036:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:398>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_12 = V_0;
+		NullCheck(L_12);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_13;
+		L_13 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_12, NULL);
+		if (!L_13)
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		int32_t L_14 = ___0_nodeId;
+		int32_t L_15 = L_14;
+		RuntimeObject* L_16 = Box(Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, &L_15);
+		String_t* L_17;
+		L_17 = String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteral44AB418A1A265E63B19DC4BA3723A3DE158C5D21)), L_16, NULL);
+		G_B12_0 = L_17;
+		goto IL_0060;
+	}
+
+IL_0050:
+	{
+		int32_t L_18 = ___0_nodeId;
+		int32_t L_19 = L_18;
+		RuntimeObject* L_20 = Box(Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, &L_19);
+		String_t* L_21;
+		L_21 = String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteralDD1E5EB3A205B3479D7891158323D45DE6C3261D)), L_20, NULL);
+		G_B12_0 = L_21;
+	}
+
+IL_0060:
+	{
+		ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263* L_22 = (ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&ArgumentException_tAD90411542A20A9C72D5CDA3A84181D8B947A263_il2cpp_TypeInfo_var)));
+		ArgumentException__ctor_m026938A67AF9D36BB7ED27F80425D7194B514465(L_22, G_B12_0, NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_22, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&AccessibilityManager_Internal_GetNextOrPreviousSiblingId_m4C7E836D7C74A7C3220A098AD132DD3787E1C141_RuntimeMethod_var)));
+	}
+
+IL_0066:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:404>
+		RuntimeObject* L_23 = V_1;
+		NullCheck(L_23);
+		int32_t L_24;
+		L_24 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_23);
+		if ((!(((uint32_t)L_24) == ((uint32_t)1))))
+		{
+			goto IL_0071;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:406>
+		return (bool)1;
+	}
+
+IL_0071:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:409>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_25 = V_0;
+		RuntimeObject* L_26 = V_1;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_27;
+		L_27 = AccessibilityManager_U3CInternal_GetNextOrPreviousSiblingIdU3Eg__IndexOfU7C32_0_TisAccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_m3F20D97314A4DC2A7496FB77FD560CE21210FC4F(L_25, L_26, AccessibilityManager_U3CInternal_GetNextOrPreviousSiblingIdU3Eg__IndexOfU7C32_0_TisAccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_m3F20D97314A4DC2A7496FB77FD560CE21210FC4F_RuntimeMethod_var);
+		V_2 = L_27;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:410>
+		bool L_28 = ___1_next;
+		if (L_28)
+		{
+			goto IL_0081;
+		}
+	}
+	{
+		int32_t L_29 = V_2;
+		G_B18_0 = ((int32_t)il2cpp_codegen_subtract(L_29, 1));
+		goto IL_0084;
+	}
+
+IL_0081:
+	{
+		int32_t L_30 = V_2;
+		G_B18_0 = ((int32_t)il2cpp_codegen_add(L_30, 1));
+	}
+
+IL_0084:
+	{
+		V_3 = G_B18_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:412>
+		int32_t* L_31 = ___2_siblingId;
+		int32_t L_32 = V_3;
+		if ((((int32_t)L_32) < ((int32_t)0)))
+		{
+			G_B20_0 = L_31;
+			goto IL_0093;
+		}
+		G_B19_0 = L_31;
+	}
+	{
+		int32_t L_33 = V_3;
+		RuntimeObject* L_34 = V_1;
+		NullCheck(L_34);
+		int32_t L_35;
+		L_35 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_34);
+		if ((((int32_t)L_33) < ((int32_t)L_35)))
+		{
+			G_B21_0 = G_B19_0;
+			goto IL_0096;
+		}
+		G_B20_0 = G_B19_0;
+	}
+
+IL_0093:
+	{
+		G_B22_0 = (-1);
+		G_B22_1 = G_B20_0;
+		goto IL_00a2;
+	}
+
+IL_0096:
+	{
+		RuntimeObject* L_36 = V_1;
+		int32_t L_37 = V_3;
+		NullCheck(L_36);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_38;
+		L_38 = InterfaceFuncInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, int32_t >::Invoke(0, IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var, L_36, L_37);
+		NullCheck(L_38);
+		int32_t L_39;
+		L_39 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_38, NULL);
+		G_B22_0 = L_39;
+		G_B22_1 = G_B21_0;
+	}
+
+IL_00a2:
+	{
+		*(G_B22_1) = G_B22_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:415>
+		return (bool)1;
+	}
+}
+// Method Definition Index: 63790
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Internal_OnScreenReaderStatusChanged_m764AB09C7CE5C98324B454258621E6DE5E4E2312 (bool ___0_enabled, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:438>
+		il2cpp_codegen_initobj((&V_0), sizeof(NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A));
+		NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE_inline((&V_0), 1, NULL);
+		bool L_0 = ___0_enabled;
+		NotificationContext_set_isScreenReaderEnabled_m3EE5C6A100E4C21E0B1E160A379BE5CF493E8174_inline((&V_0), L_0, NULL);
+		NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_1 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_QueueNotification_m78C7248860B35C51F688B0BE377A54155D6CC9C5(L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:443>
+		return;
+	}
+}
+// Method Definition Index: 63791
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Internal_OnWindowGeometryChanged_m980E2E93012C092C7FBA6828F1948A46C07C951F (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:451>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_0;
+		L_0 = AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B_inline(NULL);
+		NullCheck(L_0);
+		L_0->___m_RefreshNodeFramesRequested = (bool)1;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:452>
+		return;
+	}
+}
+// Method Definition Index: 63792
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_QueueNotification_m78C7248860B35C51F688B0BE377A54155D6CC9C5 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A ___0_notification, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:456>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_0;
+		L_0 = AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B_inline(NULL);
+		NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_1 = ___0_notification;
+		NullCheck(L_0);
+		AccessibilityManager_QueueNotification_Impl_m79A6F61FECB1C141C29CB5C6A48098027502C8A6(L_0, L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:457>
+		return;
+	}
+}
+// Method Definition Index: 63793
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_QueueNotification_Impl_m79A6F61FECB1C141C29CB5C6A48098027502C8A6 (AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* __this, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A ___0_notification, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Queue_1_Enqueue_m841A6D1049C0BCBDFA331052CB187AE4E7B4B377_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* V_0 = NULL;
+	bool V_1 = false;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:461>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_0 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts;
+		V_0 = L_0;
+		V_1 = (bool)0;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_001d:
+			{
+				{
+					bool L_1 = V_1;
+					if (!L_1)
+					{
+						goto IL_0026;
+					}
+				}
+				{
+					Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_2 = V_0;
+					Monitor_Exit_m05B2CF037E2214B3208198C282490A2A475653FA((RuntimeObject*)L_2, NULL);
+				}
+
+IL_0026:
+				{
+					return;
+				}
+			}
+		});
+		try
+		{
+			Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_3 = V_0;
+			Monitor_Enter_m3CDB589DA1300B513D55FDCFB52B63E879794149((RuntimeObject*)L_3, (&V_1), NULL);
+			//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:463>
+			CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+			Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_4 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts;
+			NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_5 = ___0_notification;
+			NullCheck(L_4);
+			Queue_1_Enqueue_m841A6D1049C0BCBDFA331052CB187AE4E7B4B377(L_4, L_5, Queue_1_Enqueue_m841A6D1049C0BCBDFA331052CB187AE4E7B4B377_RuntimeMethod_var);
+			//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:464>
+			goto IL_0027;
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0027:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:465>
+		return;
+	}
+}
+// Method Definition Index: 63794
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityManager_GetExclusiveLock_m81EB3F3F7018C08A22AE25AB3554AA1EF02EC2C7 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:469>
+		ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98* L_0 = (ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98*)il2cpp_codegen_object_new(ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98_il2cpp_TypeInfo_var);
+		ExclusiveLock__ctor_m875188F2E41DC8113A37A71CE4DC8B6707D265F5(L_0, NULL);
+		return (RuntimeObject*)L_0;
+	}
+}
+// Method Definition Index: 63795
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Lock_m8B3C3A53D1D61AA599B54EF84C945C85E052816C (const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityManager_Lock_m8B3C3A53D1D61AA599B54EF84C945C85E052816C_ftn) ();
+	static AccessibilityManager_Lock_m8B3C3A53D1D61AA599B54EF84C945C85E052816C_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityManager_Lock_m8B3C3A53D1D61AA599B54EF84C945C85E052816C_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityManager::Lock()");
+	_il2cpp_icall_func();
+}
+// Method Definition Index: 63796
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_Unlock_mFD453A428800D2A59908EF9AA62791E497028110 (const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityManager_Unlock_mFD453A428800D2A59908EF9AA62791E497028110_ftn) ();
+	static AccessibilityManager_Unlock_mFD453A428800D2A59908EF9AA62791E497028110_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityManager_Unlock_mFD453A428800D2A59908EF9AA62791E497028110_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityManager::Unlock()");
+	_il2cpp_icall_func();
+}
+// Method Definition Index: 63797
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m0F1709A40B7FFD52D876488E743DE7561F8481B4 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* V_0 = NULL;
+	int32_t V_1 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:23>
+		Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_0 = (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF*)il2cpp_codegen_object_new(Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF_il2cpp_TypeInfo_var);
+		Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559(L_0, Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559_RuntimeMethod_var);
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts), (void*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:24>
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		if (!L_1)
+		{
+			goto IL_0037;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:26>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		NullCheck((Delegate_t*)L_2);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_3;
+		L_3 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_2);
+		V_0 = L_3;
+		V_1 = 0;
+		goto IL_0031;
+	}
+
+IL_0020:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:26>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_4 = V_0;
+		int32_t L_5 = V_1;
+		NullCheck(L_4);
+		int32_t L_6 = L_5;
+		Delegate_t* L_7 = (L_4)->GetAt(static_cast<il2cpp_array_size_t>(L_6));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:28>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_remove_screenReaderStatusChanged_m2D03E603E74E4418CBA1C91C107AAB82ACABB010(((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_7, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_8 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_8, 1));
+	}
+
+IL_0031:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:26>
+		int32_t L_9 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_10 = V_0;
+		NullCheck(L_10);
+		int32_t L_11 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_10)->max_length),NULL));
+		if ((((int32_t)L_9) < ((int32_t)L_11)))
+		{
+			goto IL_0020;
+		}
+	}
+
+IL_0037:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:31>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_12 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		if (!L_12)
+		{
+			goto IL_0064;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:33>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_13 = ((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		NullCheck((Delegate_t*)L_13);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_14;
+		L_14 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_13);
+		V_0 = L_14;
+		V_1 = 0;
+		goto IL_005e;
+	}
+
+IL_004d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:33>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_15 = V_0;
+		int32_t L_16 = V_1;
+		NullCheck(L_15);
+		int32_t L_17 = L_16;
+		Delegate_t* L_18 = (L_15)->GetAt(static_cast<il2cpp_array_size_t>(L_17));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:35>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_remove_nodeFocusChanged_mE608913E1DAAD6F32EA974A9B26E66E6EE0C2203(((Action_1_tB953813A651C365D3872C6813072676763767BA5*)Castclass((RuntimeObject*)L_18, Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_19 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_19, 1));
+	}
+
+IL_005e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:33>
+		int32_t L_20 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_21 = V_0;
+		NullCheck(L_21);
+		int32_t L_22 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_21)->max_length),NULL));
+		if ((((int32_t)L_20) < ((int32_t)L_22)))
+		{
+			goto IL_004d;
+		}
+	}
+
+IL_0064:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:38>
+		return;
+	}
+}
+// Method Definition Index: 63798
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager__cctor_m04A7449F4F8891545FBA74BF400873CF71C928CC (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m0F1709A40B7FFD52D876488E743DE7561F8481B4_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralA1CC1BD2197F63D8F40F03E0F3612707D252DFCE);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Type_t_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:147>
+		Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF* L_0 = (Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF*)il2cpp_codegen_object_new(Queue_1_tD224EE31B5C139D2F9BA3341D7C7F631D9F8B6BF_il2cpp_TypeInfo_var);
+		Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559(L_0, Queue_1__ctor_m2DE8F8B9DE1D5BC2E5F36001518419C9E6695559_RuntimeMethod_var);
+		((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->___asyncNotificationContexts), (void*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityManager.autocleanup.generated.cs:40>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_1, NULL, (intptr_t)((void*)AccessibilityManager___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m0F1709A40B7FFD52D876488E743DE7561F8481B4_RuntimeMethod_var), NULL);
+		RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B L_2 = { reinterpret_cast<intptr_t> (CodeLoadedScope_t991AD106C7BA1C38DC99282B021A0E0986A8B811_0_0_0_var) };
+		CHECKED_LOCAL_INIT(Type_t_StaticInit,(Type_t_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Type_t* L_3;
+		L_3 = Type_GetTypeFromHandle_m6062B81682F79A4D6DF2640692EE6D9987858C57(L_2, NULL);
+		DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* L_4 = (DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68*)il2cpp_codegen_object_new(DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		DelegateAutoCleanup__ctor_mB474BD27BE760BFCB12ECA971C91A5626570CCB1(L_4, L_1, L_3, 2, _stringLiteralA1CC1BD2197F63D8F40F03E0F3612707D252DFCE, NULL);
+		((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting = L_4;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting), (void*)L_4);
+		return;
+	}
+}
+// Method Definition Index: 63800
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SendPageScrolledNotification_Injected_mF4FFCF588FA56D0EEA598190DB95735EF80E145E (ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___0_announcement, int32_t ___1_nodeId, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityManager_SendPageScrolledNotification_Injected_mF4FFCF588FA56D0EEA598190DB95735EF80E145E_ftn) (ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455*, int32_t);
+	static AccessibilityManager_SendPageScrolledNotification_Injected_mF4FFCF588FA56D0EEA598190DB95735EF80E145E_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityManager_SendPageScrolledNotification_Injected_mF4FFCF588FA56D0EEA598190DB95735EF80E145E_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityManager::SendPageScrolledNotification_Injected(UnityEngine.Bindings.ManagedSpanWrapper&,System.Int32)");
+	_il2cpp_icall_func(___0_announcement, ___1_nodeId);
+}
+// Method Definition Index: 63801
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityManager_SetAccessibilityNodeDataPtr_Injected_m37C361324A4DEEE4DF1E840D68AAA368ED250EE4 (intptr_t ___0_destNodeDataPtr, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___1_sourceNodeData, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityManager_SetAccessibilityNodeDataPtr_Injected_m37C361324A4DEEE4DF1E840D68AAA368ED250EE4_ftn) (intptr_t, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*);
+	static AccessibilityManager_SetAccessibilityNodeDataPtr_Injected_m37C361324A4DEEE4DF1E840D68AAA368ED250EE4_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityManager_SetAccessibilityNodeDataPtr_Injected_m37C361324A4DEEE4DF1E840D68AAA368ED250EE4_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityManager::SetAccessibilityNodeDataPtr_Injected(System.IntPtr,UnityEngine.Accessibility.AccessibilityNodeData&)");
+	_il2cpp_icall_func(___0_destNodeDataPtr, ___1_sourceNodeData);
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+IL2CPP_EXTERN_C void NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshal_pinvoke(const NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A& unmarshaled, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_pinvoke& marshaled)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Exception_t* ___U3CfocusedNodeU3Ek__BackingFieldException = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field '%s' of type '%s': Reference type field marshaling is not supported.", NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_0_0_0_var);
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___U3CfocusedNodeU3Ek__BackingFieldException, NULL);
+}
+IL2CPP_EXTERN_C void NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshal_pinvoke_back(const NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_pinvoke& marshaled, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A& unmarshaled)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Exception_t* ___U3CfocusedNodeU3Ek__BackingFieldException = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field '%s' of type '%s': Reference type field marshaling is not supported.", NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_0_0_0_var);
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___U3CfocusedNodeU3Ek__BackingFieldException, NULL);
+}
+IL2CPP_EXTERN_C void NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshal_pinvoke_cleanup(NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_pinvoke& marshaled)
+{
+}
+IL2CPP_EXTERN_C void NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshal_com(const NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A& unmarshaled, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_com& marshaled)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Exception_t* ___U3CfocusedNodeU3Ek__BackingFieldException = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field '%s' of type '%s': Reference type field marshaling is not supported.", NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_0_0_0_var);
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___U3CfocusedNodeU3Ek__BackingFieldException, NULL);
+}
+IL2CPP_EXTERN_C void NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshal_com_back(const NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_com& marshaled, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A& unmarshaled)
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Exception_t* ___U3CfocusedNodeU3Ek__BackingFieldException = il2cpp_codegen_get_marshal_directive_exception("Cannot marshal field '%s' of type '%s': Reference type field marshaling is not supported.", NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A____U3CfocusedNodeU3Ek__BackingField_FieldInfo_var, NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_0_0_0_var);
+	IL2CPP_RAISE_MANAGED_EXCEPTION(___U3CfocusedNodeU3Ek__BackingFieldException, NULL);
+}
+IL2CPP_EXTERN_C void NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshal_com_cleanup(NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A_marshaled_com& marshaled)
+{
+}
+// Method Definition Index: 63802
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* NotificationContext_get_focusedNode_mF9BD07AF6E1342F91F7238AEC886D6D1BB1F72F9 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:73>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = __this->___U3CfocusedNodeU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63803
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationContext_set_focusedNode_m1E4D89E6B35C5F0ACFDB733B04C98603DBB5602D (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:73>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_value;
+		__this->___U3CfocusedNodeU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CfocusedNodeU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63804
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float NotificationContext_get_fontScale_mF7F3CCC0FA60799DA2F89923A247B6AB0CB82CEC (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:81>
+		float L_0 = __this->___U3CfontScaleU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63805
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationContext_set_fontScale_m896C4DD01D56C9589F4B1D0C36E601D228E18611 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, float ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:81>
+		float L_0 = ___0_value;
+		__this->___U3CfontScaleU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63806
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool NotificationContext_get_isBoldTextEnabled_mFC0C3B09FC0FE5BF822D07DFC0961402F5084E11 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:89>
+		bool L_0 = __this->___U3CisBoldTextEnabledU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63807
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationContext_set_isBoldTextEnabled_m3A37BD8251B1174EE2814AD7301429338B611E39 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:89>
+		bool L_0 = ___0_value;
+		__this->___U3CisBoldTextEnabledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63808
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool NotificationContext_get_isClosedCaptioningEnabled_mDEE8525771D32877ECF4A722E21C7A8EEF4477F2 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:97>
+		bool L_0 = __this->___U3CisClosedCaptioningEnabledU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63809
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationContext_set_isClosedCaptioningEnabled_mCAC73C4CB87325895FEAF8BDD027AB37FFABEBDF (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:97>
+		bool L_0 = ___0_value;
+		__this->___U3CisClosedCaptioningEnabledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63810
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool NotificationContext_get_isScreenReaderEnabled_mCA89CB7D5277069EA548AB04D450D1A3FA43251C (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:105>
+		bool L_0 = __this->___U3CisScreenReaderEnabledU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63811
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationContext_set_isScreenReaderEnabled_m3EE5C6A100E4C21E0B1E160A379BE5CF493E8174 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:105>
+		bool L_0 = ___0_value;
+		__this->___U3CisScreenReaderEnabledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63812
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint8_t NotificationContext_get_notification_m2A2FA41995A0BD094609638A31DD54477795B268 (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:110>
+		uint8_t L_0 = __this->___U3CnotificationU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63813
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:110>
+		uint8_t L_0 = ___0_value;
+		__this->___U3CnotificationU3Ek__BackingField = L_0;
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63814
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Nested__cctor_m47B5E57745E5DB3FD1260C1A0C809F70D51096A5 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:131>
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_0 = (AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8*)il2cpp_codegen_object_new(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		AccessibilityManager__ctor_mD7167E062476143EA738D3027E235244C4F59AAC(L_0, NULL);
+		((Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticFields*)il2cpp_codegen_static_fields_for(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var))->___s_Instance = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticFields*)il2cpp_codegen_static_fields_for(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var))->___s_Instance), (void*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:126>
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63815
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExclusiveLock__ctor_m875188F2E41DC8113A37A71CE4DC8B6707D265F5 (ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:476>
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2((RuntimeObject*)__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:478>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_Lock_m8B3C3A53D1D61AA599B54EF84C945C85E052816C(NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:479>
+		return;
+	}
+}
+// Method Definition Index: 63816
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExclusiveLock_Finalize_m5FAA7693E76CD44F15160418E97D384FC354CB68 (ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98* __this, const RuntimeMethod* method) 
+{
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0008:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:485>
+				NullCheck((RuntimeObject*)__this);
+				Object_Finalize_mC98C96301CCABFE00F1A7EF8E15DF507CACD42B2((RuntimeObject*)__this, NULL);
+				return;
+			}
+		});
+		try
+		{
+			//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:484>
+			ExclusiveLock_InternalDispose_mE29AF9E4A0FDD5CBB3D5E0D0D9BD5B9DD2602BD3(__this, NULL);
+			goto IL_000f;
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_000f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:485>
+		return;
+	}
+}
+// Method Definition Index: 63817
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExclusiveLock_InternalDispose_mE29AF9E4A0FDD5CBB3D5E0D0D9BD5B9DD2602BD3 (ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:490>
+		bool L_0 = __this->___m_Disposed;
+		if (L_0)
+		{
+			goto IL_0014;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:492>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_Unlock_mFD453A428800D2A59908EF9AA62791E497028110(NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:493>
+		__this->___m_Disposed = (bool)1;
+	}
+
+IL_0014:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:495>
+		return;
+	}
+}
+// Method Definition Index: 63818
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ExclusiveLock_Dispose_mD5D75B88E21B82A4F3FB65338FD81B813F524D4F (ExclusiveLock_tDC9E055C0A15B25A972CEE8CA9F540245261DB98* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&GC_t920F9CF6EBB7C787E5010A4352E1B587F356DC58_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(GC_t920F9CF6EBB7C787E5010A4352E1B587F356DC58_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:499>
+		ExclusiveLock_InternalDispose_mE29AF9E4A0FDD5CBB3D5E0D0D9BD5B9DD2602BD3(__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:500>
+		CHECKED_LOCAL_INIT(GC_t920F9CF6EBB7C787E5010A4352E1B587F356DC58_StaticInit,(GC_t920F9CF6EBB7C787E5010A4352E1B587F356DC58_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		GC_SuppressFinalize_m71815DBD5A0CD2EA1BE43317B08B7A14949EDC65((RuntimeObject*)__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:501>
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+IL2CPP_EXTERN_C void AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshal_pinvoke(const AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115& unmarshaled, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_pinvoke& marshaled)
+{
+	marshaled.___U3CchildIdsU3Ek__BackingField = il2cpp_codegen_com_marshal_safe_array(IL2CPP_VT_I4, unmarshaled.___U3CchildIdsU3Ek__BackingField);
+	marshaled.___U3ClabelU3Ek__BackingField = il2cpp_codegen_marshal_string(unmarshaled.___U3ClabelU3Ek__BackingField);
+	marshaled.___U3CvalueU3Ek__BackingField = il2cpp_codegen_marshal_string(unmarshaled.___U3CvalueU3Ek__BackingField);
+	marshaled.___U3ChintU3Ek__BackingField = il2cpp_codegen_marshal_string(unmarshaled.___U3ChintU3Ek__BackingField);
+	marshaled.___U3CframeU3Ek__BackingField = unmarshaled.___U3CframeU3Ek__BackingField;
+	marshaled.___U3CnodeIdU3Ek__BackingField = unmarshaled.___U3CnodeIdU3Ek__BackingField;
+	marshaled.___U3CparentIdU3Ek__BackingField = unmarshaled.___U3CparentIdU3Ek__BackingField;
+	marshaled.___U3CroleU3Ek__BackingField = unmarshaled.___U3CroleU3Ek__BackingField;
+	marshaled.___U3CstateU3Ek__BackingField = unmarshaled.___U3CstateU3Ek__BackingField;
+	marshaled.___U3CisActiveU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CisActiveU3Ek__BackingField);
+	marshaled.___U3CallowsDirectInteractionU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CallowsDirectInteractionU3Ek__BackingField);
+	marshaled.___U3CimplementsInvokedU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CimplementsInvokedU3Ek__BackingField);
+	marshaled.___U3CimplementsScrolledU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CimplementsScrolledU3Ek__BackingField);
+	marshaled.___U3CimplementsDismissedU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CimplementsDismissedU3Ek__BackingField);
+}
+IL2CPP_EXTERN_C void AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshal_pinvoke_back(const AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_pinvoke& marshaled, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115& unmarshaled)
+{
+	unmarshaled.___U3CchildIdsU3Ek__BackingField = (Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)il2cpp_codegen_com_marshal_safe_array_result(IL2CPP_VT_I4, Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, marshaled.___U3CchildIdsU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3CchildIdsU3Ek__BackingField), (void*)(Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)il2cpp_codegen_com_marshal_safe_array_result(IL2CPP_VT_I4, Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, marshaled.___U3CchildIdsU3Ek__BackingField));
+	unmarshaled.___U3ClabelU3Ek__BackingField = il2cpp_codegen_marshal_string_result(marshaled.___U3ClabelU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3ClabelU3Ek__BackingField), (void*)il2cpp_codegen_marshal_string_result(marshaled.___U3ClabelU3Ek__BackingField));
+	unmarshaled.___U3CvalueU3Ek__BackingField = il2cpp_codegen_marshal_string_result(marshaled.___U3CvalueU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3CvalueU3Ek__BackingField), (void*)il2cpp_codegen_marshal_string_result(marshaled.___U3CvalueU3Ek__BackingField));
+	unmarshaled.___U3ChintU3Ek__BackingField = il2cpp_codegen_marshal_string_result(marshaled.___U3ChintU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3ChintU3Ek__BackingField), (void*)il2cpp_codegen_marshal_string_result(marshaled.___U3ChintU3Ek__BackingField));
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D unmarshaledU3CframeU3Ek__BackingField_temp_4;
+	memset((&unmarshaledU3CframeU3Ek__BackingField_temp_4), 0, sizeof(unmarshaledU3CframeU3Ek__BackingField_temp_4));
+	unmarshaledU3CframeU3Ek__BackingField_temp_4 = marshaled.___U3CframeU3Ek__BackingField;
+	unmarshaled.___U3CframeU3Ek__BackingField = unmarshaledU3CframeU3Ek__BackingField_temp_4;
+	int32_t unmarshaledU3CnodeIdU3Ek__BackingField_temp_5 = 0;
+	unmarshaledU3CnodeIdU3Ek__BackingField_temp_5 = marshaled.___U3CnodeIdU3Ek__BackingField;
+	unmarshaled.___U3CnodeIdU3Ek__BackingField = unmarshaledU3CnodeIdU3Ek__BackingField_temp_5;
+	int32_t unmarshaledU3CparentIdU3Ek__BackingField_temp_6 = 0;
+	unmarshaledU3CparentIdU3Ek__BackingField_temp_6 = marshaled.___U3CparentIdU3Ek__BackingField;
+	unmarshaled.___U3CparentIdU3Ek__BackingField = unmarshaledU3CparentIdU3Ek__BackingField_temp_6;
+	uint8_t unmarshaledU3CroleU3Ek__BackingField_temp_7 = 0;
+	unmarshaledU3CroleU3Ek__BackingField_temp_7 = marshaled.___U3CroleU3Ek__BackingField;
+	unmarshaled.___U3CroleU3Ek__BackingField = unmarshaledU3CroleU3Ek__BackingField_temp_7;
+	uint8_t unmarshaledU3CstateU3Ek__BackingField_temp_8 = 0;
+	unmarshaledU3CstateU3Ek__BackingField_temp_8 = marshaled.___U3CstateU3Ek__BackingField;
+	unmarshaled.___U3CstateU3Ek__BackingField = unmarshaledU3CstateU3Ek__BackingField_temp_8;
+	bool unmarshaledU3CisActiveU3Ek__BackingField_temp_9 = false;
+	unmarshaledU3CisActiveU3Ek__BackingField_temp_9 = static_cast<bool>(marshaled.___U3CisActiveU3Ek__BackingField);
+	unmarshaled.___U3CisActiveU3Ek__BackingField = unmarshaledU3CisActiveU3Ek__BackingField_temp_9;
+	bool unmarshaledU3CallowsDirectInteractionU3Ek__BackingField_temp_10 = false;
+	unmarshaledU3CallowsDirectInteractionU3Ek__BackingField_temp_10 = static_cast<bool>(marshaled.___U3CallowsDirectInteractionU3Ek__BackingField);
+	unmarshaled.___U3CallowsDirectInteractionU3Ek__BackingField = unmarshaledU3CallowsDirectInteractionU3Ek__BackingField_temp_10;
+	bool unmarshaledU3CimplementsInvokedU3Ek__BackingField_temp_11 = false;
+	unmarshaledU3CimplementsInvokedU3Ek__BackingField_temp_11 = static_cast<bool>(marshaled.___U3CimplementsInvokedU3Ek__BackingField);
+	unmarshaled.___U3CimplementsInvokedU3Ek__BackingField = unmarshaledU3CimplementsInvokedU3Ek__BackingField_temp_11;
+	bool unmarshaledU3CimplementsScrolledU3Ek__BackingField_temp_12 = false;
+	unmarshaledU3CimplementsScrolledU3Ek__BackingField_temp_12 = static_cast<bool>(marshaled.___U3CimplementsScrolledU3Ek__BackingField);
+	unmarshaled.___U3CimplementsScrolledU3Ek__BackingField = unmarshaledU3CimplementsScrolledU3Ek__BackingField_temp_12;
+	bool unmarshaledU3CimplementsDismissedU3Ek__BackingField_temp_13 = false;
+	unmarshaledU3CimplementsDismissedU3Ek__BackingField_temp_13 = static_cast<bool>(marshaled.___U3CimplementsDismissedU3Ek__BackingField);
+	unmarshaled.___U3CimplementsDismissedU3Ek__BackingField = unmarshaledU3CimplementsDismissedU3Ek__BackingField_temp_13;
+}
+IL2CPP_EXTERN_C void AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshal_pinvoke_cleanup(AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_pinvoke& marshaled)
+{
+	il2cpp_codegen_com_destroy_safe_array(marshaled.___U3CchildIdsU3Ek__BackingField);
+	marshaled.___U3CchildIdsU3Ek__BackingField = NULL;
+	il2cpp_codegen_marshal_free(marshaled.___U3ClabelU3Ek__BackingField);
+	marshaled.___U3ClabelU3Ek__BackingField = NULL;
+	il2cpp_codegen_marshal_free(marshaled.___U3CvalueU3Ek__BackingField);
+	marshaled.___U3CvalueU3Ek__BackingField = NULL;
+	il2cpp_codegen_marshal_free(marshaled.___U3ChintU3Ek__BackingField);
+	marshaled.___U3ChintU3Ek__BackingField = NULL;
+}
+IL2CPP_EXTERN_C void AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshal_com(const AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115& unmarshaled, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_com& marshaled)
+{
+	marshaled.___U3CchildIdsU3Ek__BackingField = il2cpp_codegen_com_marshal_safe_array(IL2CPP_VT_I4, unmarshaled.___U3CchildIdsU3Ek__BackingField);
+	marshaled.___U3ClabelU3Ek__BackingField = il2cpp_codegen_marshal_bstring(unmarshaled.___U3ClabelU3Ek__BackingField);
+	marshaled.___U3CvalueU3Ek__BackingField = il2cpp_codegen_marshal_bstring(unmarshaled.___U3CvalueU3Ek__BackingField);
+	marshaled.___U3ChintU3Ek__BackingField = il2cpp_codegen_marshal_bstring(unmarshaled.___U3ChintU3Ek__BackingField);
+	marshaled.___U3CframeU3Ek__BackingField = unmarshaled.___U3CframeU3Ek__BackingField;
+	marshaled.___U3CnodeIdU3Ek__BackingField = unmarshaled.___U3CnodeIdU3Ek__BackingField;
+	marshaled.___U3CparentIdU3Ek__BackingField = unmarshaled.___U3CparentIdU3Ek__BackingField;
+	marshaled.___U3CroleU3Ek__BackingField = unmarshaled.___U3CroleU3Ek__BackingField;
+	marshaled.___U3CstateU3Ek__BackingField = unmarshaled.___U3CstateU3Ek__BackingField;
+	marshaled.___U3CisActiveU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CisActiveU3Ek__BackingField);
+	marshaled.___U3CallowsDirectInteractionU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CallowsDirectInteractionU3Ek__BackingField);
+	marshaled.___U3CimplementsInvokedU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CimplementsInvokedU3Ek__BackingField);
+	marshaled.___U3CimplementsScrolledU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CimplementsScrolledU3Ek__BackingField);
+	marshaled.___U3CimplementsDismissedU3Ek__BackingField = static_cast<int32_t>(unmarshaled.___U3CimplementsDismissedU3Ek__BackingField);
+}
+IL2CPP_EXTERN_C void AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshal_com_back(const AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_com& marshaled, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115& unmarshaled)
+{
+	unmarshaled.___U3CchildIdsU3Ek__BackingField = (Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)il2cpp_codegen_com_marshal_safe_array_result(IL2CPP_VT_I4, Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, marshaled.___U3CchildIdsU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3CchildIdsU3Ek__BackingField), (void*)(Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)il2cpp_codegen_com_marshal_safe_array_result(IL2CPP_VT_I4, Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, marshaled.___U3CchildIdsU3Ek__BackingField));
+	unmarshaled.___U3ClabelU3Ek__BackingField = il2cpp_codegen_marshal_bstring_result(marshaled.___U3ClabelU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3ClabelU3Ek__BackingField), (void*)il2cpp_codegen_marshal_bstring_result(marshaled.___U3ClabelU3Ek__BackingField));
+	unmarshaled.___U3CvalueU3Ek__BackingField = il2cpp_codegen_marshal_bstring_result(marshaled.___U3CvalueU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3CvalueU3Ek__BackingField), (void*)il2cpp_codegen_marshal_bstring_result(marshaled.___U3CvalueU3Ek__BackingField));
+	unmarshaled.___U3ChintU3Ek__BackingField = il2cpp_codegen_marshal_bstring_result(marshaled.___U3ChintU3Ek__BackingField);
+	Il2CppCodeGenWriteBarrier((void**)(&unmarshaled.___U3ChintU3Ek__BackingField), (void*)il2cpp_codegen_marshal_bstring_result(marshaled.___U3ChintU3Ek__BackingField));
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D unmarshaledU3CframeU3Ek__BackingField_temp_4;
+	memset((&unmarshaledU3CframeU3Ek__BackingField_temp_4), 0, sizeof(unmarshaledU3CframeU3Ek__BackingField_temp_4));
+	unmarshaledU3CframeU3Ek__BackingField_temp_4 = marshaled.___U3CframeU3Ek__BackingField;
+	unmarshaled.___U3CframeU3Ek__BackingField = unmarshaledU3CframeU3Ek__BackingField_temp_4;
+	int32_t unmarshaledU3CnodeIdU3Ek__BackingField_temp_5 = 0;
+	unmarshaledU3CnodeIdU3Ek__BackingField_temp_5 = marshaled.___U3CnodeIdU3Ek__BackingField;
+	unmarshaled.___U3CnodeIdU3Ek__BackingField = unmarshaledU3CnodeIdU3Ek__BackingField_temp_5;
+	int32_t unmarshaledU3CparentIdU3Ek__BackingField_temp_6 = 0;
+	unmarshaledU3CparentIdU3Ek__BackingField_temp_6 = marshaled.___U3CparentIdU3Ek__BackingField;
+	unmarshaled.___U3CparentIdU3Ek__BackingField = unmarshaledU3CparentIdU3Ek__BackingField_temp_6;
+	uint8_t unmarshaledU3CroleU3Ek__BackingField_temp_7 = 0;
+	unmarshaledU3CroleU3Ek__BackingField_temp_7 = marshaled.___U3CroleU3Ek__BackingField;
+	unmarshaled.___U3CroleU3Ek__BackingField = unmarshaledU3CroleU3Ek__BackingField_temp_7;
+	uint8_t unmarshaledU3CstateU3Ek__BackingField_temp_8 = 0;
+	unmarshaledU3CstateU3Ek__BackingField_temp_8 = marshaled.___U3CstateU3Ek__BackingField;
+	unmarshaled.___U3CstateU3Ek__BackingField = unmarshaledU3CstateU3Ek__BackingField_temp_8;
+	bool unmarshaledU3CisActiveU3Ek__BackingField_temp_9 = false;
+	unmarshaledU3CisActiveU3Ek__BackingField_temp_9 = static_cast<bool>(marshaled.___U3CisActiveU3Ek__BackingField);
+	unmarshaled.___U3CisActiveU3Ek__BackingField = unmarshaledU3CisActiveU3Ek__BackingField_temp_9;
+	bool unmarshaledU3CallowsDirectInteractionU3Ek__BackingField_temp_10 = false;
+	unmarshaledU3CallowsDirectInteractionU3Ek__BackingField_temp_10 = static_cast<bool>(marshaled.___U3CallowsDirectInteractionU3Ek__BackingField);
+	unmarshaled.___U3CallowsDirectInteractionU3Ek__BackingField = unmarshaledU3CallowsDirectInteractionU3Ek__BackingField_temp_10;
+	bool unmarshaledU3CimplementsInvokedU3Ek__BackingField_temp_11 = false;
+	unmarshaledU3CimplementsInvokedU3Ek__BackingField_temp_11 = static_cast<bool>(marshaled.___U3CimplementsInvokedU3Ek__BackingField);
+	unmarshaled.___U3CimplementsInvokedU3Ek__BackingField = unmarshaledU3CimplementsInvokedU3Ek__BackingField_temp_11;
+	bool unmarshaledU3CimplementsScrolledU3Ek__BackingField_temp_12 = false;
+	unmarshaledU3CimplementsScrolledU3Ek__BackingField_temp_12 = static_cast<bool>(marshaled.___U3CimplementsScrolledU3Ek__BackingField);
+	unmarshaled.___U3CimplementsScrolledU3Ek__BackingField = unmarshaledU3CimplementsScrolledU3Ek__BackingField_temp_12;
+	bool unmarshaledU3CimplementsDismissedU3Ek__BackingField_temp_13 = false;
+	unmarshaledU3CimplementsDismissedU3Ek__BackingField_temp_13 = static_cast<bool>(marshaled.___U3CimplementsDismissedU3Ek__BackingField);
+	unmarshaled.___U3CimplementsDismissedU3Ek__BackingField = unmarshaledU3CimplementsDismissedU3Ek__BackingField_temp_13;
+}
+IL2CPP_EXTERN_C void AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshal_com_cleanup(AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115_marshaled_com& marshaled)
+{
+	il2cpp_codegen_com_destroy_safe_array(marshaled.___U3CchildIdsU3Ek__BackingField);
+	marshaled.___U3CchildIdsU3Ek__BackingField = NULL;
+	il2cpp_codegen_marshal_free_bstring(marshaled.___U3ClabelU3Ek__BackingField);
+	marshaled.___U3ClabelU3Ek__BackingField = NULL;
+	il2cpp_codegen_marshal_free_bstring(marshaled.___U3CvalueU3Ek__BackingField);
+	marshaled.___U3CvalueU3Ek__BackingField = NULL;
+	il2cpp_codegen_marshal_free_bstring(marshaled.___U3ChintU3Ek__BackingField);
+	marshaled.___U3ChintU3Ek__BackingField = NULL;
+}
+// Method Definition Index: 63819
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData__ctor_m53E494CD6046C06089BF891F0B58B60AEEAA57D8 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Array_Empty_TisInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_m4D53E0E0F90F37AD5DBFD2DC75E52406F90C7ABC_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:621>
+		AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1_inline(__this, (-1), NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:622>
+		AccessibilityNodeData_set_parentId_mCD60B5E43B15577CE8DFBDE445F2F154FE5858A3_inline(__this, (-1), NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:623>
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_0;
+		L_0 = Array_Empty_TisInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_m4D53E0E0F90F37AD5DBFD2DC75E52406F90C7ABC_inline(Array_Empty_TisInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_m4D53E0E0F90F37AD5DBFD2DC75E52406F90C7ABC_RuntimeMethod_var);
+		AccessibilityNodeData_set_childIds_m8C2EBFEC9C66F77099AB7A4344C82445D436E036_inline(__this, L_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:625>
+		AccessibilityNodeData_set_isActive_mE75907C1ADFCF6526A00AB5B3C9601C0C69698AD_inline(__this, (bool)1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:627>
+		il2cpp_codegen_initobj((&V_0), sizeof(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D));
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_1 = V_0;
+		AccessibilityNodeData_set_frame_m6FF1A016E9D607D767C76F3BD3182824EFB4CF78_inline(__this, L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:629>
+		AccessibilityNodeData_set_label_mE1C2F563B22C49F0D6D5F4C6CB504D0D0ED89714_inline(__this, (String_t*)NULL, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:630>
+		AccessibilityNodeData_set_value_mE50F323A25771EDC248C28C56677EB3C1F166B2F_inline(__this, (String_t*)NULL, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:631>
+		AccessibilityNodeData_set_hint_m06DFA8DE490A72C91BDD9A2CE5C8160E02FF617C_inline(__this, (String_t*)NULL, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:633>
+		AccessibilityNodeData_set_role_m3DCC606228DB09F8B56B4B89E99D8DE4A24648C3_inline(__this, 0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:634>
+		AccessibilityNodeData_set_state_m6C38957BE9C08063A104D6EEFACC0206581F29D1_inline(__this, 0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:636>
+		AccessibilityNodeData_set_allowsDirectInteraction_m62C76A306BD2E6D07BFE16BAF71F80B12A8E70F2_inline(__this, (bool)0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:638>
+		AccessibilityNodeData_set_implementsInvoked_m8720CC94405189346F209D963414FDE9BBFD33E7_inline(__this, (bool)0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:639>
+		AccessibilityNodeData_set_implementsScrolled_mBBBEABF249F6D8DE3B6F813F7A949447132CE75D_inline(__this, (bool)0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:640>
+		AccessibilityNodeData_set_implementsDismissed_m9737F36ADF034BB82CFC756370949F79724542CD_inline(__this, (bool)0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:641>
+		return;
+	}
+}
+// Method Definition Index: 63820
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_childIds_m8C2EBFEC9C66F77099AB7A4344C82445D436E036 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:646>
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_0 = ___0_value;
+		__this->___U3CchildIdsU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CchildIdsU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63821
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_label_mE1C2F563B22C49F0D6D5F4C6CB504D0D0ED89714 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:651>
+		String_t* L_0 = ___0_value;
+		__this->___U3ClabelU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3ClabelU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63822
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_value_mE50F323A25771EDC248C28C56677EB3C1F166B2F (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:656>
+		String_t* L_0 = ___0_value;
+		__this->___U3CvalueU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CvalueU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63823
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_hint_m06DFA8DE490A72C91BDD9A2CE5C8160E02FF617C (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:662>
+		String_t* L_0 = ___0_value;
+		__this->___U3ChintU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3ChintU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63824
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_frame_m6FF1A016E9D607D767C76F3BD3182824EFB4CF78 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:667>
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_0 = ___0_value;
+		__this->___U3CframeU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63825
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AccessibilityNodeData_get_nodeId_mD8E0E7E0771AF2CD014B92E37D5CE2BA8F758E29 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:672>
+		int32_t L_0 = __this->___U3CnodeIdU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63826
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, int32_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:672>
+		int32_t L_0 = ___0_value;
+		__this->___U3CnodeIdU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63827
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_parentId_mCD60B5E43B15577CE8DFBDE445F2F154FE5858A3 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, int32_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:677>
+		int32_t L_0 = ___0_value;
+		__this->___U3CparentIdU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63828
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_role_m3DCC606228DB09F8B56B4B89E99D8DE4A24648C3 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:682>
+		uint8_t L_0 = ___0_value;
+		__this->___U3CroleU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63829
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_state_m6C38957BE9C08063A104D6EEFACC0206581F29D1 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:687>
+		uint8_t L_0 = ___0_value;
+		__this->___U3CstateU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63830
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_isActive_mE75907C1ADFCF6526A00AB5B3C9601C0C69698AD (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:692>
+		bool L_0 = ___0_value;
+		__this->___U3CisActiveU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63831
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_allowsDirectInteraction_m62C76A306BD2E6D07BFE16BAF71F80B12A8E70F2 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:700>
+		bool L_0 = ___0_value;
+		__this->___U3CallowsDirectInteractionU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63832
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsInvoked_m8720CC94405189346F209D963414FDE9BBFD33E7 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:708>
+		bool L_0 = ___0_value;
+		__this->___U3CimplementsInvokedU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63833
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsScrolled_mBBBEABF249F6D8DE3B6F813F7A949447132CE75D (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:716>
+		bool L_0 = ___0_value;
+		__this->___U3CimplementsScrolledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63834
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsDismissed_m9737F36ADF034BB82CFC756370949F79724542CD (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:724>
+		bool L_0 = ___0_value;
+		__this->___U3CimplementsDismissedU3Ek__BackingField = L_0;
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63835
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_m05C26559A9F244250CAC1D57A6AEB8E87136BBDD (intptr_t ___0_nodeDataPtr, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		intptr_t L_0 = ___0_nodeDataPtr;
+		AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_Injected_m5B17DDB4460B41758AF6FF7B4B3D11295C331F72(L_0, (&V_0), NULL);
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_1 = V_0;
+		return L_1;
+	}
+}
+// Method Definition Index: 63836
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeDataTests_Internal_GetNodeDataFromManaged_m007C69D28DAFD18FFC0BCE43B44EBEC46A2A0590 (intptr_t ___0_nodeDataPtr, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0231CEE312AE0A8C8F1775957786F90C403EA501_StaticFields____4636993D3E1DA4E9D6B8F87B79E8F7C6D018580D52661950EABC3845C5897A4D_RVAStorage);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral21C54BF860BF41F6CB5FA90618AD96345DB385CD);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral86FADB31129B6F40C720A97600D69389EA3567E3);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralC512D4D281C7C1D490155C7812147A9BA4F1137F);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_1;
+	memset((&V_1), 0, sizeof(V_1));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeDataTests.bindings.cs:27>
+		AccessibilityNodeData__ctor_m53E494CD6046C06089BF891F0B58B60AEEAA57D8((&V_1), NULL);
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_0 = (Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)(Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)SZArrayNew(Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C_il2cpp_TypeInfo_var, (uint32_t)3);
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_1 = L_0;
+		Il2CppFieldRvaData L_2 = {U3CPrivateImplementationDetailsU3E_t0231CEE312AE0A8C8F1775957786F90C403EA501_StaticFields____4636993D3E1DA4E9D6B8F87B79E8F7C6D018580D52661950EABC3845C5897A4D_RVAStorage, sizeof(__StaticArrayInitTypeSizeU3D12_tCADB9E5CBE8311A3DA48042F8B452E19612B6ED5)};
+		il2cpp_codegen_runtime_helpers_initialize_array(L_1, L_2);
+		AccessibilityNodeData_set_childIds_m8C2EBFEC9C66F77099AB7A4344C82445D436E036_inline((&V_1), L_1, NULL);
+		AccessibilityNodeData_set_label_mE1C2F563B22C49F0D6D5F4C6CB504D0D0ED89714_inline((&V_1), _stringLiteral21C54BF860BF41F6CB5FA90618AD96345DB385CD, NULL);
+		AccessibilityNodeData_set_value_mE50F323A25771EDC248C28C56677EB3C1F166B2F_inline((&V_1), _stringLiteral86FADB31129B6F40C720A97600D69389EA3567E3, NULL);
+		AccessibilityNodeData_set_hint_m06DFA8DE490A72C91BDD9A2CE5C8160E02FF617C_inline((&V_1), _stringLiteralC512D4D281C7C1D490155C7812147A9BA4F1137F, NULL);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_3;
+		memset((&L_3), 0, sizeof(L_3));
+		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_3), (10.0f), (20.0f), (100.0f), (200.0f), NULL);
+		AccessibilityNodeData_set_frame_m6FF1A016E9D607D767C76F3BD3182824EFB4CF78_inline((&V_1), L_3, NULL);
+		AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1_inline((&V_1), 4, NULL);
+		AccessibilityNodeData_set_parentId_mCD60B5E43B15577CE8DFBDE445F2F154FE5858A3_inline((&V_1), 5, NULL);
+		AccessibilityNodeData_set_role_m3DCC606228DB09F8B56B4B89E99D8DE4A24648C3_inline((&V_1), 1, NULL);
+		AccessibilityNodeData_set_state_m6C38957BE9C08063A104D6EEFACC0206581F29D1_inline((&V_1), 2, NULL);
+		AccessibilityNodeData_set_isActive_mE75907C1ADFCF6526A00AB5B3C9601C0C69698AD_inline((&V_1), (bool)1, NULL);
+		AccessibilityNodeData_set_allowsDirectInteraction_m62C76A306BD2E6D07BFE16BAF71F80B12A8E70F2_inline((&V_1), (bool)1, NULL);
+		AccessibilityNodeData_set_implementsInvoked_m8720CC94405189346F209D963414FDE9BBFD33E7_inline((&V_1), (bool)1, NULL);
+		AccessibilityNodeData_set_implementsScrolled_mBBBEABF249F6D8DE3B6F813F7A949447132CE75D_inline((&V_1), (bool)1, NULL);
+		AccessibilityNodeData_set_implementsDismissed_m9737F36ADF034BB82CFC756370949F79724542CD_inline((&V_1), (bool)1, NULL);
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_4 = V_1;
+		V_0 = L_4;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeDataTests.bindings.cs:45>
+		intptr_t L_5 = ___0_nodeDataPtr;
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_6 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_SetAccessibilityNodeDataPtr_m357846DF16057EF0615E77BEF8C200C387BD007B(L_5, L_6, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeDataTests.bindings.cs:46>
+		return;
+	}
+}
+// Method Definition Index: 63837
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeDataTests_Internal_GetNodeDataToManaged_mA580036CE7DBE9C94B8D776738B323FE1E7FF907 (intptr_t ___0_nodeDataPtr, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeDataTests.bindings.cs:51>
+		intptr_t L_0 = ___0_nodeDataPtr;
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_1;
+		L_1 = AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_m05C26559A9F244250CAC1D57A6AEB8E87136BBDD(L_0, NULL);
+		((AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_il2cpp_TypeInfo_var))->___nodeDataFromNative = L_1;
+		Il2CppCodeGenWriteBarrier((void**)&(((&((AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_il2cpp_TypeInfo_var))->___nodeDataFromNative))->___U3CchildIdsU3Ek__BackingField), (void*)NULL);
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&((AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_il2cpp_TypeInfo_var))->___nodeDataFromNative))->___U3ClabelU3Ek__BackingField), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&((AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_il2cpp_TypeInfo_var))->___nodeDataFromNative))->___U3CvalueU3Ek__BackingField), (void*)NULL);
+		#endif
+		#if IL2CPP_ENABLE_STRICT_WRITE_BARRIERS
+		Il2CppCodeGenWriteBarrier((void**)&(((&((AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityNodeDataTests_t3771739B98A85B7ADFCD34DE9A699F89E6404211_il2cpp_TypeInfo_var))->___nodeDataFromNative))->___U3ChintU3Ek__BackingField), (void*)NULL);
+		#endif
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeDataTests.bindings.cs:52>
+		return;
+	}
+}
+// Method Definition Index: 63838
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_Injected_m5B17DDB4460B41758AF6FF7B4B3D11295C331F72 (intptr_t ___0_nodeDataPtr, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___1_ret, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_Injected_m5B17DDB4460B41758AF6FF7B4B3D11295C331F72_ftn) (intptr_t, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*);
+	static AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_Injected_m5B17DDB4460B41758AF6FF7B4B3D11295C331F72_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeDataTests_Test_GetNodeDataFromNativePtr_Injected_m5B17DDB4460B41758AF6FF7B4B3D11295C331F72_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeDataTests::Test_GetNodeDataFromNativePtr_Injected(System.IntPtr,UnityEngine.Accessibility.AccessibilityNodeData&)");
+	_il2cpp_icall_func(___0_nodeDataPtr, ___1_ret);
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63839
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_CreateNativeNodeWithData_m47FB2C0F8ADBC25609F2969723C63C897C8FA53E (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 ___0_nodeData, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		bool L_0;
+		L_0 = AccessibilityNodeManager_CreateNativeNodeWithData_Injected_m852E2BE2401AD54201003B764313F70B94084373((&___0_nodeData), NULL);
+		return L_0;
+	}
+}
+// Method Definition Index: 63840
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_DestroyNativeNode_mCB0579B1D0D484FC4C1893A9E89BA4196F99F70E (int32_t ___0_nodeId, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_DestroyNativeNode_mCB0579B1D0D484FC4C1893A9E89BA4196F99F70E_ftn) (int32_t);
+	static AccessibilityNodeManager_DestroyNativeNode_mCB0579B1D0D484FC4C1893A9E89BA4196F99F70E_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_DestroyNativeNode_mCB0579B1D0D484FC4C1893A9E89BA4196F99F70E_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::DestroyNativeNode(System.Int32)");
+	_il2cpp_icall_func(___0_nodeId);
+}
+// Method Definition Index: 63841
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetIsActive_mBF658E933C9D4900DCC56CDCACFB994B30CB37CF (int32_t ___0_nodeId, bool ___1_isActive, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_SetIsActive_mBF658E933C9D4900DCC56CDCACFB994B30CB37CF_ftn) (int32_t, bool);
+	static AccessibilityNodeManager_SetIsActive_mBF658E933C9D4900DCC56CDCACFB994B30CB37CF_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_SetIsActive_mBF658E933C9D4900DCC56CDCACFB994B30CB37CF_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::SetIsActive(System.Int32,System.Boolean)");
+	_il2cpp_icall_func(___0_nodeId, ___1_isActive);
+}
+// Method Definition Index: 63842
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetLabel_mEEF861DD2796A96966892781229A639377F4D94F (int32_t ___0_nodeId, String_t* ___1_label, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Il2CppChar* V_1 = NULL;
+	ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455 V_2;
+	memset((&V_2), 0, sizeof(V_2));
+	int32_t G_B2_0 = 0;
+	int32_t G_B1_0 = 0;
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0034:
+			{
+				uintptr_t L_0 = (il2cpp_codegen_conv<uintptr_t,int32_t,int32_t,false,false>(0,NULL));
+				V_1 = (Il2CppChar*)L_0;
+				return;
+			}
+		});
+		try
+		{
+			{
+				int32_t L_1 = ___0_nodeId;
+				String_t* L_2 = ___1_label;
+				bool L_3;
+				L_3 = StringMarshaller_TryMarshalEmptyOrNullString_mA7E06E9C8BEF97EC745F7DE392C854F5F5B49999_inline(L_2, (&V_2), NULL);
+				if (L_3)
+				{
+					G_B2_0 = L_1;
+					goto IL_002a_1;
+				}
+				G_B1_0 = L_1;
+			}
+			{
+				String_t* L_4 = ___1_label;
+				ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 L_5;
+				L_5 = MemoryExtensions_AsSpan_m0EB07912D71097A8B05F586158966837F5C3DB38_inline(L_4, NULL);
+				V_0 = L_5;
+				Il2CppChar* L_6;
+				L_6 = ReadOnlySpan_1_GetPinnableReference_mB710059C1A1A30270065958DE8345808C6683638((&V_0), NULL);
+				V_1 = L_6;
+				Il2CppChar* L_7 = V_1;
+				uintptr_t L_8 = (il2cpp_codegen_conv<uintptr_t,Il2CppChar*,intptr_t,false,false>(L_7,NULL));
+				int32_t L_9;
+				L_9 = ReadOnlySpan_1_get_Length_m36BD32453530B535FE60A8123643219FEAABC351_inline((&V_0), NULL);
+				ManagedSpanWrapper__ctor_m64EF660BE4BF42BC17706387C68D2BCE779802EF((&V_2), (void*)L_8, L_9, NULL);
+				G_B2_0 = G_B1_0;
+			}
+
+IL_002a_1:
+			{
+				AccessibilityNodeManager_SetLabel_Injected_mB96FB032C53FF6BB86DDE08B9187F804B88D18CC(G_B2_0, (&V_2), NULL);
+				goto IL_0038;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0038:
+	{
+		return;
+	}
+}
+// Method Definition Index: 63843
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetValue_mFC0BD252768662992AFF165043E46F6223BB4272 (int32_t ___0_nodeId, String_t* ___1_value, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Il2CppChar* V_1 = NULL;
+	ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455 V_2;
+	memset((&V_2), 0, sizeof(V_2));
+	int32_t G_B2_0 = 0;
+	int32_t G_B1_0 = 0;
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0034:
+			{
+				uintptr_t L_0 = (il2cpp_codegen_conv<uintptr_t,int32_t,int32_t,false,false>(0,NULL));
+				V_1 = (Il2CppChar*)L_0;
+				return;
+			}
+		});
+		try
+		{
+			{
+				int32_t L_1 = ___0_nodeId;
+				String_t* L_2 = ___1_value;
+				bool L_3;
+				L_3 = StringMarshaller_TryMarshalEmptyOrNullString_mA7E06E9C8BEF97EC745F7DE392C854F5F5B49999_inline(L_2, (&V_2), NULL);
+				if (L_3)
+				{
+					G_B2_0 = L_1;
+					goto IL_002a_1;
+				}
+				G_B1_0 = L_1;
+			}
+			{
+				String_t* L_4 = ___1_value;
+				ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 L_5;
+				L_5 = MemoryExtensions_AsSpan_m0EB07912D71097A8B05F586158966837F5C3DB38_inline(L_4, NULL);
+				V_0 = L_5;
+				Il2CppChar* L_6;
+				L_6 = ReadOnlySpan_1_GetPinnableReference_mB710059C1A1A30270065958DE8345808C6683638((&V_0), NULL);
+				V_1 = L_6;
+				Il2CppChar* L_7 = V_1;
+				uintptr_t L_8 = (il2cpp_codegen_conv<uintptr_t,Il2CppChar*,intptr_t,false,false>(L_7,NULL));
+				int32_t L_9;
+				L_9 = ReadOnlySpan_1_get_Length_m36BD32453530B535FE60A8123643219FEAABC351_inline((&V_0), NULL);
+				ManagedSpanWrapper__ctor_m64EF660BE4BF42BC17706387C68D2BCE779802EF((&V_2), (void*)L_8, L_9, NULL);
+				G_B2_0 = G_B1_0;
+			}
+
+IL_002a_1:
+			{
+				AccessibilityNodeManager_SetValue_Injected_mAA23F61815EA7A85A2DD8DE825266B278718878E(G_B2_0, (&V_2), NULL);
+				goto IL_0038;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0038:
+	{
+		return;
+	}
+}
+// Method Definition Index: 63844
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetRole_m0C3CCA8A3679DCEAF08ED8F8ABB7A571138DDA35 (int32_t ___0_nodeId, uint8_t ___1_role, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_SetRole_m0C3CCA8A3679DCEAF08ED8F8ABB7A571138DDA35_ftn) (int32_t, uint8_t);
+	static AccessibilityNodeManager_SetRole_m0C3CCA8A3679DCEAF08ED8F8ABB7A571138DDA35_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_SetRole_m0C3CCA8A3679DCEAF08ED8F8ABB7A571138DDA35_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::SetRole(System.Int32,UnityEngine.Accessibility.AccessibilityRole)");
+	_il2cpp_icall_func(___0_nodeId, ___1_role);
+}
+// Method Definition Index: 63845
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetState_m85F57B79FD50670468DD3CD163F9DE40E44ADDF7 (int32_t ___0_nodeId, uint8_t ___1_state, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_SetState_m85F57B79FD50670468DD3CD163F9DE40E44ADDF7_ftn) (int32_t, uint8_t);
+	static AccessibilityNodeManager_SetState_m85F57B79FD50670468DD3CD163F9DE40E44ADDF7_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_SetState_m85F57B79FD50670468DD3CD163F9DE40E44ADDF7_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::SetState(System.Int32,UnityEngine.Accessibility.AccessibilityState)");
+	_il2cpp_icall_func(___0_nodeId, ___1_state);
+}
+// Method Definition Index: 63846
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetFrame_mE47923B10A1592690CEF29D975C2C22654AA6E0A (int32_t ___0_nodeId, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___1_frame, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		int32_t L_0 = ___0_nodeId;
+		AccessibilityNodeManager_SetFrame_Injected_mE6A1B2BE1CB65747C9A702A529AB1FC60D6CCFA0(L_0, (&___1_frame), NULL);
+		return;
+	}
+}
+// Method Definition Index: 63847
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetParent_mD90BF32E8BBAB201907FC2EA4F12F87E48ED3A55 (int32_t ___0_nodeId, int32_t ___1_parentId, int32_t ___2_index, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_SetParent_mD90BF32E8BBAB201907FC2EA4F12F87E48ED3A55_ftn) (int32_t, int32_t, int32_t);
+	static AccessibilityNodeManager_SetParent_mD90BF32E8BBAB201907FC2EA4F12F87E48ED3A55_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_SetParent_mD90BF32E8BBAB201907FC2EA4F12F87E48ED3A55_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::SetParent(System.Int32,System.Int32,System.Int32)");
+	_il2cpp_icall_func(___0_nodeId, ___1_parentId, ___2_index);
+}
+// Method Definition Index: 63848
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_Internal_InvokeFocusChanged_mF52C86D20B4F7CEF594D028EB8A0D073CDC86F1C (int32_t ___0_nodeId, bool ___1_isNodeFocused, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:96>
+		int32_t L_0 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_0, (&V_0), NULL);
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:98>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = V_0;
+		bool L_3 = ___1_isNodeFocused;
+		NullCheck(L_2);
+		AccessibilityNode_NotifyFocusChanged_mEA14C3D3534CB0920ECD5AFF32350855BC6FD5E8(L_2, L_3, NULL);
+	}
+
+IL_0011:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:100>
+		return;
+	}
+}
+// Method Definition Index: 63849
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_Internal_InvokeNodeInvoked_m45FBFDBA049513D4BBDBFB6F6135B11EDBF224FE (int32_t ___0_nodeId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:110>
+		int32_t L_0 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_0, (&V_0), NULL);
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = V_0;
+		NullCheck(L_2);
+		bool L_3;
+		L_3 = AccessibilityNode_InvokeNodeInvoked_m459CEC909DA79CBFEEA137F60F334AA463FBF508(L_2, NULL);
+		return L_3;
+	}
+
+IL_0011:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63850
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_Internal_InvokeIncremented_m181727BD4327DB7A20F44DC610A8EDE92B265724 (int32_t ___0_nodeId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:123>
+		int32_t L_0 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_0, (&V_0), NULL);
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = V_0;
+		NullCheck(L_2);
+		bool L_3;
+		L_3 = AccessibilityNode_InvokeIncremented_m07CDEB499EB9E270A5EAF773DF91453CCF4D0E0A(L_2, NULL);
+		return L_3;
+	}
+
+IL_0011:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63851
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_Internal_InvokeDecremented_m14A695AB4C2375C1D4D321F4B354ACD697A00081 (int32_t ___0_nodeId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:136>
+		int32_t L_0 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_0, (&V_0), NULL);
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = V_0;
+		NullCheck(L_2);
+		bool L_3;
+		L_3 = AccessibilityNode_InvokeDecremented_m7033425C8A2EDEDCABFF5B6D92C49B5EB40ADFAE(L_2, NULL);
+		return L_3;
+	}
+
+IL_0011:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63852
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_Internal_InvokeScrolled_mD36ED38FC2EBC0EEB5590ED3A1BDA0742468B92B (int32_t ___0_nodeId, uint8_t ___1_direction, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:146>
+		int32_t L_0 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_0, (&V_0), NULL);
+		if (!L_1)
+		{
+			goto IL_0012;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = V_0;
+		uint8_t L_3 = ___1_direction;
+		NullCheck(L_2);
+		bool L_4;
+		L_4 = AccessibilityNode_InvokeScrolled_m0A399DA9A91A6947DE618048D4398B2E0B6F91ED(L_2, L_3, NULL);
+		return L_4;
+	}
+
+IL_0012:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63853
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_Internal_InvokeDismissed_m68A53CADDE358234374B04D231D071D0816DF974 (int32_t ___0_nodeId, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeManager.bindings.cs:156>
+		int32_t L_0 = ___0_nodeId;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70(L_0, (&V_0), NULL);
+		if (!L_1)
+		{
+			goto IL_0011;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = V_0;
+		NullCheck(L_2);
+		bool L_3;
+		L_3 = AccessibilityNode_InvokeDismissed_mDBB249D553944DD2A427121AB9A8ECB673456129(L_2, NULL);
+		return L_3;
+	}
+
+IL_0011:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63854
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNodeManager_CreateNativeNodeWithData_Injected_m852E2BE2401AD54201003B764313F70B94084373 (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___0_nodeData, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef bool (*AccessibilityNodeManager_CreateNativeNodeWithData_Injected_m852E2BE2401AD54201003B764313F70B94084373_ftn) (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*);
+	static AccessibilityNodeManager_CreateNativeNodeWithData_Injected_m852E2BE2401AD54201003B764313F70B94084373_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_CreateNativeNodeWithData_Injected_m852E2BE2401AD54201003B764313F70B94084373_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::CreateNativeNodeWithData_Injected(UnityEngine.Accessibility.AccessibilityNodeData&)");
+	bool icallRetVal = _il2cpp_icall_func(___0_nodeData);
+	return icallRetVal;
+}
+// Method Definition Index: 63855
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetLabel_Injected_mB96FB032C53FF6BB86DDE08B9187F804B88D18CC (int32_t ___0_nodeId, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___1_label, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_SetLabel_Injected_mB96FB032C53FF6BB86DDE08B9187F804B88D18CC_ftn) (int32_t, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455*);
+	static AccessibilityNodeManager_SetLabel_Injected_mB96FB032C53FF6BB86DDE08B9187F804B88D18CC_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_SetLabel_Injected_mB96FB032C53FF6BB86DDE08B9187F804B88D18CC_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::SetLabel_Injected(System.Int32,UnityEngine.Bindings.ManagedSpanWrapper&)");
+	_il2cpp_icall_func(___0_nodeId, ___1_label);
+}
+// Method Definition Index: 63856
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetValue_Injected_mAA23F61815EA7A85A2DD8DE825266B278718878E (int32_t ___0_nodeId, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___1_value, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_SetValue_Injected_mAA23F61815EA7A85A2DD8DE825266B278718878E_ftn) (int32_t, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455*);
+	static AccessibilityNodeManager_SetValue_Injected_mAA23F61815EA7A85A2DD8DE825266B278718878E_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_SetValue_Injected_mAA23F61815EA7A85A2DD8DE825266B278718878E_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::SetValue_Injected(System.Int32,UnityEngine.Bindings.ManagedSpanWrapper&)");
+	_il2cpp_icall_func(___0_nodeId, ___1_value);
+}
+// Method Definition Index: 63857
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNodeManager_SetFrame_Injected_mE6A1B2BE1CB65747C9A702A529AB1FC60D6CCFA0 (int32_t ___0_nodeId, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* ___1_frame, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*AccessibilityNodeManager_SetFrame_Injected_mE6A1B2BE1CB65747C9A702A529AB1FC60D6CCFA0_ftn) (int32_t, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D*);
+	static AccessibilityNodeManager_SetFrame_Injected_mE6A1B2BE1CB65747C9A702A529AB1FC60D6CCFA0_ftn _il2cpp_icall_func;
+	if (!_il2cpp_icall_func)
+	_il2cpp_icall_func = (AccessibilityNodeManager_SetFrame_Injected_mE6A1B2BE1CB65747C9A702A529AB1FC60D6CCFA0_ftn)il2cpp_codegen_resolve_icall ("UnityEngine.Accessibility.AccessibilityNodeManager::SetFrame_Injected(System.Int32,UnityEngine.Rect&)");
+	_il2cpp_icall_func(___0_nodeId, ___1_frame);
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63858
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_Internal_OnFontScaleChanged_m188BDB50617266AD9B80720FB3D70011DF06C58A (float ___0_newFontScale, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilitySettings.bindings.cs:28>
+		il2cpp_codegen_initobj((&V_0), sizeof(NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A));
+		NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE_inline((&V_0), 4, NULL);
+		float L_0 = ___0_newFontScale;
+		NotificationContext_set_fontScale_m896C4DD01D56C9589F4B1D0C36E601D228E18611_inline((&V_0), L_0, NULL);
+		NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_1 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_QueueNotification_m78C7248860B35C51F688B0BE377A54155D6CC9C5(L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilitySettings.bindings.cs:33>
+		return;
+	}
+}
+// Method Definition Index: 63859
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_Internal_OnBoldTextStatusChanged_mB80B283779D5416E1162FFB9BB831F2B37AC1C0D (bool ___0_enabled, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilitySettings.bindings.cs:38>
+		il2cpp_codegen_initobj((&V_0), sizeof(NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A));
+		NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE_inline((&V_0), 5, NULL);
+		bool L_0 = ___0_enabled;
+		NotificationContext_set_isBoldTextEnabled_m3A37BD8251B1174EE2814AD7301429338B611E39_inline((&V_0), L_0, NULL);
+		NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_1 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_QueueNotification_m78C7248860B35C51F688B0BE377A54155D6CC9C5(L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilitySettings.bindings.cs:43>
+		return;
+	}
+}
+// Method Definition Index: 63860
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_Internal_OnClosedCaptioningStatusChanged_m7B522D6FC70776E4D1A5A8B184578F64EE4D11E5 (bool ___0_enabled, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilitySettings.bindings.cs:48>
+		il2cpp_codegen_initobj((&V_0), sizeof(NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A));
+		NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE_inline((&V_0), 6, NULL);
+		bool L_0 = ___0_enabled;
+		NotificationContext_set_isClosedCaptioningEnabled_mCAC73C4CB87325895FEAF8BDD027AB37FFABEBDF_inline((&V_0), L_0, NULL);
+		NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_1 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_QueueNotification_m78C7248860B35C51F688B0BE377A54155D6CC9C5(L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilitySettings.bindings.cs:53>
+		return;
+	}
+}
+// Method Definition Index: 63861
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_add_fontScaleChanged_mB2628D13F60D2E2F8F5E79DAC9B55FF762B96FF9 (Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* V_0 = NULL;
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* V_1 = NULL;
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___fontScaleChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_2 = V_1;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A*)Castclass((RuntimeObject*)L_4, Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_5 = V_2;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_6 = V_1;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___fontScaleChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_8 = V_0;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A*)L_8) == ((RuntimeObject*)(Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63862
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_remove_fontScaleChanged_mFE56D064F033FDC21BE20EBB25394F91D0558B76 (Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* V_0 = NULL;
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* V_1 = NULL;
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___fontScaleChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_2 = V_1;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A*)Castclass((RuntimeObject*)L_4, Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_5 = V_2;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_6 = V_1;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___fontScaleChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_8 = V_0;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A*)L_8) == ((RuntimeObject*)(Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63863
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_add_boldTextStatusChanged_mBE0DE33D64D4F38D981AF455D14227A2C8047086 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___boldTextStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___boldTextStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63864
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_remove_boldTextStatusChanged_m08DCA1B84D6E5B8281E644C7108B14388DD530D8 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___boldTextStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___boldTextStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63865
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_add_closedCaptioningStatusChanged_m0093C65A5E4E8E06CA2200FDFD7E3117CA72055B (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___closedCaptioningStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___closedCaptioningStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63866
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_remove_closedCaptioningStatusChanged_m00634FB22C7BA06DFC9972F741BF90EA02EB48DA (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___closedCaptioningStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___closedCaptioningStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63867
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_InvokeFontScaleChanged_m01DE529AC72A0FBE344F62C7E03FF028E7C196D0 (float ___0_newFontScale, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* G_B2_0 = NULL;
+	Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AccessibilitySettings.cs:75>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___fontScaleChanged;
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000a;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return;
+	}
+
+IL_000a:
+	{
+		float L_2 = ___0_newFontScale;
+		NullCheck(G_B2_0);
+		Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline(G_B2_0, L_2, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AccessibilitySettings.cs:76>
+		return;
+	}
+}
+// Method Definition Index: 63868
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_InvokeBoldTextStatusChanged_mE3FAB90ED74180EF706A8AA160628EB14C202E7D (bool ___0_enabled, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B2_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AccessibilitySettings.cs:80>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___boldTextStatusChanged;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000a;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return;
+	}
+
+IL_000a:
+	{
+		bool L_2 = ___0_enabled;
+		NullCheck(G_B2_0);
+		Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_inline(G_B2_0, L_2, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AccessibilitySettings.cs:81>
+		return;
+	}
+}
+// Method Definition Index: 63869
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings_InvokeClosedCaptionStatusChanged_m501523ED4BB118A6FE6370D1C617ADDB007EE8A4 (bool ___0_enabled, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B2_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AccessibilitySettings.cs:85>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___closedCaptioningStatusChanged;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000a;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return;
+	}
+
+IL_000a:
+	{
+		bool L_2 = ___0_enabled;
+		NullCheck(G_B2_0);
+		Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_inline(G_B2_0, L_2, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AccessibilitySettings.cs:86>
+		return;
+	}
+}
+// Method Definition Index: 63870
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m93AC19F1591E3B818ADEFCB200E572CE6982AE32 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit);
+	DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* V_0 = NULL;
+	int32_t V_1 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:19>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_0 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___fontScaleChanged;
+		if (!L_0)
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:21>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_1 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___fontScaleChanged;
+		NullCheck((Delegate_t*)L_1);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_2;
+		L_2 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_1);
+		V_0 = L_2;
+		V_1 = 0;
+		goto IL_0027;
+	}
+
+IL_0016:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:21>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_3 = V_0;
+		int32_t L_4 = V_1;
+		NullCheck(L_3);
+		int32_t L_5 = L_4;
+		Delegate_t* L_6 = (L_3)->GetAt(static_cast<il2cpp_array_size_t>(L_5));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:23>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilitySettings_remove_fontScaleChanged_mFE56D064F033FDC21BE20EBB25394F91D0558B76(((Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A*)Castclass((RuntimeObject*)L_6, Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_7 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_7, 1));
+	}
+
+IL_0027:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:21>
+		int32_t L_8 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_9 = V_0;
+		NullCheck(L_9);
+		int32_t L_10 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_9)->max_length),NULL));
+		if ((((int32_t)L_8) < ((int32_t)L_10)))
+		{
+			goto IL_0016;
+		}
+	}
+
+IL_002d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:26>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_11 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___boldTextStatusChanged;
+		if (!L_11)
+		{
+			goto IL_005a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:28>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_12 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___boldTextStatusChanged;
+		NullCheck((Delegate_t*)L_12);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_13;
+		L_13 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_12);
+		V_0 = L_13;
+		V_1 = 0;
+		goto IL_0054;
+	}
+
+IL_0043:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:28>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_14 = V_0;
+		int32_t L_15 = V_1;
+		NullCheck(L_14);
+		int32_t L_16 = L_15;
+		Delegate_t* L_17 = (L_14)->GetAt(static_cast<il2cpp_array_size_t>(L_16));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:30>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilitySettings_remove_boldTextStatusChanged_m08DCA1B84D6E5B8281E644C7108B14388DD530D8(((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_17, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_18 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_18, 1));
+	}
+
+IL_0054:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:28>
+		int32_t L_19 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_20 = V_0;
+		NullCheck(L_20);
+		int32_t L_21 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_20)->max_length),NULL));
+		if ((((int32_t)L_19) < ((int32_t)L_21)))
+		{
+			goto IL_0043;
+		}
+	}
+
+IL_005a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:33>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_22 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___closedCaptioningStatusChanged;
+		if (!L_22)
+		{
+			goto IL_0087;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:35>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_23 = ((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->___closedCaptioningStatusChanged;
+		NullCheck((Delegate_t*)L_23);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_24;
+		L_24 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_23);
+		V_0 = L_24;
+		V_1 = 0;
+		goto IL_0081;
+	}
+
+IL_0070:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:35>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_25 = V_0;
+		int32_t L_26 = V_1;
+		NullCheck(L_25);
+		int32_t L_27 = L_26;
+		Delegate_t* L_28 = (L_25)->GetAt(static_cast<il2cpp_array_size_t>(L_27));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:37>
+		CHECKED_LOCAL_INIT(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticInit,(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilitySettings_remove_closedCaptioningStatusChanged_m00634FB22C7BA06DFC9972F741BF90EA02EB48DA(((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_28, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_29 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_29, 1));
+	}
+
+IL_0081:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:35>
+		int32_t L_30 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_31 = V_0;
+		NullCheck(L_31);
+		int32_t L_32 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_31)->max_length),NULL));
+		if ((((int32_t)L_30) < ((int32_t)L_32)))
+		{
+			goto IL_0070;
+		}
+	}
+
+IL_0087:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:40>
+		return;
+	}
+}
+// Method Definition Index: 63871
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilitySettings__cctor_m5655DD24071B3A160EAF5BDB0B6FE14F644690E6 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m93AC19F1591E3B818ADEFCB200E572CE6982AE32_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralAB81EA7989EC4E39551FD78C2010886CC14F527A);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Type_t_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilitySettings.autocleanup.generated.cs:42>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_0, NULL, (intptr_t)((void*)AccessibilitySettings___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_m93AC19F1591E3B818ADEFCB200E572CE6982AE32_RuntimeMethod_var), NULL);
+		RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B L_1 = { reinterpret_cast<intptr_t> (CodeLoadedScope_t991AD106C7BA1C38DC99282B021A0E0986A8B811_0_0_0_var) };
+		CHECKED_LOCAL_INIT(Type_t_StaticInit,(Type_t_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Type_t* L_2;
+		L_2 = Type_GetTypeFromHandle_m6062B81682F79A4D6DF2640692EE6D9987858C57(L_1, NULL);
+		DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* L_3 = (DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68*)il2cpp_codegen_object_new(DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		DelegateAutoCleanup__ctor_mB474BD27BE760BFCB12ECA971C91A5626570CCB1(L_3, L_0, L_2, 2, _stringLiteralAB81EA7989EC4E39551FD78C2010886CC14F527A, NULL);
+		((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting = L_3;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilitySettings_tED9EDE1088524316E7EC6665927F2BB714A3EC49_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting), (void*)L_3);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63872
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AssistiveSupport_get_notificationDispatcher_m5F6A698706FC3CE7A105ED9505B4B223630A74FC (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:101>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_NotificationDispatcher;
+		return L_0;
+	}
+}
+// Method Definition Index: 63873
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_add_screenReaderStatusChanged_m5E07BCB991884CE7A3BFEC304F66375E4D1FE1A3 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___screenReaderStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63874
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_remove_screenReaderStatusChanged_mCABFE605338A13DF4674ED40028E8977D9DA4683 (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_1 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_4, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_5 = V_2;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_6 = V_1;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___screenReaderStatusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_8 = V_0;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_8) == ((RuntimeObject*)(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63875
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_add_s_ActiveHierarchyChanged_m512DC05926371AA064194535BBE2A4843C196167 (Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* V_0 = NULL;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* V_1 = NULL;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ActiveHierarchyChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_2 = V_1;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*)Castclass((RuntimeObject*)L_4, Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_5 = V_2;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_6 = V_1;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ActiveHierarchyChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_8 = V_0;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*)L_8) == ((RuntimeObject*)(Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63876
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_remove_s_ActiveHierarchyChanged_mE75EBA7457E6FAE643BC013EA0597E64E53CFC7F (Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* V_0 = NULL;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* V_1 = NULL;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ActiveHierarchyChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_2 = V_1;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*)Castclass((RuntimeObject*)L_4, Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_5 = V_2;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_6 = V_1;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ActiveHierarchyChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_8 = V_0;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*)L_8) == ((RuntimeObject*)(Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63877
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_add_nodeFocusChanged_mEF0B577757588602E8EE96290F1C0D226D77CA87 (Action_1_tB953813A651C365D3872C6813072676763767BA5* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_1 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_2 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_tB953813A651C365D3872C6813072676763767BA5*)Castclass((RuntimeObject*)L_4, Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_5 = V_2;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_6 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___nodeFocusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_8 = V_0;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_8) == ((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63878
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_remove_nodeFocusChanged_m689CEE72AFFECB856FF990402548D3DFF4A73A73 (Action_1_tB953813A651C365D3872C6813072676763767BA5* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	//<source_info:<no-source>:1>
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_1 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* V_2 = NULL;
+	{
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		V_0 = L_0;
+	}
+
+IL_0006:
+	{
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_1 = V_0;
+		V_1 = L_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_2 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_1_tB953813A651C365D3872C6813072676763767BA5*)Castclass((RuntimeObject*)L_4, Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var));
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_5 = V_2;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_6 = V_1;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_7;
+		L_7 = il2cpp_intrinsic_interlocked_compare_exchange((&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___nodeFocusChanged), L_5, L_6);
+		V_0 = L_7;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_8 = V_0;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_9 = V_1;
+		if ((!(((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_8) == ((RuntimeObject*)(Action_1_tB953813A651C365D3872C6813072676763767BA5*)L_9))))
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63879
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* AssistiveSupport_get_activeHierarchy_m6D7A736CDA7CF9F386474EF3FCE76AEAF6429FCE (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:180>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_0;
+		L_0 = AccessibilityHierarchyService_get_activeHierarchy_mED5C156331C7012F530911AF84C50A96F476BB78_inline(NULL);
+		return L_0;
+	}
+}
+// Method Definition Index: 63880
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_set_activeHierarchy_m2ECC0B659B89139200E7B6EB0A40FF504993C7DF (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&RuntimePlatform_t9A8AAF204603076FCAAECCCC05DA386AEE7BF66E_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral4A5BEB1AA028A30BE0655679D114D9925E90BE4A);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral5B755DC0CC04A09A8C98DA9A0683FAC9DB3BBD6D);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralAF9DE1E70DEB06B6CA1FF6223632105482BE628B);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit);
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	CHECKED_LOCAL(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit);
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	RuntimeObject* V_0 = NULL;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* G_B8_0 = NULL;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* G_B7_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:187>
+		CHECKED_LOCAL_INIT(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit,(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_0;
+		L_0 = Application_get_isEditor_mEAC51E3ACE6DCE438087FB14BD75A3C219D354D0(NULL);
+		if (L_0)
+		{
+			goto IL_0037;
+		}
+	}
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = AccessibilityManager_get_isSupportedPlatform_m4DC359E2182A34E264B3F4BE4F4268E84EB19B25(NULL);
+		if (L_1)
+		{
+			goto IL_0037;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:189>
+		CHECKED_LOCAL_INIT(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit,(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_2;
+		L_2 = Application_get_platform_m59EF7D6155D18891B24767F83F388160B1FF2138(NULL);
+		int32_t L_3 = L_2;
+		RuntimeObject* L_4 = Box(RuntimePlatform_t9A8AAF204603076FCAAECCCC05DA386AEE7BF66E_il2cpp_TypeInfo_var, &L_3);
+		String_t* L_5;
+		L_5 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteral5B755DC0CC04A09A8C98DA9A0683FAC9DB3BBD6D, (RuntimeObject*)_stringLiteral4A5BEB1AA028A30BE0655679D114D9925E90BE4A, L_4, NULL);
+		String_t* L_6;
+		L_6 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_5, _stringLiteralAF9DE1E70DEB06B6CA1FF6223632105482BE628B, NULL);
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)L_6, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:191>
+		return;
+	}
+
+IL_0037:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:194>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_7;
+		L_7 = AssistiveSupport_get_isScreenReaderEnabled_m9769DC0E61E158E2E11AC637C4122B29D1239B80(NULL);
+		if (L_7)
+		{
+			goto IL_0045;
+		}
+	}
+	{
+		CHECKED_LOCAL_INIT(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit,(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_8;
+		L_8 = Application_get_isEditor_mEAC51E3ACE6DCE438087FB14BD75A3C219D354D0(NULL);
+		if (!L_8)
+		{
+			goto IL_006e;
+		}
+	}
+
+IL_0045:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:196>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_9;
+		L_9 = AccessibilityManager_GetExclusiveLock_m81EB3F3F7018C08A22AE25AB3554AA1EF02EC2C7(NULL);
+		V_0 = L_9;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0064:
+			{
+				{
+					RuntimeObject* L_10 = V_0;
+					if (!L_10)
+					{
+						goto IL_006d;
+					}
+				}
+				{
+					RuntimeObject* L_11 = V_0;
+					NullCheck(L_11);
+					InterfaceActionInvoker0::Invoke(0, IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var, L_11);
+				}
+
+IL_006d:
+				{
+					return;
+				}
+			}
+		});
+		try
+		{
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:198>
+				AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_12 = ___0_value;
+				CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				AccessibilityHierarchyService_set_activeHierarchy_mA205CD1E11ACCDDC9A7894B9FD85240DC7C2414A(L_12, NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:199>
+				CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+				Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_13 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ActiveHierarchyChanged;
+				Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_14 = L_13;
+				if (L_14)
+				{
+					G_B8_0 = L_14;
+					goto IL_005c_1;
+				}
+				G_B7_0 = L_14;
+			}
+			{
+				goto IL_006e;
+			}
+
+IL_005c_1:
+			{
+				AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_15 = ___0_value;
+				NullCheck(G_B8_0);
+				Action_1_Invoke_mF48A6C9F2CE7D5BAD51D668ED3073713A875F132_inline(G_B8_0, L_15, NULL);
+				goto IL_006e;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_006e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:201>
+		return;
+	}
+}
+// Method Definition Index: 63881
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AssistiveSupport_get_isScreenReaderEnabled_m9769DC0E61E158E2E11AC637C4122B29D1239B80 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	bool V_0 = false;
+	uint8_t V_1 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:221>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		uint8_t L_0;
+		L_0 = AssistiveSupport_get_screenReaderStatusOverride_m7E99863A89441D5D13986E1ACF47D1B0F88DAED0_inline(NULL);
+		V_1 = L_0;
+		uint8_t L_1 = V_1;
+		if ((((int32_t)L_1) == ((int32_t)1)))
+		{
+			goto IL_0010;
+		}
+	}
+	{
+		uint8_t L_2 = V_1;
+		if ((((int32_t)L_2) == ((int32_t)2)))
+		{
+			goto IL_0014;
+		}
+	}
+	{
+		goto IL_0018;
+	}
+
+IL_0010:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:223>
+		V_0 = (bool)1;
+		goto IL_001e;
+	}
+
+IL_0014:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:224>
+		V_0 = (bool)0;
+		goto IL_001e;
+	}
+
+IL_0018:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:225>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_3;
+		L_3 = AccessibilityManager_IsScreenReaderEnabled_m23258F035C878DE1E60F45AADDAB82701592B2F2(NULL);
+		V_0 = L_3;
+	}
+
+IL_001e:
+	{
+		bool L_4 = V_0;
+		return L_4;
+	}
+}
+// Method Definition Index: 63882
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AssistiveSupport_get_isSupportedPlatform_m59F4E6585B213C631F6CC8283705EB29CE95162D (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:240>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_0;
+		L_0 = AccessibilityManager_get_isSupportedPlatform_m4DC359E2182A34E264B3F4BE4F4268E84EB19B25(NULL);
+		return L_0;
+	}
+}
+// Method Definition Index: 63883
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint8_t AssistiveSupport_get_screenReaderStatusOverride_m7E99863A89441D5D13986E1ACF47D1B0F88DAED0 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:266>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		uint8_t L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ScreenReaderStatusOverride;
+		return L_0;
+	}
+}
+// Method Definition Index: 63884
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_Initialize_mDB3A5CE4DA477AF876D3A1DAB0577B559CEA1063 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_NodeFocusChanged_m6BD85DF234861058E6F0DEA12F458314689237CF_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_ScreenReaderStatusChanged_mF3DF822627A448D7DD95294E673244A3CECF813D_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B2_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B1_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* G_B4_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* G_B3_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:286>
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_0 = ((U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var))->___U3C0U3E__ScreenReaderStatusChanged;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_001b;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)il2cpp_codegen_object_new(Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		Action_1__ctor_mA8C3AC97D1F076EA5D1D0C10CEE6BD3E94711501(L_2, NULL, (intptr_t)((void*)AssistiveSupport_ScreenReaderStatusChanged_mF3DF822627A448D7DD95294E673244A3CECF813D_RuntimeMethod_var), NULL);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = L_2;
+		((U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var))->___U3C0U3E__ScreenReaderStatusChanged = L_3;
+		Il2CppCodeGenWriteBarrier((void**)(&((U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var))->___U3C0U3E__ScreenReaderStatusChanged), (void*)L_3);
+		G_B2_0 = L_3;
+	}
+
+IL_001b:
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_add_screenReaderStatusChanged_m3F58FA8BC33AA1A47825CE70167A3CCB2B71B696(G_B2_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:287>
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_4 = ((U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var))->___U3C1U3E__NodeFocusChanged;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_5 = L_4;
+		if (L_5)
+		{
+			G_B4_0 = L_5;
+			goto IL_003b;
+		}
+		G_B3_0 = L_5;
+	}
+	{
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_6 = (Action_1_tB953813A651C365D3872C6813072676763767BA5*)il2cpp_codegen_object_new(Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		Action_1__ctor_mE888483BBBD9EFB1BAAEF97D4FEB78FC03F6DDDD(L_6, NULL, (intptr_t)((void*)AssistiveSupport_NodeFocusChanged_m6BD85DF234861058E6F0DEA12F458314689237CF_RuntimeMethod_var), NULL);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_7 = L_6;
+		((U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var))->___U3C1U3E__NodeFocusChanged = L_7;
+		Il2CppCodeGenWriteBarrier((void**)(&((U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_StaticFields*)il2cpp_codegen_static_fields_for(U3CU3EO_tCF9A1B34B8A0E59489B9E8940B429C20E2EC8DB7_il2cpp_TypeInfo_var))->___U3C1U3E__NodeFocusChanged), (void*)L_7);
+		G_B4_0 = L_7;
+	}
+
+IL_003b:
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_add_nodeFocusChanged_m5BFCE49D472600D1544C25A28931D8FBCD032CFA(G_B4_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:288>
+		return;
+	}
+}
+// Method Definition Index: 63885
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_ScreenReaderStatusChanged_mF3DF822627A448D7DD95294E673244A3CECF813D (bool ___0_enabled, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	CHECKED_LOCAL(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit);
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B5_0 = NULL;
+	Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* G_B4_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:292>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_0;
+		L_0 = AssistiveSupport_get_isScreenReaderEnabled_m9769DC0E61E158E2E11AC637C4122B29D1239B80(NULL);
+		if (L_0)
+		{
+			goto IL_0014;
+		}
+	}
+	{
+		CHECKED_LOCAL_INIT(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_StaticInit,(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_1;
+		L_1 = Application_get_isEditor_mEAC51E3ACE6DCE438087FB14BD75A3C219D354D0(NULL);
+		if (L_1)
+		{
+			goto IL_0014;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:294>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchyService_set_activeHierarchy_mA205CD1E11ACCDDC9A7894B9FD85240DC7C2414A((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)NULL, NULL);
+	}
+
+IL_0014:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:297>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_3 = L_2;
+		if (L_3)
+		{
+			G_B5_0 = L_3;
+			goto IL_001e;
+		}
+		G_B4_0 = L_3;
+	}
+	{
+		return;
+	}
+
+IL_001e:
+	{
+		bool L_4 = ___0_enabled;
+		NullCheck(G_B5_0);
+		Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_inline(G_B5_0, L_4, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:298>
+		return;
+	}
+}
+// Method Definition Index: 63886
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport_NodeFocusChanged_m6BD85DF234861058E6F0DEA12F458314689237CF (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_currentNode, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* G_B2_0 = NULL;
+	Action_1_tB953813A651C365D3872C6813072676763767BA5* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:302>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000a;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return;
+	}
+
+IL_000a:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = ___0_currentNode;
+		NullCheck(G_B2_0);
+		Action_1_Invoke_m7C5AFCE416A088DEAF3A2C7AC190C5D3E3F02EAB_inline(G_B2_0, L_2, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:303>
+		return;
+	}
+}
+// Method Definition Index: 63887
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mEEC144194A4CFBAFC565F7B6B4C4739078179919 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* V_0 = NULL;
+	int32_t V_1 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:17>
+		NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5* L_0 = (NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5*)il2cpp_codegen_object_new(NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5_il2cpp_TypeInfo_var);
+		NotificationDispatcher__ctor_m4C2107C7F72DA9205175A3D3F5832F328E548F68(L_0, NULL);
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_NotificationDispatcher = (RuntimeObject*)L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_NotificationDispatcher), (void*)(RuntimeObject*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:18>
+		((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ScreenReaderStatusOverride = 0;
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:19>
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_1 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		if (!L_1)
+		{
+			goto IL_003d;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:21>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* L_2 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___screenReaderStatusChanged;
+		NullCheck((Delegate_t*)L_2);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_3;
+		L_3 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_2);
+		V_0 = L_3;
+		V_1 = 0;
+		goto IL_0037;
+	}
+
+IL_0026:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:21>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_4 = V_0;
+		int32_t L_5 = V_1;
+		NullCheck(L_4);
+		int32_t L_6 = L_5;
+		Delegate_t* L_7 = (L_4)->GetAt(static_cast<il2cpp_array_size_t>(L_6));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:23>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AssistiveSupport_remove_screenReaderStatusChanged_mCABFE605338A13DF4674ED40028E8977D9DA4683(((Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C*)Castclass((RuntimeObject*)L_7, Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_8 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_8, 1));
+	}
+
+IL_0037:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:21>
+		int32_t L_9 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_10 = V_0;
+		NullCheck(L_10);
+		int32_t L_11 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_10)->max_length),NULL));
+		if ((((int32_t)L_9) < ((int32_t)L_11)))
+		{
+			goto IL_0026;
+		}
+	}
+
+IL_003d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:26>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_12 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ActiveHierarchyChanged;
+		if (!L_12)
+		{
+			goto IL_006a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:28>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_13 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ActiveHierarchyChanged;
+		NullCheck((Delegate_t*)L_13);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_14;
+		L_14 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_13);
+		V_0 = L_14;
+		V_1 = 0;
+		goto IL_0064;
+	}
+
+IL_0053:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:28>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_15 = V_0;
+		int32_t L_16 = V_1;
+		NullCheck(L_15);
+		int32_t L_17 = L_16;
+		Delegate_t* L_18 = (L_15)->GetAt(static_cast<il2cpp_array_size_t>(L_17));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:30>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AssistiveSupport_remove_s_ActiveHierarchyChanged_mE75EBA7457E6FAE643BC013EA0597E64E53CFC7F(((Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7*)Castclass((RuntimeObject*)L_18, Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_19 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_19, 1));
+	}
+
+IL_0064:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:28>
+		int32_t L_20 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_21 = V_0;
+		NullCheck(L_21);
+		int32_t L_22 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_21)->max_length),NULL));
+		if ((((int32_t)L_20) < ((int32_t)L_22)))
+		{
+			goto IL_0053;
+		}
+	}
+
+IL_006a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:33>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_23 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		if (!L_23)
+		{
+			goto IL_0097;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:35>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Action_1_tB953813A651C365D3872C6813072676763767BA5* L_24 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___nodeFocusChanged;
+		NullCheck((Delegate_t*)L_24);
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_25;
+		L_25 = VirtualFuncInvoker0< DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* >::Invoke(9, (Delegate_t*)L_24);
+		V_0 = L_25;
+		V_1 = 0;
+		goto IL_0091;
+	}
+
+IL_0080:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:35>
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_26 = V_0;
+		int32_t L_27 = V_1;
+		NullCheck(L_26);
+		int32_t L_28 = L_27;
+		Delegate_t* L_29 = (L_26)->GetAt(static_cast<il2cpp_array_size_t>(L_28));
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:37>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AssistiveSupport_remove_nodeFocusChanged_m689CEE72AFFECB856FF990402548D3DFF4A73A73(((Action_1_tB953813A651C365D3872C6813072676763767BA5*)Castclass((RuntimeObject*)L_29, Action_1_tB953813A651C365D3872C6813072676763767BA5_il2cpp_TypeInfo_var)), NULL);
+		int32_t L_30 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_30, 1));
+	}
+
+IL_0091:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:35>
+		int32_t L_31 = V_1;
+		DelegateU5BU5D_tC5AB7E8F745616680F337909D3A8E6C722CDF771* L_32 = V_0;
+		NullCheck(L_32);
+		int32_t L_33 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_32)->max_length),NULL));
+		if ((((int32_t)L_31) < ((int32_t)L_33)))
+		{
+			goto IL_0080;
+		}
+	}
+
+IL_0097:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:40>
+		return;
+	}
+}
+// Method Definition Index: 63888
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AssistiveSupport__cctor_m4088D8A848615B8528F864DBF58A6E628179FAB2 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mEEC144194A4CFBAFC565F7B6B4C4739078179919_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral1BCAFD142AFA0E3F362C57A772001714CA66D113);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Type_t_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:96>
+		NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5* L_0 = (NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5*)il2cpp_codegen_object_new(NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5_il2cpp_TypeInfo_var);
+		NotificationDispatcher__ctor_m4C2107C7F72DA9205175A3D3F5832F328E548F68(L_0, NULL);
+		((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_NotificationDispatcher = (RuntimeObject*)L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_NotificationDispatcher), (void*)(RuntimeObject*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AssistiveSupport.autocleanup.generated.cs:42>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_1, NULL, (intptr_t)((void*)AssistiveSupport___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mEEC144194A4CFBAFC565F7B6B4C4739078179919_RuntimeMethod_var), NULL);
+		RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B L_2 = { reinterpret_cast<intptr_t> (CodeLoadedScope_t991AD106C7BA1C38DC99282B021A0E0986A8B811_0_0_0_var) };
+		CHECKED_LOCAL_INIT(Type_t_StaticInit,(Type_t_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Type_t* L_3;
+		L_3 = Type_GetTypeFromHandle_m6062B81682F79A4D6DF2640692EE6D9987858C57(L_2, NULL);
+		DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* L_4 = (DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68*)il2cpp_codegen_object_new(DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		DelegateAutoCleanup__ctor_mB474BD27BE760BFCB12ECA971C91A5626570CCB1(L_4, L_1, L_3, 2, _stringLiteral1BCAFD142AFA0E3F362C57A772001714CA66D113, NULL);
+		((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting = L_4;
+		Il2CppCodeGenWriteBarrier((void**)(&((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting), (void*)L_4);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63889
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationDispatcher_SendPageScrolledAnnouncement_mA68EA13DB03020BA959B9FA395B89945B1C2A440 (NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5* __this, String_t* ___0_announcement, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___1_nodeToFocus, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	String_t* G_B2_0 = NULL;
+	String_t* G_B1_0 = NULL;
+	int32_t G_B3_0 = 0;
+	String_t* G_B3_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:56>
+		String_t* L_0 = ___0_announcement;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___1_nodeToFocus;
+		if (L_1)
+		{
+			G_B2_0 = L_0;
+			goto IL_0007;
+		}
+		G_B1_0 = L_0;
+	}
+	{
+		G_B3_0 = (-1);
+		G_B3_1 = G_B1_0;
+		goto IL_000d;
+	}
+
+IL_0007:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = ___1_nodeToFocus;
+		NullCheck(L_2);
+		int32_t L_3;
+		L_3 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_2, NULL);
+		G_B3_0 = L_3;
+		G_B3_1 = G_B2_0;
+	}
+
+IL_000d:
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_SendPageScrolledNotification_m0EEDD73A091FD235AEAA7B961E6A2B36DFB5E82F(G_B3_1, G_B3_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:57>
+		return;
+	}
+}
+// Method Definition Index: 63890
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationDispatcher_SendScreenChanged_mC11676B524097EB3CC3FE09B4952C9385393F5D6 (NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_nodeToFocus, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	int32_t G_B3_0 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:61>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_nodeToFocus;
+		if (L_0)
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		G_B3_0 = (-1);
+		goto IL_000c;
+	}
+
+IL_0006:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___0_nodeToFocus;
+		NullCheck(L_1);
+		int32_t L_2;
+		L_2 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_1, NULL);
+		G_B3_0 = L_2;
+	}
+
+IL_000c:
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_SendScreenChangedNotification_mC1D8C4C4AF086E421F5F2D8D73B94A25BC4719A3(G_B3_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:62>
+		return;
+	}
+}
+// Method Definition Index: 63891
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationDispatcher_SendLayoutChanged_m96832CAD04DADA742277A3C3387B0B3F2951B9E8 (NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_nodeToFocus, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	int32_t G_B3_0 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:66>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_nodeToFocus;
+		if (L_0)
+		{
+			goto IL_0006;
+		}
+	}
+	{
+		G_B3_0 = (-1);
+		goto IL_000c;
+	}
+
+IL_0006:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___0_nodeToFocus;
+		NullCheck(L_1);
+		int32_t L_2;
+		L_2 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_1, NULL);
+		G_B3_0 = L_2;
+	}
+
+IL_000c:
+	{
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_SendLayoutChangedNotification_m4EFEC2788E036F10F9F842FFB0526B6D40392806(G_B3_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:67>
+		return;
+	}
+}
+// Method Definition Index: 63892
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void NotificationDispatcher__ctor_m4C2107C7F72DA9205175A3D3F5832F328E548F68 (NotificationDispatcher_t15D6F99BF2E652B4D1EB6C6185F4CE7BA3B7BEE5* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2((RuntimeObject*)__this, NULL);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63893
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityHierarchy_get_rootNodes_mAA17EECFB71C0003EB34EDAFD5F11D45ECA73ACF (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:94>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_0 = __this->___m_RootNodes;
+		return (RuntimeObject*)L_0;
+	}
+}
+// Method Definition Index: 63894
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy__ctor_m10972CFF6BAA8D00D1657720CAF8E7AA9625B097 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2__ctor_m86E825F9B6B18DCC7FC2D402D2FA015E5EBBDA5B_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m0D5F1CC955E95EF0D789C2D031BC6B6C9F0BFB1E_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Stack_1__ctor_m93F6B832714F6F57FD517F5873763DD334A5C827_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:87>
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_0 = (Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F*)il2cpp_codegen_object_new(Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F_il2cpp_TypeInfo_var);
+		Dictionary_2__ctor_m86E825F9B6B18DCC7FC2D402D2FA015E5EBBDA5B(L_0, Dictionary_2__ctor_m86E825F9B6B18DCC7FC2D402D2FA015E5EBBDA5B_RuntimeMethod_var);
+		__this->___nodes = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___nodes), (void*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:89>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_1 = (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*)il2cpp_codegen_object_new(List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53_il2cpp_TypeInfo_var);
+		List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE(L_1, List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE_RuntimeMethod_var);
+		__this->___m_RootNodes = L_1;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_RootNodes), (void*)L_1);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:99>
+		Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08* L_2 = (Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08*)il2cpp_codegen_object_new(Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08_il2cpp_TypeInfo_var);
+		Stack_1__ctor_m93F6B832714F6F57FD517F5873763DD334A5C827(L_2, Stack_1__ctor_m93F6B832714F6F57FD517F5873763DD334A5C827_RuntimeMethod_var);
+		__this->___m_FirstLowestCommonAncestorChain = L_2;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_FirstLowestCommonAncestorChain), (void*)L_2);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:104>
+		Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08* L_3 = (Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08*)il2cpp_codegen_object_new(Stack_1_t68C835D5909331F351D1A7ED4F864A4E65A6FE08_il2cpp_TypeInfo_var);
+		Stack_1__ctor_m93F6B832714F6F57FD517F5873763DD334A5C827(L_3, Stack_1__ctor_m93F6B832714F6F57FD517F5873763DD334A5C827_RuntimeMethod_var);
+		__this->___m_SecondLowestCommonAncestorChain = L_3;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_SecondLowestCommonAncestorChain), (void*)L_3);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:131>
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2((RuntimeObject*)__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:133>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* L_4 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___s_LiveHierarchies;
+		WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642* L_5 = (WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642*)il2cpp_codegen_object_new(WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642_il2cpp_TypeInfo_var);
+		WeakReference_1__ctor_m23529785797972D83A05E54FBED766B6FF222F6E(L_5, __this, NULL);
+		NullCheck(L_4);
+		List_1_Add_m0D5F1CC955E95EF0D789C2D031BC6B6C9F0BFB1E_inline(L_4, L_5, List_1_Add_m0D5F1CC955E95EF0D789C2D031BC6B6C9F0BFB1E_RuntimeMethod_var);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:134>
+		return;
+	}
+}
+// Method Definition Index: 63895
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_ContainsNode_mAB1C985B282D3A6C87BE7FB024A2045C4C688661 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:143>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_node;
+		if (!L_0)
+		{
+			goto IL_001d;
+		}
+	}
+	{
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_1 = __this->___nodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = ___0_node;
+		NullCheck(L_2);
+		int32_t L_3;
+		L_3 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_2, NULL);
+		NullCheck(L_1);
+		bool L_4;
+		L_4 = Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F(L_1, L_3, (&V_0), Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F_RuntimeMethod_var);
+		if (!L_4)
+		{
+			goto IL_001d;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_5 = V_0;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_6 = ___0_node;
+		return (bool)((((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_5) == ((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_6))? 1 : 0);
+	}
+
+IL_001d:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63896
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_TryGetNode_m98DF2D49C160054D599F9895E32F2D8877962EB1 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, int32_t ___0_id, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___1_node, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:155>
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_0 = __this->___nodes;
+		int32_t L_1 = ___0_id;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** L_2 = ___1_node;
+		NullCheck(L_0);
+		bool L_3;
+		L_3 = Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F(L_0, L_1, L_2, Dictionary_2_TryGetValue_m8E36A588411543B029704ECBF3E202763D11CE0F_RuntimeMethod_var);
+		return L_3;
+	}
+}
+// Method Definition Index: 63897
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_TryGetNodeAt_m22C5D534645D8EFC73811373C2050E7E775F1990 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, float ___0_horizontalPosition, float ___1_verticalPosition, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___2_node, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit);
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:168>
+		float L_0 = ___0_horizontalPosition;
+		float L_1 = ___1_verticalPosition;
+		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&V_0), L_0, L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:195>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** L_2 = ___2_node;
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_3 = __this->___m_RootNodes;
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_4 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_5;
+		L_5 = AccessibilityHierarchy_U3CTryGetNodeAtU3Eg__FindNodeContainingPointU7C17_0_mEC7D67B953CAA59CECFBC33103783504CA59F3BC((RuntimeObject*)L_3, L_4, NULL);
+		*(((RuntimeObject**)L_2)) = ((RuntimeObject*)L_5);
+		Il2CppCodeGenWriteBarrier((void**)((RuntimeObject**)L_2), (void*)((RuntimeObject*)L_5));
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:196>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** L_6 = ___2_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_7 = *(L_6);
+		return (bool)((!(((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_7) <= ((RuntimeObject*)(RuntimeObject*)NULL)))? 1 : 0);
+	}
+}
+// Method Definition Index: 63898
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityHierarchy_InsertNode_m9BD95A2DBC2CAE3097DAB743A2EB917C81D3481A (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, int32_t ___0_childIndex, String_t* ___1_label, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___2_parent, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral3DBEB515B28790D99DF3F13B4A5F0E360911E7B9);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralE16C16FEA0023FD0107C53D4A3CDE780A2911300);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralE62CA9C7F466CB56A65AC5D682383DF2C8C06F1C);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:232>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___2_parent;
+		if (!L_0)
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___2_parent;
+		bool L_2;
+		L_2 = AccessibilityHierarchy_ContainsNode_mAB1C985B282D3A6C87BE7FB024A2045C4C688661(__this, L_1, NULL);
+		if (L_2)
+		{
+			goto IL_002d;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:234>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3 = ___2_parent;
+		String_t* L_4;
+		L_4 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteralE62CA9C7F466CB56A65AC5D682383DF2C8C06F1C, (RuntimeObject*)_stringLiteral3DBEB515B28790D99DF3F13B4A5F0E360911E7B9, (RuntimeObject*)L_3, NULL);
+		String_t* L_5;
+		L_5 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_4, _stringLiteralE16C16FEA0023FD0107C53D4A3CDE780A2911300, NULL);
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)L_5, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:236>
+		return (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)NULL;
+	}
+
+IL_002d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:239>
+		int32_t L_6 = ___0_childIndex;
+		String_t* L_7 = ___1_label;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_8 = ___2_parent;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_9;
+		L_9 = AccessibilityHierarchy_CreateNodeAndSetParent_mC87E1ECF938242DD49D7FF794AAFD96E076AF2A7(__this, L_6, L_7, L_8, NULL);
+		return L_9;
+	}
+}
+// Method Definition Index: 63899
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_MoveNode_m83AC2EE61CF40C6239F27B5BCA2120F5458FCB13 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___1_newParent, int32_t ___2_newChildIndex, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_IndexOf_mD50FAD5448793455C1A26B0A581301859EB1BF32_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral05E410762E243B20BD871FEAB4497457C1123568);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral0E2FAD4DBEAFFDA68A98E59461DD0FA15F515510);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral31D67DAB94FE522EFFF95FDE4C3BCDCCC565E4B1);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral3D2B1049E64CD10260EDF71EBB42AACC03299752);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral43E1BAD959437AACD878A260717FB0D9464DB166);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralBA6097BAD76C455DECC0F311AD261B678E812DB6);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit);
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* V_0 = NULL;
+	int32_t V_1 = 0;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B13_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:264>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_node;
+		if (L_0)
+		{
+			goto IL_000f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:266>
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)_stringLiteral05E410762E243B20BD871FEAB4497457C1123568, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:267>
+		return (bool)0;
+	}
+
+IL_000f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:270>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___0_node;
+		bool L_2;
+		L_2 = AccessibilityHierarchy_ContainsNode_mAB1C985B282D3A6C87BE7FB024A2045C4C688661(__this, L_1, NULL);
+		if (L_2)
+		{
+			goto IL_002f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:272>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3 = ___0_node;
+		String_t* L_4;
+		L_4 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteral0E2FAD4DBEAFFDA68A98E59461DD0FA15F515510, (RuntimeObject*)_stringLiteralBA6097BAD76C455DECC0F311AD261B678E812DB6, (RuntimeObject*)L_3, NULL);
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)L_4, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:273>
+		return (bool)0;
+	}
+
+IL_002f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:276>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_5 = ___1_newParent;
+		if (!L_5)
+		{
+			goto IL_005d;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_6 = ___1_newParent;
+		bool L_7;
+		L_7 = AccessibilityHierarchy_ContainsNode_mAB1C985B282D3A6C87BE7FB024A2045C4C688661(__this, L_6, NULL);
+		if (L_7)
+		{
+			goto IL_005d;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:278>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_8 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_9 = ___1_newParent;
+		String_t* L_10;
+		L_10 = String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C(_stringLiteral43E1BAD959437AACD878A260717FB0D9464DB166, (RuntimeObject*)_stringLiteralBA6097BAD76C455DECC0F311AD261B678E812DB6, (RuntimeObject*)L_8, (RuntimeObject*)L_9, NULL);
+		String_t* L_11;
+		L_11 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_10, _stringLiteral31D67DAB94FE522EFFF95FDE4C3BCDCCC565E4B1, NULL);
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)L_11, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:280>
+		return (bool)0;
+	}
+
+IL_005d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:283>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_12 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_13 = ___1_newParent;
+		if ((!(((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_12) == ((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_13))))
+		{
+			goto IL_0078;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:285>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_14 = ___0_node;
+		String_t* L_15;
+		L_15 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteral3D2B1049E64CD10260EDF71EBB42AACC03299752, (RuntimeObject*)_stringLiteralBA6097BAD76C455DECC0F311AD261B678E812DB6, (RuntimeObject*)L_14, NULL);
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)L_15, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:286>
+		return (bool)0;
+	}
+
+IL_0078:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:289>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_16 = ___0_node;
+		NullCheck(L_16);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_17;
+		L_17 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_16, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_18 = ___1_newParent;
+		if ((!(((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_17) == ((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_18))))
+		{
+			goto IL_00bb;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:292>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_19 = ___1_newParent;
+		if (!L_19)
+		{
+			goto IL_008c;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_20 = ___1_newParent;
+		NullCheck(L_20);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_21 = L_20->___childList;
+		G_B13_0 = L_21;
+		goto IL_0092;
+	}
+
+IL_008c:
+	{
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_22 = __this->___m_RootNodes;
+		G_B13_0 = L_22;
+	}
+
+IL_0092:
+	{
+		V_0 = G_B13_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:293>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_23 = V_0;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_24 = ___0_node;
+		NullCheck(L_23);
+		int32_t L_25;
+		L_25 = List_1_IndexOf_mD50FAD5448793455C1A26B0A581301859EB1BF32(L_23, L_24, List_1_IndexOf_mD50FAD5448793455C1A26B0A581301859EB1BF32_RuntimeMethod_var);
+		V_1 = L_25;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:295>
+		int32_t L_26 = V_1;
+		int32_t L_27 = ___2_newChildIndex;
+		if ((!(((uint32_t)L_26) == ((uint32_t)L_27))))
+		{
+			goto IL_00a1;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:297>
+		return (bool)0;
+	}
+
+IL_00a1:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:300>
+		int32_t L_28 = ___2_newChildIndex;
+		if ((((int32_t)L_28) < ((int32_t)0)))
+		{
+			goto IL_00ae;
+		}
+	}
+	{
+		int32_t L_29 = ___2_newChildIndex;
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_30 = V_0;
+		NullCheck(L_30);
+		int32_t L_31;
+		L_31 = List_1_get_Count_mC7892BF561DF2D70FECAA89AAC2EBF945FB23519_inline(L_30, NULL);
+		if ((((int32_t)L_29) < ((int32_t)L_31)))
+		{
+			goto IL_00bb;
+		}
+	}
+
+IL_00ae:
+	{
+		int32_t L_32 = V_1;
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_33 = V_0;
+		NullCheck(L_33);
+		int32_t L_34;
+		L_34 = List_1_get_Count_mC7892BF561DF2D70FECAA89AAC2EBF945FB23519_inline(L_33, NULL);
+		if ((!(((uint32_t)L_32) == ((uint32_t)((int32_t)il2cpp_codegen_subtract(L_34, 1))))))
+		{
+			goto IL_00bb;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:303>
+		return (bool)0;
+	}
+
+IL_00bb:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:308>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_35 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_36 = ___1_newParent;
+		int32_t L_37 = ___2_newChildIndex;
+		bool L_38;
+		L_38 = AccessibilityHierarchy_CheckForLoopsAndSetParent_mCF97702E30A1795242B5C548D5B276781B789715(__this, L_35, L_36, L_37, NULL);
+		if (!L_38)
+		{
+			goto IL_00ce;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:310>
+		AccessibilityHierarchy_NotifyHierarchyChanged_mCFBFDB73080EC9C8A52EBA4E08B12EF7EDB7A158(__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:311>
+		return (bool)1;
+	}
+
+IL_00ce:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:314>
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63900
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_RemoveNode_m618AD72B77F555259CAF033D885E0AFA4C8051B8 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, bool ___1_removeChildren, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_AddRange_mBF34D4B0380753E4685214AA9BF57E7CAD181B79_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Contains_m95E63664A22F06510F56F7447EE6508B82E68A90_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral2E632FC67B483BF47E034B148D80A18D41E548EC);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral659D4890EBD121012C53CC3709267194711B5DA5);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral87225F17CB90893F94C79FA2AC35DCD5E65CE2D0);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral9EDC9D12F7E8BC76D03455130B5C462540A2D471);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:334>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_node;
+		if (L_0)
+		{
+			goto IL_000e;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:336>
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)_stringLiteral9EDC9D12F7E8BC76D03455130B5C462540A2D471, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:337>
+		return;
+	}
+
+IL_000e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:340>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___0_node;
+		bool L_2;
+		L_2 = AccessibilityHierarchy_ContainsNode_mAB1C985B282D3A6C87BE7FB024A2045C4C688661(__this, L_1, NULL);
+		if (L_2)
+		{
+			goto IL_0037;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:342>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3 = ___0_node;
+		String_t* L_4;
+		L_4 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteral2E632FC67B483BF47E034B148D80A18D41E548EC, (RuntimeObject*)_stringLiteral87225F17CB90893F94C79FA2AC35DCD5E65CE2D0, (RuntimeObject*)L_3, NULL);
+		String_t* L_5;
+		L_5 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_4, _stringLiteral659D4890EBD121012C53CC3709267194711B5DA5, NULL);
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)L_5, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:344>
+		return;
+	}
+
+IL_0037:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:347>
+		bool L_6 = ___1_removeChildren;
+		if (!L_6)
+		{
+			goto IL_0043;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:359>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_7 = ___0_node;
+		AccessibilityHierarchy_U3CRemoveNodeU3Eg__RemoveFromNodesU7C21_0_m67C4EF9F0CF1E1EDAC81BC7C16798D4CB518A327(__this, L_7, NULL);
+		goto IL_0055;
+	}
+
+IL_0043:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:363>
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_8 = __this->___nodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_9 = ___0_node;
+		NullCheck(L_9);
+		int32_t L_10;
+		L_10 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_9, NULL);
+		NullCheck(L_8);
+		bool L_11;
+		L_11 = Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4(L_8, L_10, Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4_RuntimeMethod_var);
+	}
+
+IL_0055:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:366>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_12 = __this->___m_RootNodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_13 = ___0_node;
+		NullCheck(L_12);
+		bool L_14;
+		L_14 = List_1_Contains_m95E63664A22F06510F56F7447EE6508B82E68A90(L_12, L_13, List_1_Contains_m95E63664A22F06510F56F7447EE6508B82E68A90_RuntimeMethod_var);
+		if (!L_14)
+		{
+			goto IL_0084;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:368>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_15 = __this->___m_RootNodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_16 = ___0_node;
+		NullCheck(L_15);
+		bool L_17;
+		L_17 = List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708(L_15, L_16, List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708_RuntimeMethod_var);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:372>
+		bool L_18 = ___1_removeChildren;
+		if (L_18)
+		{
+			goto IL_0084;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:374>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_19 = __this->___m_RootNodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_20 = ___0_node;
+		NullCheck(L_20);
+		RuntimeObject* L_21;
+		L_21 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(L_20, NULL);
+		NullCheck(L_19);
+		List_1_AddRange_mBF34D4B0380753E4685214AA9BF57E7CAD181B79(L_19, L_21, List_1_AddRange_mBF34D4B0380753E4685214AA9BF57E7CAD181B79_RuntimeMethod_var);
+	}
+
+IL_0084:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:378>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_22 = ___0_node;
+		bool L_23 = ___1_removeChildren;
+		NullCheck(L_22);
+		AccessibilityNode_Destroy_m54D5AB2D3C8554C7A46EB17EEECBA2A988FAFF32(L_22, L_23, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:379>
+		AccessibilityHierarchy_NotifyHierarchyChanged_mCFBFDB73080EC9C8A52EBA4E08B12EF7EDB7A158(__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:380>
+		return;
+	}
+}
+// Method Definition Index: 63901
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_RefreshNodeFramesWithoutResetting_m65F99FCC00539444FA3C6E6EE58913A6CDB64A06 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_get_Values_m0867288B2AD4F06BEB7ECB9856E06E40DBA57733_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IAccessibilityNotificationDispatcher_tD658A5E653A35BD981B0CA47C69660F39046A805_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_1 = NULL;
+	Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* G_B4_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_1 = NULL;
+	Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* G_B3_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_1 = NULL;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D G_B5_0;
+	memset((&G_B5_0), 0, sizeof(G_B5_0));
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B5_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:436>
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_0 = __this->___nodes;
+		NullCheck(L_0);
+		ValueCollection_tEB0417C427BB8EA01E5333B29EA718F1299E2182* L_1;
+		L_1 = Dictionary_2_get_Values_m0867288B2AD4F06BEB7ECB9856E06E40DBA57733(L_0, Dictionary_2_get_Values_m0867288B2AD4F06BEB7ECB9856E06E40DBA57733_RuntimeMethod_var);
+		NullCheck(L_1);
+		Enumerator_tF40CCB4851C626B9C45EA88376A48CE63077123D L_2;
+		L_2 = ValueCollection_GetEnumerator_mDF548D11AA632D4C75A3210EBCE291F4453CFA36(L_1, NULL);
+		V_0 = L_2;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0043:
+			{
+				Enumerator_Dispose_mCC93554BD6085AD9E91D749F73BB3128079BC3C5((&V_0), NULL);
+				return;
+			}
+		});
+		try
+		{
+			{
+				goto IL_0038_1;
+			}
+
+IL_0013_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:436>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3;
+				L_3 = Enumerator_get_Current_m74C98BEE6C39636BFEBB9DCCC83C4C37172AA7FA_inline((&V_0), NULL);
+				V_1 = L_3;
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:440>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4 = V_1;
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_5 = V_1;
+				NullCheck(L_5);
+				Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* L_6;
+				L_6 = AccessibilityNode_get_frameGetter_mF34AC4C142A58E66A2D86C1F9947E99B2948CEFB_inline(L_5, NULL);
+				Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* L_7 = L_6;
+				if (L_7)
+				{
+					G_B4_0 = L_7;
+					G_B4_1 = L_4;
+					goto IL_002e_1;
+				}
+				G_B3_0 = L_7;
+				G_B3_1 = L_4;
+			}
+			{
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_8 = V_1;
+				NullCheck(L_8);
+				Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_9;
+				L_9 = AccessibilityNode_get_frame_m20553D15C2ACFD776F44C9BDA3EE0FDB5CBB1C59(L_8, NULL);
+				G_B5_0 = L_9;
+				G_B5_1 = G_B3_1;
+				goto IL_0033_1;
+			}
+
+IL_002e_1:
+			{
+				NullCheck(G_B4_0);
+				Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_10;
+				L_10 = Func_1_Invoke_mB159D2E8978B240577A1C7A203FACF1B0F811011_inline(G_B4_0, NULL);
+				G_B5_0 = L_10;
+				G_B5_1 = G_B4_1;
+			}
+
+IL_0033_1:
+			{
+				NullCheck(G_B5_1);
+				AccessibilityNode_set_frame_m3A1CFA5A12F99EE52B78CCECE7E4E5B8A1CCCF1B(G_B5_1, G_B5_0, NULL);
+			}
+
+IL_0038_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:436>
+				bool L_11;
+				L_11 = Enumerator_MoveNext_mFDA40BAF1C9E1A4370166809E09F7FA52B6FD9FA((&V_0), NULL);
+				if (L_11)
+				{
+					goto IL_0013_1;
+				}
+			}
+			{
+				goto IL_0051;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0051:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:443>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_12;
+		L_12 = AssistiveSupport_get_activeHierarchy_m6D7A736CDA7CF9F386474EF3FCE76AEAF6429FCE(NULL);
+		if ((!(((RuntimeObject*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)L_12) == ((RuntimeObject*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)__this))))
+		{
+			goto IL_0064;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:445>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_13;
+		L_13 = AssistiveSupport_get_notificationDispatcher_m5F6A698706FC3CE7A105ED9505B4B223630A74FC_inline(NULL);
+		NullCheck(L_13);
+		InterfaceActionInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(2, IAccessibilityNotificationDispatcher_tD658A5E653A35BD981B0CA47C69660F39046A805_il2cpp_TypeInfo_var, L_13, (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)NULL);
+	}
+
+IL_0064:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:447>
+		return;
+	}
+}
+// Method Definition Index: 63902
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityHierarchy_CreateNode_mA10B824E6DAEF531112DB8E9F5B6E5C143DEBF31 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit);
+	int32_t V_0 = 0;
+	int32_t V_1 = 0;
+	int32_t G_B4_0 = 0;
+	int32_t G_B10_0 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:531>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_0 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId;
+		V_0 = L_0;
+		goto IL_0054;
+	}
+
+IL_0008:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:537>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_1 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId;
+		if ((((int32_t)L_1) == ((int32_t)((int32_t)2147483647LL))))
+		{
+			goto IL_001d;
+		}
+	}
+	{
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_2 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId;
+		G_B4_0 = ((int32_t)il2cpp_codegen_add(L_2, 1));
+		goto IL_001e;
+	}
+
+IL_001d:
+	{
+		G_B4_0 = 0;
+	}
+
+IL_001e:
+	{
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId = G_B4_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:541>
+		int32_t L_3 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId;
+		int32_t L_4 = V_0;
+		if ((!(((uint32_t)L_3) == ((uint32_t)L_4))))
+		{
+			goto IL_0054;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:543>
+		int32_t L_5 = ((int32_t)2147483647LL);
+		RuntimeObject* L_6 = Box(Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, &L_5);
+		String_t* L_7;
+		L_7 = String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteral84B515F22A134B0A397813E735775804F005CD74)), L_6, NULL);
+		String_t* L_8;
+		L_8 = String_Concat_m8855A6DE10F84DA7F4EC113CADDB59873A25573B(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteral9B7111EBDFA774FA03BF79E08D6CE7E1C1B8C4E9)), L_7, ((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteral243746E215ACA2E695944AE17E3171AC51D4EA25)), NULL);
+		InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB* L_9 = (InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB_il2cpp_TypeInfo_var)));
+		InvalidOperationException__ctor_mE4CB6F4712AB6D99A2358FBAE2E052B3EE976162(L_9, L_8, NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_9, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&AccessibilityHierarchy_CreateNode_mA10B824E6DAEF531112DB8E9F5B6E5C143DEBF31_RuntimeMethod_var)));
+	}
+
+IL_0054:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:535>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_10 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId;
+		bool L_11;
+		L_11 = AccessibilityHierarchy_IsNodeIdInUse_m00F672FA3A77E64C8AEEE1324C35733BD65296EB(L_10, NULL);
+		if (L_11)
+		{
+			goto IL_0008;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:550>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		int32_t L_12 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId;
+		V_1 = L_12;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:553>
+		int32_t L_13 = V_1;
+		if ((((int32_t)L_13) == ((int32_t)((int32_t)2147483647LL))))
+		{
+			goto IL_0073;
+		}
+	}
+	{
+		int32_t L_14 = V_1;
+		G_B10_0 = ((int32_t)il2cpp_codegen_add(L_14, 1));
+		goto IL_0074;
+	}
+
+IL_0073:
+	{
+		G_B10_0 = 0;
+	}
+
+IL_0074:
+	{
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___nextUniqueNodeId = G_B10_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:555>
+		int32_t L_15 = V_1;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_16 = (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)il2cpp_codegen_object_new(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A_il2cpp_TypeInfo_var);
+		AccessibilityNode__ctor_m93029EA494070BE3A34D60598195C7FF030EDC60(L_16, L_15, __this, NULL);
+		return L_16;
+	}
+}
+// Method Definition Index: 63903
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_IsNodeIdInUse_m00F672FA3A77E64C8AEEE1324C35733BD65296EB (int32_t ___0_id, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_ContainsKey_mBEA0D054AA5F682DB07255C27E0E3E8B70C0CD7E_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&WeakReference_1_TryGetTarget_mBA1E97C1C431EDB12CF9934BC1DC9C110C87BC1F_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit);
+	int32_t V_0 = 0;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* V_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:564>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* L_0 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___s_LiveHierarchies;
+		NullCheck(L_0);
+		int32_t L_1;
+		L_1 = List_1_get_Count_m3B19C0F7F72FC6AE00647F2A21CD7535B5E438F0_inline(L_0, NULL);
+		V_0 = ((int32_t)il2cpp_codegen_subtract(L_1, 1));
+		goto IL_0042;
+	}
+
+IL_000f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:566>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* L_2 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___s_LiveHierarchies;
+		int32_t L_3 = V_0;
+		NullCheck(L_2);
+		WeakReference_1_tD51ED93FA4F014A9A583AB34AB90BA627137E642* L_4;
+		L_4 = List_1_get_Item_mCFEE27DE161F0650C4BAFAFBFC23F8F2CC8077DF(L_2, L_3, NULL);
+		NullCheck(L_4);
+		bool L_5;
+		L_5 = WeakReference_1_TryGetTarget_mBA1E97C1C431EDB12CF9934BC1DC9C110C87BC1F(L_4, (&V_1), WeakReference_1_TryGetTarget_mBA1E97C1C431EDB12CF9934BC1DC9C110C87BC1F_RuntimeMethod_var);
+		if (!L_5)
+		{
+			goto IL_0033;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:568>
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_6 = V_1;
+		NullCheck(L_6);
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_7 = L_6->___nodes;
+		int32_t L_8 = ___0_id;
+		NullCheck(L_7);
+		bool L_9;
+		L_9 = Dictionary_2_ContainsKey_mBEA0D054AA5F682DB07255C27E0E3E8B70C0CD7E(L_7, L_8, Dictionary_2_ContainsKey_mBEA0D054AA5F682DB07255C27E0E3E8B70C0CD7E_RuntimeMethod_var);
+		if (!L_9)
+		{
+			goto IL_003e;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:570>
+		return (bool)1;
+	}
+
+IL_0033:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:576>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* L_10 = ((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___s_LiveHierarchies;
+		int32_t L_11 = V_0;
+		NullCheck(L_10);
+		List_1_RemoveAt_m36095976EF54DB189FA39C4D5EB635D946658996(L_10, L_11, NULL);
+	}
+
+IL_003e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:564>
+		int32_t L_12 = V_0;
+		V_0 = ((int32_t)il2cpp_codegen_subtract(L_12, 1));
+	}
+
+IL_0042:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:564>
+		int32_t L_13 = V_0;
+		if ((((int32_t)L_13) >= ((int32_t)0)))
+		{
+			goto IL_000f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:580>
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63904
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityHierarchy_CreateNodeAndSetParent_mC87E1ECF938242DD49D7FF794AAFD96E076AF2A7 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, int32_t ___0_childIndex, String_t* ___1_label, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___2_parent, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_set_Item_m10E50615279BFECF8431BD96DF3BBE370DDB904C_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	RuntimeObject* G_B4_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B4_3 = NULL;
+	RuntimeObject* G_B3_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B3_3 = NULL;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B5_0 = NULL;
+	RuntimeObject* G_B5_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B5_2 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B5_3 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B5_4 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:586>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0;
+		L_0 = AccessibilityHierarchy_CreateNode_mA10B824E6DAEF531112DB8E9F5B6E5C143DEBF31(__this, NULL);
+		V_0 = L_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:588>
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_1 = __this->___nodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = V_0;
+		NullCheck(L_2);
+		int32_t L_3;
+		L_3 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_2, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4 = V_0;
+		NullCheck(L_1);
+		Dictionary_2_set_Item_m10E50615279BFECF8431BD96DF3BBE370DDB904C(L_1, L_3, L_4, Dictionary_2_set_Item_m10E50615279BFECF8431BD96DF3BBE370DDB904C_RuntimeMethod_var);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:590>
+		String_t* L_5 = ___1_label;
+		if (!L_5)
+		{
+			goto IL_0023;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:592>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_6 = V_0;
+		String_t* L_7 = ___1_label;
+		NullCheck(L_6);
+		AccessibilityNode_set_label_m341B41C1F9938E48B4324279524F11BA665112E1(L_6, L_7, NULL);
+	}
+
+IL_0023:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:595>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_8 = V_0;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_9 = ___2_parent;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_10 = ___2_parent;
+		if (!L_10)
+		{
+			G_B4_0 = NULL;
+			G_B4_1 = L_9;
+			G_B4_2 = L_8;
+			G_B4_3 = __this;
+			goto IL_0032;
+		}
+		G_B3_0 = NULL;
+		G_B3_1 = L_9;
+		G_B3_2 = L_8;
+		G_B3_3 = __this;
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_11 = ___2_parent;
+		NullCheck(L_11);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_12 = L_11->___childList;
+		G_B5_0 = L_12;
+		G_B5_1 = G_B3_0;
+		G_B5_2 = G_B3_1;
+		G_B5_3 = G_B3_2;
+		G_B5_4 = G_B3_3;
+		goto IL_0038;
+	}
+
+IL_0032:
+	{
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_13 = __this->___m_RootNodes;
+		G_B5_0 = L_13;
+		G_B5_1 = G_B4_0;
+		G_B5_2 = G_B4_1;
+		G_B5_3 = G_B4_2;
+		G_B5_4 = G_B4_3;
+	}
+
+IL_0038:
+	{
+		int32_t L_14 = ___0_childIndex;
+		NullCheck(G_B5_4);
+		AccessibilityHierarchy_SetParent_m10F3D1F9ACDEC555C616847CF16C586A7254CED3(G_B5_4, G_B5_3, G_B5_2, (RuntimeObject*)G_B5_1, (RuntimeObject*)G_B5_0, L_14, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:597>
+		AccessibilityHierarchy_NotifyHierarchyChanged_mCFBFDB73080EC9C8A52EBA4E08B12EF7EDB7A158(__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:599>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_15 = V_0;
+		return L_15;
+	}
+}
+// Method Definition Index: 63905
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchy_CheckForLoopsAndSetParent_mCF97702E30A1795242B5C548D5B276781B789715 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___1_parent, int32_t ___2_index, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral0ACBFFFF51064B84AB95359E2AFFCB6767A432FD);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral0E8D75E31D270782B5CCB556A9E558D7DE2C03D4);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralBA6097BAD76C455DECC0F311AD261B678E812DB6);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit);
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_0 = NULL;
+	RuntimeObject* G_B3_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B3_3 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B2_0 = NULL;
+	RuntimeObject* G_B2_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B2_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B2_3 = NULL;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B4_0 = NULL;
+	RuntimeObject* G_B4_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B4_3 = NULL;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B6_0 = NULL;
+	RuntimeObject* G_B6_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B6_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B6_3 = NULL;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B5_0 = NULL;
+	RuntimeObject* G_B5_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B5_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B5_3 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B19_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B19_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B19_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B19_3 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B18_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B18_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B18_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B18_3 = NULL;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B20_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B20_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B20_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B20_3 = NULL;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B22_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B22_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B22_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B22_3 = NULL;
+	List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* G_B21_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B21_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B21_2 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B21_3 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:605>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___1_parent;
+		if (L_0)
+		{
+			goto IL_0030;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:607>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = ___0_node;
+		NullCheck(L_2);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3;
+		L_3 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_2, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4 = L_3;
+		if (L_4)
+		{
+			G_B3_0 = L_4;
+			G_B3_1 = NULL;
+			G_B3_2 = L_1;
+			G_B3_3 = __this;
+			goto IL_0013;
+		}
+		G_B2_0 = L_4;
+		G_B2_1 = NULL;
+		G_B2_2 = L_1;
+		G_B2_3 = __this;
+	}
+	{
+		G_B4_0 = ((List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*)(NULL));
+		G_B4_1 = G_B2_1;
+		G_B4_2 = G_B2_2;
+		G_B4_3 = G_B2_3;
+		goto IL_0018;
+	}
+
+IL_0013:
+	{
+		NullCheck(G_B3_0);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_5 = G_B3_0->___childList;
+		G_B4_0 = L_5;
+		G_B4_1 = G_B3_1;
+		G_B4_2 = G_B3_2;
+		G_B4_3 = G_B3_3;
+	}
+
+IL_0018:
+	{
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_6 = G_B4_0;
+		if (L_6)
+		{
+			G_B6_0 = L_6;
+			G_B6_1 = G_B4_1;
+			G_B6_2 = G_B4_2;
+			G_B6_3 = G_B4_3;
+			goto IL_0022;
+		}
+		G_B5_0 = L_6;
+		G_B5_1 = G_B4_1;
+		G_B5_2 = G_B4_2;
+		G_B5_3 = G_B4_3;
+	}
+	{
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_7 = __this->___m_RootNodes;
+		G_B6_0 = L_7;
+		G_B6_1 = G_B5_1;
+		G_B6_2 = G_B5_2;
+		G_B6_3 = G_B5_3;
+	}
+
+IL_0022:
+	{
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_8 = __this->___m_RootNodes;
+		int32_t L_9 = ___2_index;
+		NullCheck(G_B6_3);
+		AccessibilityHierarchy_SetParent_m10F3D1F9ACDEC555C616847CF16C586A7254CED3(G_B6_3, G_B6_2, (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)G_B6_1, (RuntimeObject*)G_B6_0, (RuntimeObject*)L_8, L_9, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:608>
+		return (bool)1;
+	}
+
+IL_0030:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:612>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_10 = ___0_node;
+		NullCheck(L_10);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_11;
+		L_11 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_10, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_12 = ___1_parent;
+		if ((!(((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_11) == ((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_12))))
+		{
+			goto IL_0050;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:614>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_13 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_14 = ___1_parent;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_15 = ___1_parent;
+		NullCheck(L_15);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_16 = L_15->___childList;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_17 = ___1_parent;
+		NullCheck(L_17);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_18 = L_17->___childList;
+		int32_t L_19 = ___2_index;
+		AccessibilityHierarchy_SetParent_m10F3D1F9ACDEC555C616847CF16C586A7254CED3(__this, L_13, L_14, (RuntimeObject*)L_16, (RuntimeObject*)L_18, L_19, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:615>
+		return (bool)1;
+	}
+
+IL_0050:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:619>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_20 = ___0_node;
+		NullCheck(L_20);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_21;
+		L_21 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_20, NULL);
+		if (L_21)
+		{
+			goto IL_0077;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_22 = ___1_parent;
+		NullCheck(L_22);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_23;
+		L_23 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_22, NULL);
+		if (L_23)
+		{
+			goto IL_0077;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:621>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_24 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_25 = ___1_parent;
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_26 = __this->___m_RootNodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_27 = ___1_parent;
+		NullCheck(L_27);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_28 = L_27->___childList;
+		int32_t L_29 = ___2_index;
+		AccessibilityHierarchy_SetParent_m10F3D1F9ACDEC555C616847CF16C586A7254CED3(__this, L_24, L_25, (RuntimeObject*)L_26, (RuntimeObject*)L_28, L_29, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:622>
+		return (bool)1;
+	}
+
+IL_0077:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:625>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_30 = ___1_parent;
+		NullCheck(L_30);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_31;
+		L_31 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_30, NULL);
+		V_0 = L_31;
+		goto IL_00ad;
+	}
+
+IL_0080:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:630>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_32 = V_0;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_33 = ___0_node;
+		if ((!(((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_32) == ((RuntimeObject*)(AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)L_33))))
+		{
+			goto IL_00a6;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:632>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_34 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_35 = ___1_parent;
+		String_t* L_36;
+		L_36 = String_Format_mA0534D6E2AE4D67A6BD8D45B3321323930EB930C(_stringLiteral0ACBFFFF51064B84AB95359E2AFFCB6767A432FD, (RuntimeObject*)_stringLiteralBA6097BAD76C455DECC0F311AD261B678E812DB6, (RuntimeObject*)L_34, (RuntimeObject*)L_35, NULL);
+		String_t* L_37;
+		L_37 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(L_36, _stringLiteral0E8D75E31D270782B5CCB556A9E558D7DE2C03D4, NULL);
+		CHECKED_LOCAL_INIT(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_StaticInit,(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2((RuntimeObject*)L_37, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:634>
+		return (bool)0;
+	}
+
+IL_00a6:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:637>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_38 = V_0;
+		NullCheck(L_38);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_39;
+		L_39 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_38, NULL);
+		V_0 = L_39;
+	}
+
+IL_00ad:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:628>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_40 = V_0;
+		if (L_40)
+		{
+			goto IL_0080;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:640>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_41 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_42 = ___1_parent;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_43 = ___0_node;
+		NullCheck(L_43);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_44;
+		L_44 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(L_43, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_45 = L_44;
+		if (L_45)
+		{
+			G_B19_0 = L_45;
+			G_B19_1 = L_42;
+			G_B19_2 = L_41;
+			G_B19_3 = __this;
+			goto IL_00c0;
+		}
+		G_B18_0 = L_45;
+		G_B18_1 = L_42;
+		G_B18_2 = L_41;
+		G_B18_3 = __this;
+	}
+	{
+		G_B20_0 = ((List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*)(NULL));
+		G_B20_1 = G_B18_1;
+		G_B20_2 = G_B18_2;
+		G_B20_3 = G_B18_3;
+		goto IL_00c5;
+	}
+
+IL_00c0:
+	{
+		NullCheck(G_B19_0);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_46 = G_B19_0->___childList;
+		G_B20_0 = L_46;
+		G_B20_1 = G_B19_1;
+		G_B20_2 = G_B19_2;
+		G_B20_3 = G_B19_3;
+	}
+
+IL_00c5:
+	{
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_47 = G_B20_0;
+		if (L_47)
+		{
+			G_B22_0 = L_47;
+			G_B22_1 = G_B20_1;
+			G_B22_2 = G_B20_2;
+			G_B22_3 = G_B20_3;
+			goto IL_00cf;
+		}
+		G_B21_0 = L_47;
+		G_B21_1 = G_B20_1;
+		G_B21_2 = G_B20_2;
+		G_B21_3 = G_B20_3;
+	}
+	{
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_48 = __this->___m_RootNodes;
+		G_B22_0 = L_48;
+		G_B22_1 = G_B21_1;
+		G_B22_2 = G_B21_2;
+		G_B22_3 = G_B21_3;
+	}
+
+IL_00cf:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_49 = ___1_parent;
+		NullCheck(L_49);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_50 = L_49->___childList;
+		int32_t L_51 = ___2_index;
+		NullCheck(G_B22_3);
+		AccessibilityHierarchy_SetParent_m10F3D1F9ACDEC555C616847CF16C586A7254CED3(G_B22_3, G_B22_2, G_B22_1, (RuntimeObject*)G_B22_0, (RuntimeObject*)L_50, L_51, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:641>
+		return (bool)1;
+	}
+}
+// Method Definition Index: 63906
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_SetParent_m10F3D1F9ACDEC555C616847CF16C586A7254CED3 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_node, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___1_parent, RuntimeObject* ___2_previousParentChildren, RuntimeObject* ___3_newParentChildren, int32_t ___4_index, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&ICollection_1_t1A630FA95772D922E7E91E15B46C12790269682E_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IList_1_t93ED4703263DD1FF8DBAB437D9860EA0A809A58F_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:647>
+		RuntimeObject* L_0 = ___2_previousParentChildren;
+		if (!L_0)
+		{
+			goto IL_000b;
+		}
+	}
+	{
+		RuntimeObject* L_1 = ___2_previousParentChildren;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = ___0_node;
+		NullCheck(L_1);
+		bool L_3;
+		L_3 = InterfaceFuncInvoker1< bool, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(6, ICollection_1_t1A630FA95772D922E7E91E15B46C12790269682E_il2cpp_TypeInfo_var, L_1, L_2);
+	}
+
+IL_000b:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:649>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4 = ___0_node;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_5 = ___1_parent;
+		int32_t L_6 = ___4_index;
+		NullCheck(L_4);
+		AccessibilityNode_SetParent_m2C3D47E83B9146A1D404A9917030BFB5595B23F1(L_4, L_5, L_6, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:651>
+		int32_t L_7 = ___4_index;
+		if ((((int32_t)L_7) < ((int32_t)0)))
+		{
+			goto IL_0024;
+		}
+	}
+	{
+		int32_t L_8 = ___4_index;
+		RuntimeObject* L_9 = ___3_newParentChildren;
+		NullCheck(L_9);
+		int32_t L_10;
+		L_10 = InterfaceFuncInvoker0< int32_t >::Invoke(0, ICollection_1_t1A630FA95772D922E7E91E15B46C12790269682E_il2cpp_TypeInfo_var, L_9);
+		if ((((int32_t)L_8) < ((int32_t)L_10)))
+		{
+			goto IL_002d;
+		}
+	}
+
+IL_0024:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:653>
+		RuntimeObject* L_11 = ___3_newParentChildren;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_12 = ___0_node;
+		NullCheck(L_11);
+		InterfaceActionInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(2, ICollection_1_t1A630FA95772D922E7E91E15B46C12790269682E_il2cpp_TypeInfo_var, L_11, L_12);
+		return;
+	}
+
+IL_002d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:657>
+		RuntimeObject* L_13 = ___3_newParentChildren;
+		int32_t L_14 = ___4_index;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_15 = ___0_node;
+		NullCheck(L_13);
+		InterfaceActionInvoker2< int32_t, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(3, IList_1_t93ED4703263DD1FF8DBAB437D9860EA0A809A58F_il2cpp_TypeInfo_var, L_13, L_14, L_15);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:659>
+		return;
+	}
+}
+// Method Definition Index: 63907
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_NotifyHierarchyChanged_mCFBFDB73080EC9C8A52EBA4E08B12EF7EDB7A158 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* G_B2_0 = NULL;
+	Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:663>
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_0 = __this->___m_Changed;
+		Action_1_t047D08B64817529F091A0DE165B9CFE2E8891CE7* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000b;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return;
+	}
+
+IL_000b:
+	{
+		NullCheck(G_B2_0);
+		Action_1_Invoke_mF48A6C9F2CE7D5BAD51D668ED3073713A875F132_inline(G_B2_0, __this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:664>
+		return;
+	}
+}
+// Method Definition Index: 63908
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_AllocateNative_mD05041579C732E98D0C4430000956850B126558F (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:668>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_0 = __this->___m_RootNodes;
+		NullCheck(L_0);
+		Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F L_1;
+		L_1 = List_1_GetEnumerator_m3E320BF6EF20F80BB468E899EAD811296875BD2B(L_0, NULL);
+		V_0 = L_1;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0025:
+			{
+				Enumerator_Dispose_mA0CAC0931F7997449B2A845BCC80BFF6201931D7((&V_0), NULL);
+				return;
+			}
+		});
+		try
+		{
+			{
+				goto IL_001a_1;
+			}
+
+IL_000e_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:668>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2;
+				L_2 = Enumerator_get_Current_mA221CF61A78EDEF724FBF689237EAF6255FAB0D1_inline((&V_0), NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:670>
+				NullCheck(L_2);
+				AccessibilityNode_AllocateNative_m1371C219C80F72A3AB16A166B37549F5DD95D69B(L_2, NULL);
+			}
+
+IL_001a_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:668>
+				bool L_3;
+				L_3 = Enumerator_MoveNext_m8F631C235E82B173EBC9A21DA4F36945BBCFBBE7((&V_0), NULL);
+				if (L_3)
+				{
+					goto IL_000e_1;
+				}
+			}
+			{
+				goto IL_0033;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0033:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:672>
+		return;
+	}
+}
+// Method Definition Index: 63909
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_FreeNative_m335828EAF3E5F150C16550316584F71CCAFB2758 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:676>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_0 = __this->___m_RootNodes;
+		NullCheck(L_0);
+		Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F L_1;
+		L_1 = List_1_GetEnumerator_m3E320BF6EF20F80BB468E899EAD811296875BD2B(L_0, NULL);
+		V_0 = L_1;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0026:
+			{
+				Enumerator_Dispose_mA0CAC0931F7997449B2A845BCC80BFF6201931D7((&V_0), NULL);
+				return;
+			}
+		});
+		try
+		{
+			{
+				goto IL_001b_1;
+			}
+
+IL_000e_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:676>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2;
+				L_2 = Enumerator_get_Current_mA221CF61A78EDEF724FBF689237EAF6255FAB0D1_inline((&V_0), NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:679>
+				NullCheck(L_2);
+				AccessibilityNode_FreeNative_m5AA2FF6DAD9ACB892651A2E5D7ECCBA4FBC09C5E(L_2, (bool)1, NULL);
+			}
+
+IL_001b_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:676>
+				bool L_3;
+				L_3 = Enumerator_MoveNext_m8F631C235E82B173EBC9A21DA4F36945BBCFBBE7((&V_0), NULL);
+				if (L_3)
+				{
+					goto IL_000e_1;
+				}
+			}
+			{
+				goto IL_0034;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0034:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:681>
+		return;
+	}
+}
+// Method Definition Index: 63910
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy__cctor_m2C07B0983A56FA5D552174169B7E6322C9BDF4A0 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1__ctor_m003D4A023A979C577026CC62EE00C1CF61630C22_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:126>
+		List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95* L_0 = (List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95*)il2cpp_codegen_object_new(List_1_t3652E18BCB040DC27FFBFD6593C4ECECB5B16A95_il2cpp_TypeInfo_var);
+		List_1__ctor_m003D4A023A979C577026CC62EE00C1CF61630C22(L_0, List_1__ctor_m003D4A023A979C577026CC62EE00C1CF61630C22_RuntimeMethod_var);
+		((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___s_LiveHierarchies = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var))->___s_LiveHierarchies), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63911
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityHierarchy_U3CTryGetNodeAtU3Eg__FindNodeContainingPointU7C17_0_mEC7D67B953CAA59CECFBC33103783504CA59F3BC (RuntimeObject* ___0_nodes, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_pos, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&ICollection_1_t1A630FA95772D922E7E91E15B46C12790269682E_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IList_1_t93ED4703263DD1FF8DBAB437D9860EA0A809A58F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit);
+	CHECKED_LOCAL(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticInit);
+	int32_t V_0 = 0;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_2 = NULL;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D V_3;
+	memset((&V_3), 0, sizeof(V_3));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:174>
+		RuntimeObject* L_0 = ___0_nodes;
+		NullCheck(L_0);
+		int32_t L_1;
+		L_1 = InterfaceFuncInvoker0< int32_t >::Invoke(0, ICollection_1_t1A630FA95772D922E7E91E15B46C12790269682E_il2cpp_TypeInfo_var, L_0);
+		V_0 = ((int32_t)il2cpp_codegen_subtract(L_1, 1));
+		goto IL_0044;
+	}
+
+IL_000b:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:176>
+		RuntimeObject* L_2 = ___0_nodes;
+		int32_t L_3 = V_0;
+		NullCheck(L_2);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4;
+		L_4 = InterfaceFuncInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, int32_t >::Invoke(0, IList_1_t93ED4703263DD1FF8DBAB437D9860EA0A809A58F_il2cpp_TypeInfo_var, L_2, L_3);
+		V_1 = L_4;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:178>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_5 = V_1;
+		NullCheck(L_5);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_6 = L_5->___childList;
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_7 = ___1_pos;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_StaticInit,(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_8;
+		L_8 = AccessibilityHierarchy_U3CTryGetNodeAtU3Eg__FindNodeContainingPointU7C17_0_mEC7D67B953CAA59CECFBC33103783504CA59F3BC((RuntimeObject*)L_6, L_7, NULL);
+		V_2 = L_8;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:180>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_9 = V_2;
+		if (!L_9)
+		{
+			goto IL_0025;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:182>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_10 = V_2;
+		return L_10;
+	}
+
+IL_0025:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:186>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_11 = V_1;
+		NullCheck(L_11);
+		bool L_12;
+		L_12 = AccessibilityNode_get_isActive_mC25CBD54BA64A903D2876F7E14892FA7E88C272D_inline(L_11, NULL);
+		if (!L_12)
+		{
+			goto IL_0040;
+		}
+	}
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_13 = V_1;
+		NullCheck(L_13);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_14;
+		L_14 = AccessibilityNode_get_frame_m20553D15C2ACFD776F44C9BDA3EE0FDB5CBB1C59(L_13, NULL);
+		V_3 = L_14;
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_15 = ___1_pos;
+		CHECKED_LOCAL_INIT(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticInit,(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_16;
+		L_16 = Rect_Contains_mAB270D6B7E3B0009A50D142C569D63E8FE59F48B_inline((&V_3), L_15, NULL);
+		if (!L_16)
+		{
+			goto IL_0040;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:188>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_17 = V_1;
+		return L_17;
+	}
+
+IL_0040:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:174>
+		int32_t L_18 = V_0;
+		V_0 = ((int32_t)il2cpp_codegen_subtract(L_18, 1));
+	}
+
+IL_0044:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:174>
+		int32_t L_19 = V_0;
+		if ((((int32_t)L_19) >= ((int32_t)0)))
+		{
+			goto IL_000b;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:192>
+		return (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)NULL;
+	}
+}
+// Method Definition Index: 63912
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchy_U3CRemoveNodeU3Eg__RemoveFromNodesU7C21_0_m67C4EF9F0CF1E1EDAC81BC7C16798D4CB518A327 (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_child, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	RuntimeObject* V_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:351>
+		Dictionary_2_t31D66EC24C610334FA86068EFD2768E3519BA89F* L_0 = __this->___nodes;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1 = ___0_child;
+		NullCheck(L_1);
+		int32_t L_2;
+		L_2 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_1, NULL);
+		NullCheck(L_0);
+		bool L_3;
+		L_3 = Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4(L_0, L_2, Dictionary_2_Remove_m3DCFC8CB84DE287C42D9768AEC5B9B62C5A564C4_RuntimeMethod_var);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:353>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_4 = ___0_child;
+		NullCheck(L_4);
+		RuntimeObject* L_5;
+		L_5 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(L_4, NULL);
+		NullCheck(L_5);
+		RuntimeObject* L_6;
+		L_6 = InterfaceFuncInvoker0< RuntimeObject* >::Invoke(0, IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var, L_5);
+		V_0 = L_6;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0038:
+			{
+				{
+					RuntimeObject* L_7 = V_0;
+					if (!L_7)
+					{
+						goto IL_0041;
+					}
+				}
+				{
+					RuntimeObject* L_8 = V_0;
+					NullCheck(L_8);
+					InterfaceActionInvoker0::Invoke(0, IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var, L_8);
+				}
+
+IL_0041:
+				{
+					return;
+				}
+			}
+		});
+		try
+		{
+			{
+				goto IL_002e_1;
+			}
+
+IL_0020_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:353>
+				RuntimeObject* L_9 = V_0;
+				NullCheck(L_9);
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_10;
+				L_10 = InterfaceFuncInvoker0< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(0, IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var, L_9);
+				V_1 = L_10;
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:355>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_11 = V_1;
+				AccessibilityHierarchy_U3CRemoveNodeU3Eg__RemoveFromNodesU7C21_0_m67C4EF9F0CF1E1EDAC81BC7C16798D4CB518A327(__this, L_11, NULL);
+			}
+
+IL_002e_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:353>
+				RuntimeObject* L_12 = V_0;
+				NullCheck(L_12);
+				bool L_13;
+				L_13 = InterfaceFuncInvoker0< bool >::Invoke(0, IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var, L_12);
+				if (L_13)
+				{
+					goto IL_0020_1;
+				}
+			}
+			{
+				goto IL_0042;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0042:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:357>
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63913
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* AccessibilityHierarchyService_get_activeHierarchy_mED5C156331C7012F530911AF84C50A96F476BB78 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:14>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_0 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		return L_0;
+	}
+}
+// Method Definition Index: 63914
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchyService_set_activeHierarchy_mA205CD1E11ACCDDC9A7894B9FD85240DC7C2414A (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IAccessibilityNotificationDispatcher_tD658A5E653A35BD981B0CA47C69660F39046A805_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B3_0 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B2_0 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B6_0 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B5_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:17>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_0 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_1 = ___0_value;
+		if ((((RuntimeObject*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)L_0) == ((RuntimeObject*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)L_1)))
+		{
+			goto IL_0039;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:19>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_2 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_3 = L_2;
+		if (L_3)
+		{
+			G_B3_0 = L_3;
+			goto IL_0013;
+		}
+		G_B2_0 = L_3;
+	}
+	{
+		goto IL_0018;
+	}
+
+IL_0013:
+	{
+		NullCheck(G_B3_0);
+		AccessibilityHierarchy_FreeNative_m335828EAF3E5F150C16550316584F71CCAFB2758(G_B3_0, NULL);
+	}
+
+IL_0018:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:20>
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_4 = ___0_value;
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy = L_4;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy), (void*)L_4);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:21>
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_5 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_6 = L_5;
+		if (L_6)
+		{
+			G_B6_0 = L_6;
+			goto IL_0029;
+		}
+		G_B5_0 = L_6;
+	}
+	{
+		goto IL_002e;
+	}
+
+IL_0029:
+	{
+		NullCheck(G_B6_0);
+		AccessibilityHierarchy_AllocateNative_mD05041579C732E98D0C4430000956850B126558F(G_B6_0, NULL);
+	}
+
+IL_002e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:23>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_7;
+		L_7 = AssistiveSupport_get_notificationDispatcher_m5F6A698706FC3CE7A105ED9505B4B223630A74FC_inline(NULL);
+		NullCheck(L_7);
+		InterfaceActionInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(1, IAccessibilityNotificationDispatcher_tD658A5E653A35BD981B0CA47C69660F39046A805_il2cpp_TypeInfo_var, L_7, (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*)NULL);
+	}
+
+IL_0039:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:25>
+		return;
+	}
+}
+// Method Definition Index: 63915
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityHierarchyService_GetRootNodes_mBC616F3C465ADCD98C5E1C89C61DBABB9D4F869E (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B2_0 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:30>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_0 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000b;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return (RuntimeObject*)NULL;
+	}
+
+IL_000b:
+	{
+		NullCheck(G_B2_0);
+		RuntimeObject* L_2;
+		L_2 = AccessibilityHierarchy_get_rootNodes_mAA17EECFB71C0003EB34EDAFD5F11D45ECA73ACF_inline(G_B2_0, NULL);
+		return L_2;
+	}
+}
+// Method Definition Index: 63916
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchyService_TryGetNode_mD07C127416A00057ACABBD5EFA5D251D378B2D70 (int32_t ___0_id, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___1_node, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B2_0 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:35>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** L_0 = ___1_node;
+		*(((RuntimeObject**)L_0)) = NULL;
+		Il2CppCodeGenWriteBarrier((void**)((RuntimeObject**)L_0), (void*)NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:37>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_1 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_2 = L_1;
+		if (L_2)
+		{
+			G_B2_0 = L_2;
+			goto IL_000e;
+		}
+		G_B1_0 = L_2;
+	}
+	{
+		return (bool)0;
+	}
+
+IL_000e:
+	{
+		int32_t L_3 = ___0_id;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** L_4 = ___1_node;
+		NullCheck(G_B2_0);
+		bool L_5;
+		L_5 = AccessibilityHierarchy_TryGetNode_m98DF2D49C160054D599F9895E32F2D8877962EB1(G_B2_0, L_3, L_4, NULL);
+		return L_5;
+	}
+}
+// Method Definition Index: 63917
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityHierarchyService_TryGetNodeAt_m55903BDF489201293F536EA723DE3E0C0CC78538 (float ___0_x, float ___1_y, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** ___2_node, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B2_0 = NULL;
+	AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:42>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** L_0 = ___2_node;
+		*(((RuntimeObject**)L_0)) = NULL;
+		Il2CppCodeGenWriteBarrier((void**)((RuntimeObject**)L_0), (void*)NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:44>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_1 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_2 = L_1;
+		if (L_2)
+		{
+			G_B2_0 = L_2;
+			goto IL_000e;
+		}
+		G_B1_0 = L_2;
+	}
+	{
+		return (bool)0;
+	}
+
+IL_000e:
+	{
+		float L_3 = ___0_x;
+		float L_4 = ___1_y;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A** L_5 = ___2_node;
+		NullCheck(G_B2_0);
+		bool L_6;
+		L_6 = AccessibilityHierarchy_TryGetNodeAt_m22C5D534645D8EFC73811373C2050E7E775F1990(G_B2_0, L_3, L_4, L_5, NULL);
+		return L_6;
+	}
+}
+// Method Definition Index: 63918
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchyService___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mE11040790D5D96B1D1689EB220B20F896F923329 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityHierarchyService.autocleanup.generated.cs:15>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy = (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy), (void*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityHierarchyService.autocleanup.generated.cs:16>
+		return;
+	}
+}
+// Method Definition Index: 63919
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityHierarchyService__cctor_m491F91FC9B38AE6BAAC7E6C38DB7B1BB6DDC0321 (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mE11040790D5D96B1D1689EB220B20F896F923329_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralFF42A0E9B62571F7A6A00248398ED7DC46A6421C);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Type_t_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/artifacts/Android/Modules/Release_IL2CPP/Unprocessed/Unity.Analyzers.Common/Unity.Analyzers.Common.AutoStaticsCleanup.AutoStaticsCleanupCodeGenerator/UnityEngine.Accessibility.AccessibilityHierarchyService.autocleanup.generated.cs:18>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_0, NULL, (intptr_t)((void*)AccessibilityHierarchyService___AutoStaticsCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting_mE11040790D5D96B1D1689EB220B20F896F923329_RuntimeMethod_var), NULL);
+		RuntimeTypeHandle_t332A452B8B6179E4469B69525D0FE82A88030F7B L_1 = { reinterpret_cast<intptr_t> (CodeLoadedScope_t991AD106C7BA1C38DC99282B021A0E0986A8B811_0_0_0_var) };
+		CHECKED_LOCAL_INIT(Type_t_StaticInit,(Type_t_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Type_t* L_2;
+		L_2 = Type_GetTypeFromHandle_m6062B81682F79A4D6DF2640692EE6D9987858C57(L_1, NULL);
+		DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68* L_3 = (DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68*)il2cpp_codegen_object_new(DelegateAutoCleanup_tC95ABC13B0111994D4A6E91DFDCECF589BC20B68_il2cpp_TypeInfo_var);
+		DelegateAutoCleanup__ctor_mB474BD27BE760BFCB12ECA971C91A5626570CCB1(L_3, L_0, L_2, 2, _stringLiteralFF42A0E9B62571F7A6A00248398ED7DC46A6421C, NULL);
+		((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting = L_3;
+		Il2CppCodeGenWriteBarrier((void**)(&((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->_____autoCleanup_Unity_Scripting_LifecycleManagement_CodeLoadedScope_Exiting), (void*)L_3);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+// Method Definition Index: 63920
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_add_focusChanged_m58011E29474F1FDDCE9E74224D82F3496C0CBA9B (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* V_0 = NULL;
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* V_1 = NULL;
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* V_2 = NULL;
+	{
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_0 = __this->___focusChanged;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_1 = V_0;
+		V_1 = L_1;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_2 = V_1;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22*)Castclass((RuntimeObject*)L_4, Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22_il2cpp_TypeInfo_var));
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22** L_5 = (Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22**)(&__this->___focusChanged);
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_6 = V_2;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_7 = V_1;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_9 = V_0;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22*)L_9) == ((RuntimeObject*)(Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63921
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_remove_focusChanged_mBEAA8C1737E0260A2BF86AD2B6905987BF8A7039 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* V_0 = NULL;
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* V_1 = NULL;
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* V_2 = NULL;
+	{
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_0 = __this->___focusChanged;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_1 = V_0;
+		V_1 = L_1;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_2 = V_1;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22*)Castclass((RuntimeObject*)L_4, Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22_il2cpp_TypeInfo_var));
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22** L_5 = (Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22**)(&__this->___focusChanged);
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_6 = V_2;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_7 = V_1;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_9 = V_0;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22*)L_9) == ((RuntimeObject*)(Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63922
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_add_invoked_mBD973AE781C8A00B638DD881C3A22D5C0C3290D8 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* V_0 = NULL;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* V_1 = NULL;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* V_2 = NULL;
+	{
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_0 = __this->___invoked;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_1 = V_0;
+		V_1 = L_1;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_2 = V_1;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)Castclass((RuntimeObject*)L_4, Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457_il2cpp_TypeInfo_var));
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457** L_5 = (Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457**)(&__this->___invoked);
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_6 = V_2;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_7 = V_1;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_9 = V_0;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_9) == ((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63923
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_remove_invoked_m8C4A3BCFBC7EA9E0F8A2A7A5B779E485AA29C523 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* V_0 = NULL;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* V_1 = NULL;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* V_2 = NULL;
+	{
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_0 = __this->___invoked;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_1 = V_0;
+		V_1 = L_1;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_2 = V_1;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)Castclass((RuntimeObject*)L_4, Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457_il2cpp_TypeInfo_var));
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457** L_5 = (Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457**)(&__this->___invoked);
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_6 = V_2;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_7 = V_1;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_9 = V_0;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_9) == ((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63924
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_add_incremented_m6C234DA4A3019B2A3221CD8FDE0E7075FEBAE85A (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_0 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_1 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_2 = NULL;
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = __this->___incremented;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = V_0;
+		V_1 = L_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_2 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)CastclassSealed((RuntimeObject*)L_4, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var));
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07** L_5 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07**)(&__this->___incremented);
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_6 = V_2;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_7 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_9 = V_0;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_9) == ((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63925
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_remove_incremented_mE1072B31D180832F426AC3163D6DFA17401651D5 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_0 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_1 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_2 = NULL;
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = __this->___incremented;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = V_0;
+		V_1 = L_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_2 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)CastclassSealed((RuntimeObject*)L_4, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var));
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07** L_5 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07**)(&__this->___incremented);
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_6 = V_2;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_7 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_9 = V_0;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_9) == ((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63926
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_add_decremented_m2A2F3A57EFFBC3230927DCD1626EDB4A47A1ABF4 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_0 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_1 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_2 = NULL;
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = __this->___decremented;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = V_0;
+		V_1 = L_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_2 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)CastclassSealed((RuntimeObject*)L_4, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var));
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07** L_5 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07**)(&__this->___decremented);
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_6 = V_2;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_7 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_9 = V_0;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_9) == ((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63927
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_remove_decremented_m0775E3D3E4CFAE112142AD4AE048AEECB0DEFEFB (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_0 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_1 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* V_2 = NULL;
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = __this->___decremented;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = V_0;
+		V_1 = L_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_2 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)CastclassSealed((RuntimeObject*)L_4, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var));
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07** L_5 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07**)(&__this->___decremented);
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_6 = V_2;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_7 = V_1;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_9 = V_0;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_9) == ((RuntimeObject*)(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63928
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_add_scrolled_mB49517DC0F44F80C050C7F74412877706559B8B5 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* V_0 = NULL;
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* V_1 = NULL;
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* V_2 = NULL;
+	{
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_0 = __this->___scrolled;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_1 = V_0;
+		V_1 = L_1;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_2 = V_1;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Combine_m1F725AEF318BE6F0426863490691A6F4606E7D00((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)Castclass((RuntimeObject*)L_4, Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075_il2cpp_TypeInfo_var));
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075** L_5 = (Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075**)(&__this->___scrolled);
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_6 = V_2;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_7 = V_1;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_9 = V_0;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)L_9) == ((RuntimeObject*)(Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63929
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_remove_scrolled_m4257A12DAD093877E23A91F4D6F8BF21E4FC3626 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* ___0_value, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	//<source_info:<no-source>:1>
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* V_0 = NULL;
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* V_1 = NULL;
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* V_2 = NULL;
+	{
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_0 = __this->___scrolled;
+		V_0 = L_0;
+	}
+
+IL_0007:
+	{
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_1 = V_0;
+		V_1 = L_1;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_2 = V_1;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_3 = ___0_value;
+		Delegate_t* L_4;
+		L_4 = Delegate_Remove_m8B7DD5661308FA972E23CA1CC3FC9CEB355504E3((Delegate_t*)L_2, (Delegate_t*)L_3, NULL);
+		V_2 = ((Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)Castclass((RuntimeObject*)L_4, Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075_il2cpp_TypeInfo_var));
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075** L_5 = (Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075**)(&__this->___scrolled);
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_6 = V_2;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_7 = V_1;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_8;
+		L_8 = il2cpp_intrinsic_interlocked_compare_exchange(L_5, L_6, L_7);
+		V_0 = L_8;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_9 = V_0;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_10 = V_1;
+		if ((!(((RuntimeObject*)(Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)L_9) == ((RuntimeObject*)(Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)L_10))))
+		{
+			goto IL_0007;
+		}
+	}
+	{
+		return;
+	}
+}
+// Method Definition Index: 63930
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:229>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_0 = __this->___childList;
+		return (RuntimeObject*)L_0;
+	}
+}
+// Method Definition Index: 63931
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:243>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = __this->___U3CparentU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63932
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_parent_mAD4DD6BDED5E8772F57048887C1827865BA8830F (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:243>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_value;
+		__this->___U3CparentU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CparentU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63933
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_label_m80F6E9460938846F7849B4C9D493C60FC88281B2 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:279>
+		String_t* L_0 = __this->___m_Label;
+		return L_0;
+	}
+}
+// Method Definition Index: 63934
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_label_m341B41C1F9938E48B4324279524F11BA665112E1 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:282>
+		String_t* L_0 = __this->___m_Label;
+		String_t* L_1 = ___0_value;
+		bool L_2;
+		L_2 = String_Equals_m3354EFE6393BED8DD6E18F69BEA131AAADCC622D(L_0, L_1, NULL);
+		if (!L_2)
+		{
+			goto IL_000f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:284>
+		return;
+	}
+
+IL_000f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:287>
+		String_t* L_3 = ___0_value;
+		__this->___m_Label = L_3;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_Label), (void*)L_3);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:289>
+		bool L_4;
+		L_4 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_4)
+		{
+			goto IL_002a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:291>
+		int32_t L_5;
+		L_5 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		String_t* L_6 = ___0_value;
+		AccessibilityNodeManager_SetLabel_mEEF861DD2796A96966892781229A639377F4D94F(L_5, L_6, NULL);
+	}
+
+IL_002a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:293>
+		return;
+	}
+}
+// Method Definition Index: 63935
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_value_m3A4869063576AD5BE456D9FD79AB8B89B6B9E657 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:349>
+		String_t* L_0 = __this->___m_Value;
+		return L_0;
+	}
+}
+// Method Definition Index: 63936
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_value_m4830237D1BD2354175B50AF41FB940B72EDA9FC1 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:352>
+		String_t* L_0 = __this->___m_Value;
+		String_t* L_1 = ___0_value;
+		bool L_2;
+		L_2 = String_Equals_m3354EFE6393BED8DD6E18F69BEA131AAADCC622D(L_0, L_1, NULL);
+		if (!L_2)
+		{
+			goto IL_000f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:354>
+		return;
+	}
+
+IL_000f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:357>
+		String_t* L_3 = ___0_value;
+		__this->___m_Value = L_3;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_Value), (void*)L_3);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:359>
+		bool L_4;
+		L_4 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_4)
+		{
+			goto IL_002a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:361>
+		int32_t L_5;
+		L_5 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		String_t* L_6 = ___0_value;
+		AccessibilityNodeManager_SetValue_mFC0BD252768662992AFF165043E46F6223BB4272(L_5, L_6, NULL);
+	}
+
+IL_002a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:363>
+		return;
+	}
+}
+// Method Definition Index: 63937
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_hint_m147DAEAD18359CB6D226A60299634F7A2D0D056A (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:408>
+		String_t* L_0 = __this->___m_Hint;
+		return L_0;
+	}
+}
+// Method Definition Index: 63938
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D AccessibilityNode_get_frame_m20553D15C2ACFD776F44C9BDA3EE0FDB5CBB1C59 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticInit);
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* G_B4_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_1 = NULL;
+	Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* G_B3_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_1 = NULL;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D G_B5_0;
+	memset((&G_B5_0), 0, sizeof(G_B5_0));
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B5_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:466>
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_0 = __this->___m_Frame;
+		il2cpp_codegen_initobj((&V_0), sizeof(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D));
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_1 = V_0;
+		CHECKED_LOCAL_INIT(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticInit,(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_2;
+		L_2 = Rect_op_Equality_mF2A038255CAF5F1E86079B9EE0FC96DE54307C1F_inline(L_0, L_1, NULL);
+		if (L_2)
+		{
+			goto IL_001d;
+		}
+	}
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_3 = __this->___m_Frame;
+		return L_3;
+	}
+
+IL_001d:
+	{
+		Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* L_4;
+		L_4 = AccessibilityNode_get_frameGetter_mF34AC4C142A58E66A2D86C1F9947E99B2948CEFB_inline(__this, NULL);
+		Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* L_5 = L_4;
+		if (L_5)
+		{
+			G_B4_0 = L_5;
+			G_B4_1 = __this;
+			goto IL_002f;
+		}
+		G_B3_0 = L_5;
+		G_B3_1 = __this;
+	}
+	{
+		CHECKED_LOCAL_INIT(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticInit,(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_6;
+		L_6 = Rect_get_zero_m5341D8B63DEF1F4C308A685EEC8CFEA12A396C8D_inline(NULL);
+		G_B5_0 = L_6;
+		G_B5_1 = G_B3_1;
+		goto IL_0034;
+	}
+
+IL_002f:
+	{
+		NullCheck(G_B4_0);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_7;
+		L_7 = Func_1_Invoke_mB159D2E8978B240577A1C7A203FACF1B0F811011_inline(G_B4_0, NULL);
+		G_B5_0 = L_7;
+		G_B5_1 = G_B4_1;
+	}
+
+IL_0034:
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_8 = G_B5_0;
+		V_0 = L_8;
+		NullCheck(G_B5_1);
+		G_B5_1->___m_Frame = L_8;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_9 = V_0;
+		return L_9;
+	}
+}
+// Method Definition Index: 63939
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_frame_m3A1CFA5A12F99EE52B78CCECE7E4E5B8A1CCCF1B (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:471>
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_0 = ___0_value;
+		__this->___m_Frame = L_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:473>
+		bool L_1;
+		L_1 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_1)
+		{
+			goto IL_001b;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:475>
+		int32_t L_2;
+		L_2 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_3 = ___0_value;
+		AccessibilityNodeManager_SetFrame_mE47923B10A1592690CEF29D975C2C22654AA6E0A(L_2, L_3, NULL);
+	}
+
+IL_001b:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:477>
+		return;
+	}
+}
+// Method Definition Index: 63940
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* AccessibilityNode_get_frameGetter_mF34AC4C142A58E66A2D86C1F9947E99B2948CEFB (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:503>
+		Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* L_0 = __this->___m_FrameGetter;
+		return L_0;
+	}
+}
+// Method Definition Index: 63941
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_frameGetter_m26A1A117C875ACE8AED87B373FDE8FC33478A6D5 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:508>
+		Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* L_0 = ___0_value;
+		__this->___m_FrameGetter = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_FrameGetter), (void*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:510>
+		bool L_1;
+		L_1 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_1)
+		{
+			goto IL_0020;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:512>
+		int32_t L_2;
+		L_2 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_3;
+		L_3 = AccessibilityNode_get_frame_m20553D15C2ACFD776F44C9BDA3EE0FDB5CBB1C59(__this, NULL);
+		AccessibilityNodeManager_SetFrame_mE47923B10A1592690CEF29D975C2C22654AA6E0A(L_2, L_3, NULL);
+	}
+
+IL_0020:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:514>
+		return;
+	}
+}
+// Method Definition Index: 63942
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:523>
+		int32_t L_0 = __this->___U3CidU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63943
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_id_mC6FC0B4682948931F82B775177532DB1B5A71C5B (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, int32_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:523>
+		int32_t L_0 = ___0_value;
+		__this->___U3CidU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63944
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint8_t AccessibilityNode_get_role_mA3324691B787FB85DD4837CCB8BF6DEC471D806F (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:562>
+		uint8_t L_0 = __this->___m_Role;
+		return L_0;
+	}
+}
+// Method Definition Index: 63945
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_role_m324A9B7C536F06C0FD6F0AB78605CFC0FE2CA00D (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:565>
+		uint8_t L_0 = __this->___m_Role;
+		uint8_t L_1 = ___0_value;
+		if ((!(((uint32_t)L_0) == ((uint32_t)L_1))))
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:567>
+		return;
+	}
+
+IL_000a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:570>
+		uint8_t L_2 = ___0_value;
+		__this->___m_Role = L_2;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:572>
+		bool L_3;
+		L_3 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_3)
+		{
+			goto IL_0025;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:574>
+		int32_t L_4;
+		L_4 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		uint8_t L_5 = ___0_value;
+		AccessibilityNodeManager_SetRole_m0C3CCA8A3679DCEAF08ED8F8ABB7A571138DDA35(L_4, L_5, NULL);
+	}
+
+IL_0025:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:576>
+		return;
+	}
+}
+// Method Definition Index: 63946
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint8_t AccessibilityNode_get_state_mB27D6E233B11A28AAEDD615D8D33A55BCF1A768F (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:607>
+		uint8_t L_0 = __this->___m_State;
+		return L_0;
+	}
+}
+// Method Definition Index: 63947
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_state_mCE6701A952D7D0B20736E09FCB373AD2AAFBE780 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:610>
+		uint8_t L_0 = __this->___m_State;
+		uint8_t L_1 = ___0_value;
+		if ((!(((uint32_t)L_0) == ((uint32_t)L_1))))
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:612>
+		return;
+	}
+
+IL_000a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:615>
+		uint8_t L_2 = ___0_value;
+		__this->___m_State = L_2;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:617>
+		bool L_3;
+		L_3 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_3)
+		{
+			goto IL_0025;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:619>
+		int32_t L_4;
+		L_4 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		uint8_t L_5 = ___0_value;
+		AccessibilityNodeManager_SetState_m85F57B79FD50670468DD3CD163F9DE40E44ADDF7(L_4, L_5, NULL);
+	}
+
+IL_0025:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:621>
+		return;
+	}
+}
+// Method Definition Index: 63948
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_get_isActive_mC25CBD54BA64A903D2876F7E14892FA7E88C272D (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:642>
+		bool L_0 = __this->___m_IsActive;
+		return L_0;
+	}
+}
+// Method Definition Index: 63949
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_set_isActive_m6F661661585CF2720781DC116F9CB8ABE898E91A (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:645>
+		bool L_0 = __this->___m_IsActive;
+		bool L_1 = ___0_value;
+		if ((!(((uint32_t)L_0) == ((uint32_t)L_1))))
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:647>
+		return;
+	}
+
+IL_000a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:650>
+		bool L_2 = ___0_value;
+		__this->___m_IsActive = L_2;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:652>
+		bool L_3;
+		L_3 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_3)
+		{
+			goto IL_0025;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:654>
+		int32_t L_4;
+		L_4 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		bool L_5 = ___0_value;
+		AccessibilityNodeManager_SetIsActive_mBF658E933C9D4900DCC56CDCACFB994B30CB37CF(L_4, L_5, NULL);
+	}
+
+IL_0025:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:656>
+		return;
+	}
+}
+// Method Definition Index: 63950
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_get_allowsDirectInteraction_mA4018A0411797DC5E7DCDD7EF38F8F353BAE9AD1 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:701>
+		bool L_0 = __this->___m_AllowsDirectInteraction;
+		return L_0;
+	}
+}
+// Method Definition Index: 63951
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode__ctor_m93029EA494070BE3A34D60598195C7FF030EDC60 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, int32_t ___0_nodeId, AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* ___1_hierarchy, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_1;
+	memset((&V_1), 0, sizeof(V_1));
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:217>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_0 = (List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53*)il2cpp_codegen_object_new(List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53_il2cpp_TypeInfo_var);
+		List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE(L_0, List_1__ctor_mD34564B7E5D965BC2D36E7D11B6BC110804969FE_RuntimeMethod_var);
+		__this->___childList = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___childList), (void*)L_0);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:624>
+		__this->___m_IsActive = (bool)1;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:718>
+		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2((RuntimeObject*)__this, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:720>
+		int32_t L_1 = ___0_nodeId;
+		AccessibilityNode_set_id_mC6FC0B4682948931F82B775177532DB1B5A71C5B_inline(__this, L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:721>
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_2 = ___1_hierarchy;
+		__this->___m_Hierarchy = L_2;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_Hierarchy), (void*)L_2);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:723>
+		bool L_3;
+		L_3 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (L_3)
+		{
+			goto IL_002f;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:725>
+		return;
+	}
+
+IL_002f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:728>
+		AccessibilityNodeData__ctor_m53E494CD6046C06089BF891F0B58B60AEEAA57D8((&V_1), NULL);
+		int32_t L_4 = ___0_nodeId;
+		AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1_inline((&V_1), L_4, NULL);
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_5 = V_1;
+		V_0 = L_5;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:733>
+		AccessibilityNode_CreateNativeNodeWithData_mA6533DA65D858C259935FEFA43F0E81E69425F5F(__this, (&V_0), NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:734>
+		return;
+	}
+}
+// Method Definition Index: 63952
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_CreateNativeNodeWithData_mA6533DA65D858C259935FEFA43F0E81E69425F5F (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___0_nodeData, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:739>
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		bool L_0;
+		L_0 = AccessibilityManager_get_isSupportedPlatform_m4DC359E2182A34E264B3F4BE4F4268E84EB19B25(NULL);
+		if (L_0)
+		{
+			goto IL_0008;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:741>
+		return;
+	}
+
+IL_0008:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:744>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_1 = ___0_nodeData;
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_2 = (*(AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115*)L_1);
+		bool L_3;
+		L_3 = AccessibilityNodeManager_CreateNativeNodeWithData_m47FB2C0F8ADBC25609F2969723C63C897C8FA53E(L_2, NULL);
+		if (L_3)
+		{
+			goto IL_003a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:746>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_4 = ___0_nodeData;
+		int32_t L_5;
+		L_5 = AccessibilityNodeData_get_nodeId_mD8E0E7E0771AF2CD014B92E37D5CE2BA8F758E29_inline(L_4, NULL);
+		int32_t L_6 = L_5;
+		RuntimeObject* L_7 = Box(Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, &L_6);
+		String_t* L_8;
+		L_8 = String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteralCEF8D8F083F7AE8174BBE567A70F891437246062)), L_7, NULL);
+		String_t* L_9;
+		L_9 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteralA994CA4255380CB394C355A97037688782170E70)), L_8, NULL);
+		InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB* L_10 = (InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB_il2cpp_TypeInfo_var)));
+		InvalidOperationException__ctor_mE4CB6F4712AB6D99A2358FBAE2E052B3EE976162(L_10, L_9, NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_10, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&AccessibilityNode_CreateNativeNodeWithData_mA6533DA65D858C259935FEFA43F0E81E69425F5F_RuntimeMethod_var)));
+	}
+
+IL_003a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:749>
+		return;
+	}
+}
+// Method Definition Index: 63953
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_GetNodeData_m6C7765891167AB6E820D68F4AF89F891F03ACE2C (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* ___0_nodeData, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* V_0 = NULL;
+	int32_t V_1 = 0;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B5_0 = NULL;
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* G_B5_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_0 = NULL;
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* G_B4_1 = NULL;
+	int32_t G_B6_0 = 0;
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* G_B6_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:753>
+		RuntimeObject* L_0;
+		L_0 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(__this, NULL);
+		NullCheck(L_0);
+		int32_t L_1;
+		L_1 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_0);
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_2 = (Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)(Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C*)SZArrayNew(Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C_il2cpp_TypeInfo_var, (uint32_t)L_1);
+		V_0 = L_2;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:755>
+		V_1 = 0;
+		goto IL_002d;
+	}
+
+IL_0015:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:757>
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_3 = V_0;
+		int32_t L_4 = V_1;
+		RuntimeObject* L_5;
+		L_5 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(__this, NULL);
+		int32_t L_6 = V_1;
+		NullCheck(L_5);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_7;
+		L_7 = InterfaceFuncInvoker1< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A*, int32_t >::Invoke(0, IReadOnlyList_1_t896EB1DF11C6FDF712D28D943395D5109AD18794_il2cpp_TypeInfo_var, L_5, L_6);
+		NullCheck(L_7);
+		int32_t L_8;
+		L_8 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_7, NULL);
+		NullCheck(L_3);
+		(L_3)->SetAt(static_cast<il2cpp_array_size_t>(L_4), (int32_t)L_8);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:755>
+		int32_t L_9 = V_1;
+		V_1 = ((int32_t)il2cpp_codegen_add(L_9, 1));
+	}
+
+IL_002d:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:755>
+		int32_t L_10 = V_1;
+		RuntimeObject* L_11;
+		L_11 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(__this, NULL);
+		NullCheck(L_11);
+		int32_t L_12;
+		L_12 = InterfaceFuncInvoker0< int32_t >::Invoke(0, IReadOnlyCollection_1_tF74980B7BD52E33E1C3EABE7D0FBB5C3F60A7DC0_il2cpp_TypeInfo_var, L_11);
+		if ((((int32_t)L_10) < ((int32_t)L_12)))
+		{
+			goto IL_0015;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:760>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_13 = ___0_nodeData;
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_14 = V_0;
+		AccessibilityNodeData_set_childIds_m8C2EBFEC9C66F77099AB7A4344C82445D436E036_inline(L_13, L_14, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:762>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_15 = ___0_nodeData;
+		String_t* L_16;
+		L_16 = AccessibilityNode_get_label_m80F6E9460938846F7849B4C9D493C60FC88281B2_inline(__this, NULL);
+		AccessibilityNodeData_set_label_mE1C2F563B22C49F0D6D5F4C6CB504D0D0ED89714_inline(L_15, L_16, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:763>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_17 = ___0_nodeData;
+		String_t* L_18;
+		L_18 = AccessibilityNode_get_value_m3A4869063576AD5BE456D9FD79AB8B89B6B9E657_inline(__this, NULL);
+		AccessibilityNodeData_set_value_mE50F323A25771EDC248C28C56677EB3C1F166B2F_inline(L_17, L_18, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:764>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_19 = ___0_nodeData;
+		String_t* L_20;
+		L_20 = AccessibilityNode_get_hint_m147DAEAD18359CB6D226A60299634F7A2D0D056A_inline(__this, NULL);
+		AccessibilityNodeData_set_hint_m06DFA8DE490A72C91BDD9A2CE5C8160E02FF617C_inline(L_19, L_20, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:766>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_21 = ___0_nodeData;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_22;
+		L_22 = AccessibilityNode_get_frame_m20553D15C2ACFD776F44C9BDA3EE0FDB5CBB1C59(__this, NULL);
+		AccessibilityNodeData_set_frame_m6FF1A016E9D607D767C76F3BD3182824EFB4CF78_inline(L_21, L_22, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:768>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_23 = ___0_nodeData;
+		int32_t L_24;
+		L_24 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1_inline(L_23, L_24, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:769>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_25 = ___0_nodeData;
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_26;
+		L_26 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(__this, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_27 = L_26;
+		if (L_27)
+		{
+			G_B5_0 = L_27;
+			G_B5_1 = L_25;
+			goto IL_008c;
+		}
+		G_B4_0 = L_27;
+		G_B4_1 = L_25;
+	}
+	{
+		G_B6_0 = (-1);
+		G_B6_1 = G_B4_1;
+		goto IL_0091;
+	}
+
+IL_008c:
+	{
+		NullCheck(G_B5_0);
+		int32_t L_28;
+		L_28 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(G_B5_0, NULL);
+		G_B6_0 = L_28;
+		G_B6_1 = G_B5_1;
+	}
+
+IL_0091:
+	{
+		AccessibilityNodeData_set_parentId_mCD60B5E43B15577CE8DFBDE445F2F154FE5858A3_inline(G_B6_1, G_B6_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:771>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_29 = ___0_nodeData;
+		uint8_t L_30;
+		L_30 = AccessibilityNode_get_role_mA3324691B787FB85DD4837CCB8BF6DEC471D806F_inline(__this, NULL);
+		AccessibilityNodeData_set_role_m3DCC606228DB09F8B56B4B89E99D8DE4A24648C3_inline(L_29, L_30, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:772>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_31 = ___0_nodeData;
+		uint8_t L_32;
+		L_32 = AccessibilityNode_get_state_mB27D6E233B11A28AAEDD615D8D33A55BCF1A768F_inline(__this, NULL);
+		AccessibilityNodeData_set_state_m6C38957BE9C08063A104D6EEFACC0206581F29D1_inline(L_31, L_32, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:774>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_33 = ___0_nodeData;
+		bool L_34;
+		L_34 = AccessibilityNode_get_isActive_mC25CBD54BA64A903D2876F7E14892FA7E88C272D_inline(__this, NULL);
+		AccessibilityNodeData_set_isActive_mE75907C1ADFCF6526A00AB5B3C9601C0C69698AD_inline(L_33, L_34, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:775>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_35 = ___0_nodeData;
+		bool L_36;
+		L_36 = AccessibilityNode_get_allowsDirectInteraction_mA4018A0411797DC5E7DCDD7EF38F8F353BAE9AD1_inline(__this, NULL);
+		AccessibilityNodeData_set_allowsDirectInteraction_m62C76A306BD2E6D07BFE16BAF71F80B12A8E70F2_inline(L_35, L_36, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:777>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_37 = ___0_nodeData;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_38 = __this->___invoked;
+		AccessibilityNodeData_set_implementsInvoked_m8720CC94405189346F209D963414FDE9BBFD33E7_inline(L_37, (bool)((!(((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_38) <= ((RuntimeObject*)(RuntimeObject*)NULL)))? 1 : 0), NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:778>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_39 = ___0_nodeData;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_40 = __this->___scrolled;
+		AccessibilityNodeData_set_implementsScrolled_mBBBEABF249F6D8DE3B6F813F7A949447132CE75D_inline(L_39, (bool)((!(((RuntimeObject*)(Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)L_40) <= ((RuntimeObject*)(RuntimeObject*)NULL)))? 1 : 0), NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:779>
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* L_41 = ___0_nodeData;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_42 = __this->___dismissed;
+		AccessibilityNodeData_set_implementsDismissed_m9737F36ADF034BB82CFC756370949F79724542CD_inline(L_41, (bool)((!(((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_42) <= ((RuntimeObject*)(RuntimeObject*)NULL)))? 1 : 0), NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:780>
+		return;
+	}
+}
+// Method Definition Index: 63954
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_AllocateNative_m1371C219C80F72A3AB16A166B37549F5DD95D69B (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 V_1;
+	memset((&V_1), 0, sizeof(V_1));
+	RuntimeObject* V_2 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B4_0 = NULL;
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* G_B4_1 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B3_0 = NULL;
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* G_B3_1 = NULL;
+	int32_t G_B5_0 = 0;
+	AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* G_B5_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:784>
+		bool L_0;
+		L_0 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (L_0)
+		{
+			goto IL_0009;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:786>
+		return;
+	}
+
+IL_0009:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:789>
+		AccessibilityNodeData__ctor_m53E494CD6046C06089BF891F0B58B60AEEAA57D8((&V_1), NULL);
+		String_t* L_1;
+		L_1 = AccessibilityNode_get_label_m80F6E9460938846F7849B4C9D493C60FC88281B2_inline(__this, NULL);
+		AccessibilityNodeData_set_label_mE1C2F563B22C49F0D6D5F4C6CB504D0D0ED89714_inline((&V_1), L_1, NULL);
+		String_t* L_2;
+		L_2 = AccessibilityNode_get_value_m3A4869063576AD5BE456D9FD79AB8B89B6B9E657_inline(__this, NULL);
+		AccessibilityNodeData_set_value_mE50F323A25771EDC248C28C56677EB3C1F166B2F_inline((&V_1), L_2, NULL);
+		String_t* L_3;
+		L_3 = AccessibilityNode_get_hint_m147DAEAD18359CB6D226A60299634F7A2D0D056A_inline(__this, NULL);
+		AccessibilityNodeData_set_hint_m06DFA8DE490A72C91BDD9A2CE5C8160E02FF617C_inline((&V_1), L_3, NULL);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_4;
+		L_4 = AccessibilityNode_get_frame_m20553D15C2ACFD776F44C9BDA3EE0FDB5CBB1C59(__this, NULL);
+		AccessibilityNodeData_set_frame_m6FF1A016E9D607D767C76F3BD3182824EFB4CF78_inline((&V_1), L_4, NULL);
+		int32_t L_5;
+		L_5 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1_inline((&V_1), L_5, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_6;
+		L_6 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(__this, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_7 = L_6;
+		if (L_7)
+		{
+			G_B4_0 = L_7;
+			G_B4_1 = (&V_1);
+			goto IL_0060;
+		}
+		G_B3_0 = L_7;
+		G_B3_1 = (&V_1);
+	}
+	{
+		G_B5_0 = (-1);
+		G_B5_1 = G_B3_1;
+		goto IL_0065;
+	}
+
+IL_0060:
+	{
+		NullCheck(G_B4_0);
+		int32_t L_8;
+		L_8 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(G_B4_0, NULL);
+		G_B5_0 = L_8;
+		G_B5_1 = G_B4_1;
+	}
+
+IL_0065:
+	{
+		AccessibilityNodeData_set_parentId_mCD60B5E43B15577CE8DFBDE445F2F154FE5858A3_inline(G_B5_1, G_B5_0, NULL);
+		uint8_t L_9;
+		L_9 = AccessibilityNode_get_role_mA3324691B787FB85DD4837CCB8BF6DEC471D806F_inline(__this, NULL);
+		AccessibilityNodeData_set_role_m3DCC606228DB09F8B56B4B89E99D8DE4A24648C3_inline((&V_1), L_9, NULL);
+		uint8_t L_10;
+		L_10 = AccessibilityNode_get_state_mB27D6E233B11A28AAEDD615D8D33A55BCF1A768F_inline(__this, NULL);
+		AccessibilityNodeData_set_state_m6C38957BE9C08063A104D6EEFACC0206581F29D1_inline((&V_1), L_10, NULL);
+		bool L_11;
+		L_11 = AccessibilityNode_get_isActive_mC25CBD54BA64A903D2876F7E14892FA7E88C272D_inline(__this, NULL);
+		AccessibilityNodeData_set_isActive_mE75907C1ADFCF6526A00AB5B3C9601C0C69698AD_inline((&V_1), L_11, NULL);
+		bool L_12;
+		L_12 = AccessibilityNode_get_allowsDirectInteraction_mA4018A0411797DC5E7DCDD7EF38F8F353BAE9AD1_inline(__this, NULL);
+		AccessibilityNodeData_set_allowsDirectInteraction_m62C76A306BD2E6D07BFE16BAF71F80B12A8E70F2_inline((&V_1), L_12, NULL);
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_13 = __this->___invoked;
+		AccessibilityNodeData_set_implementsInvoked_m8720CC94405189346F209D963414FDE9BBFD33E7_inline((&V_1), (bool)((!(((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_13) <= ((RuntimeObject*)(RuntimeObject*)NULL)))? 1 : 0), NULL);
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_14 = __this->___scrolled;
+		AccessibilityNodeData_set_implementsScrolled_mBBBEABF249F6D8DE3B6F813F7A949447132CE75D_inline((&V_1), (bool)((!(((RuntimeObject*)(Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075*)L_14) <= ((RuntimeObject*)(RuntimeObject*)NULL)))? 1 : 0), NULL);
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_15 = __this->___dismissed;
+		AccessibilityNodeData_set_implementsDismissed_m9737F36ADF034BB82CFC756370949F79724542CD_inline((&V_1), (bool)((!(((RuntimeObject*)(Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457*)L_15) <= ((RuntimeObject*)(RuntimeObject*)NULL)))? 1 : 0), NULL);
+		AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115 L_16 = V_1;
+		V_0 = L_16;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:811>
+		AccessibilityNode_CreateNativeNodeWithData_mA6533DA65D858C259935FEFA43F0E81E69425F5F(__this, (&V_0), NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:813>
+		RuntimeObject* L_17;
+		L_17 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(__this, NULL);
+		NullCheck(L_17);
+		RuntimeObject* L_18;
+		L_18 = InterfaceFuncInvoker0< RuntimeObject* >::Invoke(0, IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var, L_17);
+		V_2 = L_18;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_00fb:
+			{
+				{
+					RuntimeObject* L_19 = V_2;
+					if (!L_19)
+					{
+						goto IL_0104;
+					}
+				}
+				{
+					RuntimeObject* L_20 = V_2;
+					NullCheck(L_20);
+					InterfaceActionInvoker0::Invoke(0, IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var, L_20);
+				}
+
+IL_0104:
+				{
+					return;
+				}
+			}
+		});
+		try
+		{
+			{
+				goto IL_00f1_1;
+			}
+
+IL_00e6_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:813>
+				RuntimeObject* L_21 = V_2;
+				NullCheck(L_21);
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_22;
+				L_22 = InterfaceFuncInvoker0< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(0, IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var, L_21);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:815>
+				NullCheck(L_22);
+				AccessibilityNode_AllocateNative_m1371C219C80F72A3AB16A166B37549F5DD95D69B(L_22, NULL);
+			}
+
+IL_00f1_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:813>
+				RuntimeObject* L_23 = V_2;
+				NullCheck(L_23);
+				bool L_24;
+				L_24 = InterfaceFuncInvoker0< bool >::Invoke(0, IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var, L_23);
+				if (L_24)
+				{
+					goto IL_00e6_1;
+				}
+			}
+			{
+				goto IL_0105;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0105:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:817>
+		return;
+	}
+}
+// Method Definition Index: 63955
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_FreeNative_m5AA2FF6DAD9ACB892651A2E5D7ECCBA4FBC09C5E (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_freeChildren, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	RuntimeObject* V_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:821>
+		bool L_0 = ___0_freeChildren;
+		if (!L_0)
+		{
+			goto IL_0031;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:823>
+		RuntimeObject* L_1;
+		L_1 = AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline(__this, NULL);
+		NullCheck(L_1);
+		RuntimeObject* L_2;
+		L_2 = InterfaceFuncInvoker0< RuntimeObject* >::Invoke(0, IEnumerable_1_t515A3FE8AC325BB2B2392FE7B199B7A5FF2F5CED_il2cpp_TypeInfo_var, L_1);
+		V_0 = L_2;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0027:
+			{
+				{
+					RuntimeObject* L_3 = V_0;
+					if (!L_3)
+					{
+						goto IL_0030;
+					}
+				}
+				{
+					RuntimeObject* L_4 = V_0;
+					NullCheck(L_4);
+					InterfaceActionInvoker0::Invoke(0, IDisposable_t030E0496B4E0E4E4F086825007979AF51F7248C5_il2cpp_TypeInfo_var, L_4);
+				}
+
+IL_0030:
+				{
+					return;
+				}
+			}
+		});
+		try
+		{
+			{
+				goto IL_001d_1;
+			}
+
+IL_0011_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:823>
+				RuntimeObject* L_5 = V_0;
+				NullCheck(L_5);
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_6;
+				L_6 = InterfaceFuncInvoker0< AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* >::Invoke(0, IEnumerator_1_t55259DF17BC3DD8BD20C97403D960EB2B5D7121C_il2cpp_TypeInfo_var, L_5);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:825>
+				NullCheck(L_6);
+				AccessibilityNode_FreeNative_m5AA2FF6DAD9ACB892651A2E5D7ECCBA4FBC09C5E(L_6, (bool)1, NULL);
+			}
+
+IL_001d_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:823>
+				RuntimeObject* L_7 = V_0;
+				NullCheck(L_7);
+				bool L_8;
+				L_8 = InterfaceFuncInvoker0< bool >::Invoke(0, IEnumerator_t7B609C2FFA6EB5167D9C62A0C32A21DE2F666DAA_il2cpp_TypeInfo_var, L_7);
+				if (L_8)
+				{
+					goto IL_0011_1;
+				}
+			}
+			{
+				goto IL_0031;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_0031:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:829>
+		bool L_9;
+		L_9 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_9)
+		{
+			goto IL_0044;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:831>
+		int32_t L_10;
+		L_10 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		AccessibilityNodeManager_DestroyNativeNode_mCB0579B1D0D484FC4C1893A9E89BA4196F99F70E(L_10, NULL);
+	}
+
+IL_0044:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:833>
+		return;
+	}
+}
+// Method Definition Index: 63956
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_Destroy_m54D5AB2D3C8554C7A46EB17EEECBA2A988FAFF32 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_destroyChildren, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m9F40E1835847D643D5EE5E5C9EF4615E4AA5042B_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708_RuntimeMethod_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	int32_t V_0 = 0;
+	Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F V_1;
+	memset((&V_1), 0, sizeof(V_1));
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* V_2 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B2_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B1_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B12_0 = NULL;
+	AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* G_B11_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:838>
+		bool L_0 = ___0_destroyChildren;
+		AccessibilityNode_FreeNative_m5AA2FF6DAD9ACB892651A2E5D7ECCBA4FBC09C5E(__this, L_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:840>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_1;
+		L_1 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(__this, NULL);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = L_1;
+		if (L_2)
+		{
+			G_B2_0 = L_2;
+			goto IL_0013;
+		}
+		G_B1_0 = L_2;
+	}
+	{
+		goto IL_001f;
+	}
+
+IL_0013:
+	{
+		NullCheck(G_B2_0);
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_3 = G_B2_0->___childList;
+		NullCheck(L_3);
+		bool L_4;
+		L_4 = List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708(L_3, __this, List_1_Remove_mDBE5B75470DCD58107B0BDD7666BA24588ECA708_RuntimeMethod_var);
+	}
+
+IL_001f:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:843>
+		bool L_5 = ___0_destroyChildren;
+		if (!L_5)
+		{
+			goto IL_004e;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:845>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_6 = __this->___childList;
+		NullCheck(L_6);
+		int32_t L_7;
+		L_7 = List_1_get_Count_mC7892BF561DF2D70FECAA89AAC2EBF945FB23519_inline(L_6, NULL);
+		V_0 = ((int32_t)il2cpp_codegen_subtract(L_7, 1));
+		goto IL_0048;
+	}
+
+IL_0032:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:847>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_8 = __this->___childList;
+		int32_t L_9 = V_0;
+		NullCheck(L_8);
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_10;
+		L_10 = List_1_get_Item_m5EA27E87D7DFA62DC75B612A6793C777A0CBC984(L_8, L_9, NULL);
+		NullCheck(L_10);
+		AccessibilityNode_Destroy_m54D5AB2D3C8554C7A46EB17EEECBA2A988FAFF32(L_10, (bool)1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:845>
+		int32_t L_11 = V_0;
+		V_0 = ((int32_t)il2cpp_codegen_subtract(L_11, 1));
+	}
+
+IL_0048:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:845>
+		int32_t L_12 = V_0;
+		if ((((int32_t)L_12) >= ((int32_t)0)))
+		{
+			goto IL_0032;
+		}
+	}
+	{
+		goto IL_00a1;
+	}
+
+IL_004e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:852>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_13 = __this->___childList;
+		NullCheck(L_13);
+		Enumerator_t6E2CA672A68D335A260B7B18C890271A98923E9F L_14;
+		L_14 = List_1_GetEnumerator_m3E320BF6EF20F80BB468E899EAD811296875BD2B(L_13, NULL);
+		V_1 = L_14;
+	}
+	{
+		auto __finallyBlock = il2cpp::utils::Finally([&]
+		{
+
+FINALLY_0093:
+			{
+				Enumerator_Dispose_mA0CAC0931F7997449B2A845BCC80BFF6201931D7((&V_1), NULL);
+				return;
+			}
+		});
+		try
+		{
+			{
+				goto IL_0088_1;
+			}
+
+IL_005c_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:852>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_15;
+				L_15 = Enumerator_get_Current_mA221CF61A78EDEF724FBF689237EAF6255FAB0D1_inline((&V_1), NULL);
+				V_2 = L_15;
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:858>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_16 = V_2;
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_17;
+				L_17 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(__this, NULL);
+				NullCheck(L_16);
+				AccessibilityNode_SetParent_m2C3D47E83B9146A1D404A9917030BFB5595B23F1(L_16, L_17, (-1), NULL);
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:859>
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_18;
+				L_18 = AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline(__this, NULL);
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_19 = L_18;
+				if (L_19)
+				{
+					G_B12_0 = L_19;
+					goto IL_007d_1;
+				}
+				G_B11_0 = L_19;
+			}
+			{
+				goto IL_0088_1;
+			}
+
+IL_007d_1:
+			{
+				NullCheck(G_B12_0);
+				List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_20 = G_B12_0->___childList;
+				AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_21 = V_2;
+				NullCheck(L_20);
+				List_1_Add_m9F40E1835847D643D5EE5E5C9EF4615E4AA5042B_inline(L_20, L_21, List_1_Add_m9F40E1835847D643D5EE5E5C9EF4615E4AA5042B_RuntimeMethod_var);
+			}
+
+IL_0088_1:
+			{
+				//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:852>
+				bool L_22;
+				L_22 = Enumerator_MoveNext_m8F631C235E82B173EBC9A21DA4F36945BBCFBBE7((&V_1), NULL);
+				if (L_22)
+				{
+					goto IL_005c_1;
+				}
+			}
+			{
+				goto IL_00a1;
+			}
+		}
+		catch(Il2CppNativeThreadAbortException&)
+		{
+			__finallyBlock.SetNativeThreadAbortOccurred();
+		}
+		catch(Il2CppExceptionWrapper& e)
+		{
+			__finallyBlock.StoreException(e.ex);
+		}
+	}
+
+IL_00a1:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:863>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_23 = __this->___childList;
+		NullCheck(L_23);
+		List_1_Clear_mF8DFDFF5E4DD4BBF8CCDF5CAA1C2262A6D393D59_inline(L_23, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:865>
+		__this->___m_Hierarchy = (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_Hierarchy), (void*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:866>
+		return;
+	}
+}
+// Method Definition Index: 63957
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:870>
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_0 = __this->___m_Hierarchy;
+		if (!L_0)
+		{
+			goto IL_0016;
+		}
+	}
+	{
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_1;
+		L_1 = AssistiveSupport_get_activeHierarchy_m6D7A736CDA7CF9F386474EF3FCE76AEAF6429FCE(NULL);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_2 = __this->___m_Hierarchy;
+		return (bool)((((RuntimeObject*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)L_1) == ((RuntimeObject*)(AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5*)L_2))? 1 : 0);
+	}
+
+IL_0016:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63958
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_SetParent_m2C3D47E83B9146A1D404A9917030BFB5595B23F1 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_nodeParent, int32_t ___1_index, const RuntimeMethod* method) 
+{
+	int32_t V_0 = 0;
+	int32_t G_B4_0 = 0;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:875>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_nodeParent;
+		AccessibilityNode_set_parent_mAD4DD6BDED5E8772F57048887C1827865BA8830F_inline(__this, L_0, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:878>
+		bool L_1;
+		L_1 = AccessibilityNode_IsInActiveHierarchy_m81A3BC3EEC7156C54AC4BC4D9238037E3DFE4E2C(__this, NULL);
+		if (!L_1)
+		{
+			goto IL_0029;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:880>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_2 = ___0_nodeParent;
+		if (L_2)
+		{
+			goto IL_0015;
+		}
+	}
+	{
+		G_B4_0 = (-1);
+		goto IL_001b;
+	}
+
+IL_0015:
+	{
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_3 = ___0_nodeParent;
+		NullCheck(L_3);
+		int32_t L_4;
+		L_4 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(L_3, NULL);
+		G_B4_0 = L_4;
+	}
+
+IL_001b:
+	{
+		V_0 = G_B4_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:881>
+		int32_t L_5;
+		L_5 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		int32_t L_6 = V_0;
+		int32_t L_7 = ___1_index;
+		AccessibilityNodeManager_SetParent_mD90BF32E8BBAB201907FC2EA4F12F87E48ED3A55(L_5, L_6, L_7, NULL);
+	}
+
+IL_0029:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:883>
+		return;
+	}
+}
+// Method Definition Index: 63959
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AccessibilityNode_GetHashCode_m63BCAC2408749ED6D0D36B46DC8BAE5A8C021A71 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:891>
+		int32_t L_0;
+		L_0 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		return L_0;
+	}
+}
+// Method Definition Index: 63960
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AccessibilityNode_ToString_mE2D9C3DD6B8711B9008BF1D9EF08F7D369FFAFB2 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralF50F5CAC4482F6E4CF71491FC64AC7F66DAB0906);
+		s_Il2CppMethodInitialized = true;
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:900>
+		int32_t L_0;
+		L_0 = AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline(__this, NULL);
+		int32_t L_1 = L_0;
+		RuntimeObject* L_2 = Box(Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_il2cpp_TypeInfo_var, &L_1);
+		String_t* L_3;
+		L_3 = AccessibilityNode_get_label_m80F6E9460938846F7849B4C9D493C60FC88281B2_inline(__this, NULL);
+		String_t* L_4;
+		L_4 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteralF50F5CAC4482F6E4CF71491FC64AC7F66DAB0906, L_2, (RuntimeObject*)L_3, NULL);
+		return L_4;
+	}
+}
+// Method Definition Index: 63961
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_NotifyFocusChanged_mEA14C3D3534CB0920ECD5AFF32350855BC6FD5E8 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_isNodeFocused, const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit);
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* G_B2_0 = NULL;
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* G_B1_0 = NULL;
+	int32_t G_B3_0 = 0;
+	NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* G_B3_1 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:905>
+		il2cpp_codegen_initobj((&V_0), sizeof(NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A));
+		bool L_0 = ___0_isNodeFocused;
+		if (L_0)
+		{
+			G_B2_0 = (&V_0);
+			goto IL_0010;
+		}
+		G_B1_0 = (&V_0);
+	}
+	{
+		G_B3_0 = 3;
+		G_B3_1 = G_B1_0;
+		goto IL_0011;
+	}
+
+IL_0010:
+	{
+		G_B3_0 = 2;
+		G_B3_1 = G_B2_0;
+	}
+
+IL_0011:
+	{
+		NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE_inline(G_B3_1, G_B3_0, NULL);
+		NotificationContext_set_focusedNode_m1E4D89E6B35C5F0ACFDB733B04C98603DBB5602D_inline((&V_0), __this, NULL);
+		NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A L_1 = V_0;
+		CHECKED_LOCAL_INIT(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_StaticInit,(AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_QueueNotification_m78C7248860B35C51F688B0BE377A54155D6CC9C5(L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:910>
+		return;
+	}
+}
+// Method Definition Index: 63962
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AccessibilityNode_InvokeFocusChanged_m79E2A5C2D663F133B2633467738C18F117E6BE8A (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, bool ___0_isNodeFocused, const RuntimeMethod* method) 
+{
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* G_B2_0 = NULL;
+	Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:914>
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_0 = __this->___focusChanged;
+		Action_2_t5E0D02FD88380D5F5CE4CBCBB796B8841C1C6A22* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000b;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return;
+	}
+
+IL_000b:
+	{
+		bool L_2 = ___0_isNodeFocused;
+		NullCheck(G_B2_0);
+		Action_2_Invoke_m30CDE1DE68599A78DD318994DC64A3BE51FC7081_inline(G_B2_0, __this, L_2, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:915>
+		return;
+	}
+}
+// Method Definition Index: 63963
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeNodeInvoked_m459CEC909DA79CBFEEA137F60F334AA463FBF508 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* G_B2_0 = NULL;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:919>
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_0 = __this->___invoked;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000c;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return (bool)0;
+	}
+
+IL_000c:
+	{
+		NullCheck(G_B2_0);
+		bool L_2;
+		L_2 = Func_1_Invoke_mBB7F37C468451AF57FAF31635C544D6B8C4373B2_inline(G_B2_0, NULL);
+		return L_2;
+	}
+}
+// Method Definition Index: 63964
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeIncremented_m07CDEB499EB9E270A5EAF773DF91453CCF4D0E0A (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:924>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = __this->___incremented;
+		if (L_0)
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:926>
+		return (bool)0;
+	}
+
+IL_000a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:929>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = __this->___incremented;
+		NullCheck(L_1);
+		Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline(L_1, NULL);
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:931>
+		return (bool)1;
+	}
+}
+// Method Definition Index: 63965
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeDecremented_m7033425C8A2EDEDCABFF5B6D92C49B5EB40ADFAE (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* G_B4_0 = NULL;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* G_B3_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:936>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_0 = __this->___decremented;
+		if (L_0)
+		{
+			goto IL_000a;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:938>
+		return (bool)0;
+	}
+
+IL_000a:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:941>
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = __this->___decremented;
+		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_2 = L_1;
+		if (L_2)
+		{
+			G_B4_0 = L_2;
+			goto IL_0016;
+		}
+		G_B3_0 = L_2;
+	}
+	{
+		goto IL_001b;
+	}
+
+IL_0016:
+	{
+		NullCheck(G_B4_0);
+		Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline(G_B4_0, NULL);
+	}
+
+IL_001b:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:943>
+		return (bool)1;
+	}
+}
+// Method Definition Index: 63966
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeScrolled_m0A399DA9A91A6947DE618048D4398B2E0B6F91ED (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, uint8_t ___0_direction, const RuntimeMethod* method) 
+{
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* G_B2_0 = NULL;
+	Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:948>
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_0 = __this->___scrolled;
+		Func_2_t3586BFB69D6C3CA289404E02DF12C9EA55D3C075* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000c;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return (bool)0;
+	}
+
+IL_000c:
+	{
+		uint8_t L_2 = ___0_direction;
+		NullCheck(G_B2_0);
+		bool L_3;
+		L_3 = Func_2_Invoke_mBCD5BF3EDD7C11592D21B5A6457B55EFF9B4A35B_inline(G_B2_0, L_2, NULL);
+		return L_3;
+	}
+}
+// Method Definition Index: 63967
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AccessibilityNode_InvokeDismissed_mDBB249D553944DD2A427121AB9A8ECB673456129 (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* G_B2_0 = NULL;
+	Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* G_B1_0 = NULL;
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:953>
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_0 = __this->___dismissed;
+		Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* L_1 = L_0;
+		if (L_1)
+		{
+			G_B2_0 = L_1;
+			goto IL_000c;
+		}
+		G_B1_0 = L_1;
+	}
+	{
+		return (bool)0;
+	}
+
+IL_000c:
+	{
+		NullCheck(G_B2_0);
+		bool L_2;
+		L_2 = Func_1_Invoke_mBB7F37C468451AF57FAF31635C544D6B8C4373B2_inline(G_B2_0, NULL);
+		return L_2;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+// Method Definition Index: 63231
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool StringMarshaller_TryMarshalEmptyOrNullString_mA7E06E9C8BEF97EC745F7DE392C854F5F5B49999_inline (String_t* ___0_s, ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* ___1_managedSpanWrapper, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Scripting/Scripting/Marshalling/StringMarshalling.cs:13>
+		String_t* L_0 = ___0_s;
+		if (L_0)
+		{
+			goto IL_000c;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Scripting/Scripting/Marshalling/StringMarshalling.cs:15>
+		ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* L_1 = ___1_managedSpanWrapper;
+		il2cpp_codegen_initobj(L_1, sizeof(ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455));
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Scripting/Scripting/Marshalling/StringMarshalling.cs:16>
+		return (bool)1;
+	}
+
+IL_000c:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Scripting/Scripting/Marshalling/StringMarshalling.cs:18>
+		String_t* L_2 = ___0_s;
+		NullCheck(L_2);
+		int32_t L_3;
+		L_3 = String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_2, NULL);
+		if (L_3)
+		{
+			goto IL_002e;
+		}
+	}
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Scripting/Scripting/Marshalling/StringMarshalling.cs:21>
+		ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455* L_4 = ___1_managedSpanWrapper;
+		int64_t L_5 = (il2cpp_codegen_conv<int64_t,int32_t,int32_t,false,false>(1,NULL));
+		uintptr_t L_6;
+		L_6 = UIntPtr_op_Explicit_mF1E7911DD5AC13B5E59EE8C7903469D12A3861E8(L_5, NULL);
+		void* L_7;
+		L_7 = UIntPtr_op_Explicit_m42C3EA82465934F505B4274A7CE320550A48B7B9(L_6, NULL);
+		ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455 L_8;
+		memset((&L_8), 0, sizeof(L_8));
+		ManagedSpanWrapper__ctor_m64EF660BE4BF42BC17706387C68D2BCE779802EF((&L_8), L_7, 0, NULL);
+		*(ManagedSpanWrapper_tE5AE0420F9CEEE99A6586A5D9E7E73C92BC01455*)L_4 = L_8;
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Scripting/Scripting/Marshalling/StringMarshalling.cs:22>
+		return (bool)1;
+	}
+
+IL_002e:
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Scripting/Scripting/Marshalling/StringMarshalling.cs:24>
+		return (bool)0;
+	}
+}
+// Method Definition Index: 14592
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 MemoryExtensions_AsSpan_m0EB07912D71097A8B05F586158966837F5C3DB38_inline (String_t* ___0_text, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 V_0;
+	memset((&V_0), 0, sizeof(V_0));
+	{
+		String_t* L_0 = ___0_text;
+		if (L_0)
+		{
+			goto IL_000d;
+		}
+	}
+	{
+		il2cpp_codegen_initobj((&V_0), sizeof(ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1));
+		ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 L_1 = V_0;
+		return L_1;
+	}
+
+IL_000d:
+	{
+		String_t* L_2 = ___0_text;
+		NullCheck(L_2);
+		Il2CppChar* L_3;
+		L_3 = String_GetRawStringData_m87BC50B7B314C055E27A28032D1003D42FDE411D(L_2, NULL);
+		String_t* L_4 = ___0_text;
+		NullCheck(L_4);
+		int32_t L_5;
+		L_5 = String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_4, NULL);
+		ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1 L_6;
+		memset((&L_6), 0, sizeof(L_6));
+		ReadOnlySpan_1__ctor_m0152E50B40750679B83FF9F30CA539FFBB98EEE8_inline((&L_6), L_3, L_5, NULL);
+		return L_6;
+	}
+}
+// Method Definition Index: 63768
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* AccessibilityManager_get_instance_mB5132D4B1336AF5E0A73BD958088E9E449AAB63B_inline (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:118>
+		CHECKED_LOCAL_INIT(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticInit,(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityManager_t71794D0AED3CEA45E40BDFD6D8EFB62A5B4E91C8* L_0 = ((Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_StaticFields*)il2cpp_codegen_static_fields_for(Nested_tFA54A1F83BA94B9D329654B44E0EC02876C0F032_il2cpp_TypeInfo_var))->___s_Instance;
+		return L_0;
+	}
+}
+// Method Definition Index: 63812
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t NotificationContext_get_notification_m2A2FA41995A0BD094609638A31DD54477795B268_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:110>
+		uint8_t L_0 = __this->___U3CnotificationU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63810
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool NotificationContext_get_isScreenReaderEnabled_mCA89CB7D5277069EA548AB04D450D1A3FA43251C_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:105>
+		bool L_0 = __this->___U3CisScreenReaderEnabledU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63802
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* NotificationContext_get_focusedNode_mF9BD07AF6E1342F91F7238AEC886D6D1BB1F72F9_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:73>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = __this->___U3CfocusedNodeU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63804
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float NotificationContext_get_fontScale_mF7F3CCC0FA60799DA2F89923A247B6AB0CB82CEC_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:81>
+		float L_0 = __this->___U3CfontScaleU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63806
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool NotificationContext_get_isBoldTextEnabled_mFC0C3B09FC0FE5BF822D07DFC0961402F5084E11_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:89>
+		bool L_0 = __this->___U3CisBoldTextEnabledU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63808
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool NotificationContext_get_isClosedCaptioningEnabled_mDEE8525771D32877ECF4A722E21C7A8EEF4477F2_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:97>
+		bool L_0 = __this->___U3CisClosedCaptioningEnabledU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63942
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t AccessibilityNode_get_id_m81143255DEA24BD056EA778DCCDBC2E83B7A10F7_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:523>
+		int32_t L_0 = __this->___U3CidU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63930
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityNode_get_children_m7FCBD67BD34DB1D2B3083A0C0112AA26C5A1BACF_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:229>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_0 = __this->___childList;
+		return (RuntimeObject*)L_0;
+	}
+}
+// Method Definition Index: 63931
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* AccessibilityNode_get_parent_m8C4EC21867FE72694688B45EAEE16051B2007E11_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:243>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = __this->___U3CparentU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63813
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_notification_m6DE374C3DAF67B27217309FC853E0365A55AD9CE_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:110>
+		uint8_t L_0 = ___0_value;
+		__this->___U3CnotificationU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63811
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_isScreenReaderEnabled_m3EE5C6A100E4C21E0B1E160A379BE5CF493E8174_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:105>
+		bool L_0 = ___0_value;
+		__this->___U3CisScreenReaderEnabledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63826
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_nodeId_mDA763B124B26AE45965D51B437FCC8BCF21EA2A1_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, int32_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:672>
+		int32_t L_0 = ___0_value;
+		__this->___U3CnodeIdU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63827
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_parentId_mCD60B5E43B15577CE8DFBDE445F2F154FE5858A3_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, int32_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:677>
+		int32_t L_0 = ___0_value;
+		__this->___U3CparentIdU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63820
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_childIds_m8C2EBFEC9C66F77099AB7A4344C82445D436E036_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:646>
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_0 = ___0_value;
+		__this->___U3CchildIdsU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CchildIdsU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63830
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_isActive_mE75907C1ADFCF6526A00AB5B3C9601C0C69698AD_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:692>
+		bool L_0 = ___0_value;
+		__this->___U3CisActiveU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63824
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_frame_m6FF1A016E9D607D767C76F3BD3182824EFB4CF78_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:667>
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_0 = ___0_value;
+		__this->___U3CframeU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63821
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_label_mE1C2F563B22C49F0D6D5F4C6CB504D0D0ED89714_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:651>
+		String_t* L_0 = ___0_value;
+		__this->___U3ClabelU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3ClabelU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63822
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_value_mE50F323A25771EDC248C28C56677EB3C1F166B2F_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:656>
+		String_t* L_0 = ___0_value;
+		__this->___U3CvalueU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CvalueU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63823
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_hint_m06DFA8DE490A72C91BDD9A2CE5C8160E02FF617C_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, String_t* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:662>
+		String_t* L_0 = ___0_value;
+		__this->___U3ChintU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3ChintU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63828
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_role_m3DCC606228DB09F8B56B4B89E99D8DE4A24648C3_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:682>
+		uint8_t L_0 = ___0_value;
+		__this->___U3CroleU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63829
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_state_m6C38957BE9C08063A104D6EEFACC0206581F29D1_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, uint8_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:687>
+		uint8_t L_0 = ___0_value;
+		__this->___U3CstateU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63831
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_allowsDirectInteraction_m62C76A306BD2E6D07BFE16BAF71F80B12A8E70F2_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:700>
+		bool L_0 = ___0_value;
+		__this->___U3CallowsDirectInteractionU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63832
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsInvoked_m8720CC94405189346F209D963414FDE9BBFD33E7_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:708>
+		bool L_0 = ___0_value;
+		__this->___U3CimplementsInvokedU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63833
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsScrolled_mBBBEABF249F6D8DE3B6F813F7A949447132CE75D_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:716>
+		bool L_0 = ___0_value;
+		__this->___U3CimplementsScrolledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63834
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNodeData_set_implementsDismissed_m9737F36ADF034BB82CFC756370949F79724542CD_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:724>
+		bool L_0 = ___0_value;
+		__this->___U3CimplementsDismissedU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 39637
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, float ___0_x, float ___1_y, float ___2_width, float ___3_height, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:34>
+		float L_0 = ___0_x;
+		__this->___m_XMin = L_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:35>
+		float L_1 = ___1_y;
+		__this->___m_YMin = L_1;
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:36>
+		float L_2 = ___2_width;
+		__this->___m_Width = L_2;
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:37>
+		float L_3 = ___3_height;
+		__this->___m_Height = L_3;
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:38>
+		return;
+	}
+}
+// Method Definition Index: 63805
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_fontScale_m896C4DD01D56C9589F4B1D0C36E601D228E18611_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, float ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:81>
+		float L_0 = ___0_value;
+		__this->___U3CfontScaleU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63807
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_isBoldTextEnabled_m3A37BD8251B1174EE2814AD7301429338B611E39_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:89>
+		bool L_0 = ___0_value;
+		__this->___U3CisBoldTextEnabledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63809
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_isClosedCaptioningEnabled_mCAC73C4CB87325895FEAF8BDD027AB37FFABEBDF_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, bool ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:97>
+		bool L_0 = ___0_value;
+		__this->___U3CisClosedCaptioningEnabledU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63913
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* AccessibilityHierarchyService_get_activeHierarchy_mED5C156331C7012F530911AF84C50A96F476BB78_inline (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchyService.cs:14>
+		CHECKED_LOCAL_INIT(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticInit,(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* L_0 = ((AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_StaticFields*)il2cpp_codegen_static_fields_for(AccessibilityHierarchyService_tBD2815280FE4AB3C14158F8BF261B48CB66B9FB3_il2cpp_TypeInfo_var))->___s_ActiveHierarchy;
+		return L_0;
+	}
+}
+// Method Definition Index: 63883
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t AssistiveSupport_get_screenReaderStatusOverride_m7E99863A89441D5D13986E1ACF47D1B0F88DAED0_inline (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:266>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		uint8_t L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_ScreenReaderStatusOverride;
+		return L_0;
+	}
+}
+// Method Definition Index: 41412
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Math/Vector2.cs:58>
+		float L_0 = ___0_x;
+		__this->___x = L_0;
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Math/Vector2.cs:58>
+		float L_1 = ___1_y;
+		__this->___y = L_1;
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Math/Vector2.cs:58>
+		return;
+	}
+}
+// Method Definition Index: 63940
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* AccessibilityNode_get_frameGetter_mF34AC4C142A58E66A2D86C1F9947E99B2948CEFB_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:503>
+		Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* L_0 = __this->___m_FrameGetter;
+		return L_0;
+	}
+}
+// Method Definition Index: 63872
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RuntimeObject* AssistiveSupport_get_notificationDispatcher_m5F6A698706FC3CE7A105ED9505B4B223630A74FC_inline (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/AssistiveSupport.cs:101>
+		CHECKED_LOCAL_INIT(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticInit,(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		RuntimeObject* L_0 = ((AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_StaticFields*)il2cpp_codegen_static_fields_for(AssistiveSupport_t9D45A07E640AC2F1CD8A7A1C6D9CFB050CD43001_il2cpp_TypeInfo_var))->___s_NotificationDispatcher;
+		return L_0;
+	}
+}
+// Method Definition Index: 63948
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool AccessibilityNode_get_isActive_mC25CBD54BA64A903D2876F7E14892FA7E88C272D_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:642>
+		bool L_0 = __this->___m_IsActive;
+		return L_0;
+	}
+}
+// Method Definition Index: 39667
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Rect_Contains_mAB270D6B7E3B0009A50D142C569D63E8FE59F48B_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_point, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:171>
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_0 = ___0_point;
+		float L_1 = L_0.___x;
+		float L_2 = __this->___m_XMin;
+		if ((!(((float)L_1) >= ((float)L_2))))
+		{
+			goto IL_0047;
+		}
+	}
+	{
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_3 = ___0_point;
+		float L_4 = L_3.___x;
+		float L_5 = __this->___m_XMin;
+		float L_6 = __this->___m_Width;
+		if ((!(((float)L_4) < ((float)((float)il2cpp_codegen_add(L_5, L_6))))))
+		{
+			goto IL_0047;
+		}
+	}
+	{
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_7 = ___0_point;
+		float L_8 = L_7.___y;
+		float L_9 = __this->___m_YMin;
+		if ((!(((float)L_8) >= ((float)L_9))))
+		{
+			goto IL_0047;
+		}
+	}
+	{
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_10 = ___0_point;
+		float L_11 = L_10.___y;
+		float L_12 = __this->___m_YMin;
+		float L_13 = __this->___m_Height;
+		return (bool)((((float)L_11) < ((float)((float)il2cpp_codegen_add(L_12, L_13))))? 1 : 0);
+	}
+
+IL_0047:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 63893
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RuntimeObject* AccessibilityHierarchy_get_rootNodes_mAA17EECFB71C0003EB34EDAFD5F11D45ECA73ACF_inline (AccessibilityHierarchy_tC01958B8D225A54541D0E340027FC1CA9081EAD5* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityHierarchy.cs:94>
+		List_1_t77DBBD799DC571D57C9E011C996CA77CC6A00A53* L_0 = __this->___m_RootNodes;
+		return (RuntimeObject*)L_0;
+	}
+}
+// Method Definition Index: 39674
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Rect_op_Equality_mF2A038255CAF5F1E86079B9EE0FC96DE54307C1F_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_lhs, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___1_rhs, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:285>
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_0 = ___0_lhs;
+		float L_1 = L_0.___m_XMin;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_2 = ___1_rhs;
+		float L_3 = L_2.___m_XMin;
+		if ((!(((float)L_1) == ((float)L_3))))
+		{
+			goto IL_0039;
+		}
+	}
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_4 = ___0_lhs;
+		float L_5 = L_4.___m_YMin;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_6 = ___1_rhs;
+		float L_7 = L_6.___m_YMin;
+		if ((!(((float)L_5) == ((float)L_7))))
+		{
+			goto IL_0039;
+		}
+	}
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_8 = ___0_lhs;
+		float L_9 = L_8.___m_Width;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_10 = ___1_rhs;
+		float L_11 = L_10.___m_Width;
+		if ((!(((float)L_9) == ((float)L_11))))
+		{
+			goto IL_0039;
+		}
+	}
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_12 = ___0_lhs;
+		float L_13 = L_12.___m_Height;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_14 = ___1_rhs;
+		float L_15 = L_14.___m_Height;
+		return (bool)((((float)L_13) == ((float)L_15))? 1 : 0);
+	}
+
+IL_0039:
+	{
+		return (bool)0;
+	}
+}
+// Method Definition Index: 39640
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Rect_get_zero_m5341D8B63DEF1F4C308A685EEC8CFEA12A396C8D_inline (const RuntimeMethod* method) 
+{
+	static bool s_Il2CppMethodInitialized;
+	if (!s_Il2CppMethodInitialized)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
+		s_Il2CppMethodInitialized = true;
+	}
+	CHECKED_LOCAL(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticInit);
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Runtime/Export/Geometry/Rect.cs:80>
+		CHECKED_LOCAL_INIT(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticInit,(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var),il2cpp_codegen_runtime_class_init_inline);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_0 = ((Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_StaticFields*)il2cpp_codegen_static_fields_for(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var))->___kZero;
+		return L_0;
+	}
+}
+// Method Definition Index: 63943
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNode_set_id_mC6FC0B4682948931F82B775177532DB1B5A71C5B_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, int32_t ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:523>
+		int32_t L_0 = ___0_value;
+		__this->___U3CidU3Ek__BackingField = L_0;
+		return;
+	}
+}
+// Method Definition Index: 63825
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t AccessibilityNodeData_get_nodeId_mD8E0E7E0771AF2CD014B92E37D5CE2BA8F758E29_inline (AccessibilityNodeData_t71E51E68FC82F42482E2FFC6122745E9CCC80115* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityNodeData.bindings.cs:672>
+		int32_t L_0 = __this->___U3CnodeIdU3Ek__BackingField;
+		return L_0;
+	}
+}
+// Method Definition Index: 63933
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_label_m80F6E9460938846F7849B4C9D493C60FC88281B2_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:279>
+		String_t* L_0 = __this->___m_Label;
+		return L_0;
+	}
+}
+// Method Definition Index: 63935
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_value_m3A4869063576AD5BE456D9FD79AB8B89B6B9E657_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:349>
+		String_t* L_0 = __this->___m_Value;
+		return L_0;
+	}
+}
+// Method Definition Index: 63937
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* AccessibilityNode_get_hint_m147DAEAD18359CB6D226A60299634F7A2D0D056A_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:408>
+		String_t* L_0 = __this->___m_Hint;
+		return L_0;
+	}
+}
+// Method Definition Index: 63944
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t AccessibilityNode_get_role_mA3324691B787FB85DD4837CCB8BF6DEC471D806F_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:562>
+		uint8_t L_0 = __this->___m_Role;
+		return L_0;
+	}
+}
+// Method Definition Index: 63946
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR uint8_t AccessibilityNode_get_state_mB27D6E233B11A28AAEDD615D8D33A55BCF1A768F_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:607>
+		uint8_t L_0 = __this->___m_State;
+		return L_0;
+	}
+}
+// Method Definition Index: 63950
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool AccessibilityNode_get_allowsDirectInteraction_mA4018A0411797DC5E7DCDD7EF38F8F353BAE9AD1_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:701>
+		bool L_0 = __this->___m_AllowsDirectInteraction;
+		return L_0;
+	}
+}
+// Method Definition Index: 63932
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void AccessibilityNode_set_parent_mAD4DD6BDED5E8772F57048887C1827865BA8830F_inline (AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Managed/Hierarchy/AccessibilityNode.cs:243>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_value;
+		__this->___U3CparentU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CparentU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 63803
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void NotificationContext_set_focusedNode_m1E4D89E6B35C5F0ACFDB733B04C98603DBB5602D_inline (NotificationContext_tDD3427B7EC4DB358C79E077AEE029BBFE128AD2A* __this, AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* ___0_value, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:/home/bokken/build/output/unity/unity/Modules/Accessibility/Bindings/AccessibilityManager.bindings.cs:73>
+		AccessibilityNode_t9998B596BE3A0232C1CFE3B2610DF52E0338A49A* L_0 = ___0_value;
+		__this->___U3CfocusedNodeU3Ek__BackingField = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CfocusedNodeU3Ek__BackingField), (void*)L_0);
+		return;
+	}
+}
+// Method Definition Index: 13491
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
+	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 14814
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t ReadOnlySpan_1_get_Length_m4430960CA0D0458B1A1106DD246CA9AB746B5DB2_fshared_inline (ReadOnlySpan_1_tC416A5627E04F69CA2947A2A13F0A1DF096CABAC* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		int32_t L_0 = __this->____length;
+		return L_0;
+	}
+}
+// Method Definition Index: 22022
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Queue_1_get_Count_mE6103188ACDEC07F90F2D2986554730D18029750_fshared_inline (Queue_1_t00794C5F46E3254E713B03F949E6AB3A1AB1FD41* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		int32_t L_0 = __this->____size;
+		return L_0;
+	}
+}
+// Method Definition Index: 13493
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_m69C8773D6967F3B224777183E24EA621CE056F8F_inline (Action_1_t10DCB0C07D0D3C565CEACADC80D1152B35A45F6C* __this, bool ___0_obj, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*FunctionPointerType) (RuntimeObject*, bool, const RuntimeMethod*);
+	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 13493
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_mDB8F7C7381C08B4DCE4E409D2FA4073BC17F90B5_gshared_inline (Action_1_tF0E1373A391479E6E235E0D82CE1EF1DE6B6C505* __this, Il2CppSharedGenericObject* ___0_obj, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*FunctionPointerType) (RuntimeObject*, Il2CppSharedGenericObject*, const RuntimeMethod*);
+	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 21947
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void List_1_Add_m0248A96C5334E9A93E6994B7780478BCD994EA3D_inline (List_1_t05915E9237850A58106982B7FE4BC5DA4E872E73* __this, int32_t ___0_item, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* V_0 = NULL;
+	int32_t V_1 = 0;
+	{
+		int32_t L_0 = __this->____version;
+		__this->____version = ((int32_t)il2cpp_codegen_add(L_0, 1));
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_1 = __this->____items;
+		V_0 = L_1;
+		int32_t L_2 = __this->____size;
+		V_1 = L_2;
+		int32_t L_3 = V_1;
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_4 = V_0;
+		NullCheck(L_4);
+		int32_t L_5 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_4)->max_length),NULL));
+		if ((!(((uint32_t)L_3) < ((uint32_t)L_5))))
+		{
+			goto IL_0034;
+		}
+	}
+	{
+		int32_t L_6 = V_1;
+		__this->____size = ((int32_t)il2cpp_codegen_add(L_6, 1));
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_7 = V_0;
+		int32_t L_8 = V_1;
+		int32_t L_9 = ___0_item;
+		NullCheck(L_7);
+		(L_7)->SetAt(static_cast<il2cpp_array_size_t>(L_8), (int32_t)L_9);
+		return;
+	}
+
+IL_0034:
+	{
+		int32_t L_10 = ___0_item;
+		List_1_AddWithResize_m378B392086AAB6F400944FA9839516326B3F7BB8(__this, L_10, il2cpp_rgctx_method(il2cpp_codegen_method_rgctx(method), 11));
+		return;
+	}
+}
+// Method Definition Index: 21938
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t List_1_get_Count_mD2ED26ACAF3BAF386FFEA83893BA51DB9FD8BA30_fshared_inline (List_1_tDBA89B0E21BAC58CFBD3C1F76E4668E3B562761A* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		int32_t L_0 = __this->____size;
+		return L_0;
+	}
+}
+// Method Definition Index: 15606
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* Array_Empty_TisInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_m4D53E0E0F90F37AD5DBFD2DC75E52406F90C7ABC_inline (const RuntimeMethod* method) 
+{
+	il2cpp_rgctx_method_init(method);
+	CHECKED_LOCAL(EmptyArray_1_t6C301AAECD8237FCD6328D15A5BC0071D53D11A1_StaticInit);
+	//<source_info:<no-source>:1>
+	{
+		CHECKED_LOCAL_INIT(EmptyArray_1_t6C301AAECD8237FCD6328D15A5BC0071D53D11A1_StaticInit,(il2cpp_rgctx_data(method->rgctx_data, 0)),il2cpp_codegen_runtime_class_init_inline);
+		Int32U5BU5D_t19C97395396A72ECAF310612F0760F165060314C* L_0 = ((EmptyArray_1_tE700FA647008891EF64C31436B092B253493667F_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(method->rgctx_data, 0)))->___Value;
+		return L_0;
+	}
+}
+// Method Definition Index: 13493
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline (Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* __this, float ___0_obj, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*FunctionPointerType) (RuntimeObject*, float, const RuntimeMethod*);
+	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_obj, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 21947
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void List_1_Add_m0CE6E39234ED33F5195AABC8029D06D4756C75C1_gshared_inline (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, Il2CppSharedGenericObject* ___0_item, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	__CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979* V_0 = NULL;
+	int32_t V_1 = 0;
+	{
+		int32_t L_0 = __this->____version;
+		__this->____version = ((int32_t)il2cpp_codegen_add(L_0, 1));
+		__CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979* L_1 = __this->____items;
+		V_0 = L_1;
+		int32_t L_2 = __this->____size;
+		V_1 = L_2;
+		int32_t L_3 = V_1;
+		__CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979* L_4 = V_0;
+		NullCheck(L_4);
+		int32_t L_5 = (il2cpp_codegen_conv<int32_t,int64_t,int64_t,false,false>((((RuntimeArray*)L_4)->max_length),NULL));
+		if ((!(((uint32_t)L_3) < ((uint32_t)L_5))))
+		{
+			goto IL_0034;
+		}
+	}
+	{
+		int32_t L_6 = V_1;
+		__this->____size = ((int32_t)il2cpp_codegen_add(L_6, 1));
+		__CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979* L_7 = V_0;
+		int32_t L_8 = V_1;
+		Il2CppSharedGenericObject* L_9 = ___0_item;
+		NullCheck(L_7);
+		(L_7)->SetAt(static_cast<il2cpp_array_size_t>(L_8), (Il2CppSharedGenericObject*)L_9);
+		return;
+	}
+
+IL_0034:
+	{
+		Il2CppSharedGenericObject* L_10 = ___0_item;
+		List_1_AddWithResize_mCC24A812DFC30C3DE2230E3C8EE705871C1DFF81(__this, L_10, il2cpp_rgctx_method(il2cpp_codegen_method_rgctx(method), 11));
+		return;
+	}
+}
+// Method Definition Index: 21892
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Il2CppSharedGenericObject* Enumerator_get_Current_m49F2B2DBCDA25DE9085A4620D74BA65B2F86F2EE_gshared_inline (Enumerator_t009460ACB28A61E6296F82664EEC01F252DB11B6* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Il2CppSharedGenericObject* L_0 = __this->____currentValue;
+		return L_0;
+	}
+}
+// Method Definition Index: 13505
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Func_1_Invoke_mB159D2E8978B240577A1C7A203FACF1B0F811011_inline (Func_1_t41D01DF7E7DCF728A5AC2E27578C9EF76548EF27* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
+	return ((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 21995
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Il2CppSharedGenericObject* Enumerator_get_Current_mA50CED82C4671CC4E1D82333FAC2587F700565D0_gshared_inline (Enumerator_tC367FBE981D257FF6A6357382526F6EC9FF3B2F9* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Il2CppSharedGenericObject* L_0 = __this->____current;
+		return L_0;
+	}
+}
+// Method Definition Index: 21955
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void List_1_Clear_mCCC05B98943E8F4E0F6FBF47063A269048AE71E5_gshared_inline (List_1_t6959D78D53022948E65A4FDA6291D7F38FEFA02E* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	int32_t V_0 = 0;
+	{
+		int32_t L_0 = __this->____version;
+		__this->____version = ((int32_t)il2cpp_codegen_add(L_0, 1));
+	}
+	{
+		int32_t L_1 = __this->____size;
+		V_0 = L_1;
+		__this->____size = 0;
+		int32_t L_2 = V_0;
+		if ((((int32_t)L_2) <= ((int32_t)0)))
+		{
+			goto IL_003c;
+		}
+	}
+	{
+		__CanonU5BU5D_tFF96AE6C231BB36A6CEE54CEEB72ED8E90201979* L_3 = __this->____items;
+		int32_t L_4 = V_0;
+		Array_Clear_m50BAA3751899858B097D3FF2ED31F284703FE5CB((RuntimeArray*)L_3, 0, L_4, NULL);
+		return;
+	}
+
+IL_003c:
+	{
+		return;
+	}
+}
+// Method Definition Index: 13495
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_2_Invoke_m693D2029CB84EAEDE9664FF5FB93998D9BE987D9_gshared_inline (Action_2_t9CBDCD394DC135C8A18AB5AF521F1ABF69C12D0E* __this, Il2CppSharedGenericObject* ___0_arg1, bool ___1_arg2, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef void (*FunctionPointerType) (RuntimeObject*, Il2CppSharedGenericObject*, bool, const RuntimeMethod*);
+	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_arg1, ___1_arg2, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 13505
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Func_1_Invoke_mBB7F37C468451AF57FAF31635C544D6B8C4373B2_inline (Func_1_t2BE7F58348C9CC544A8973B3A9E55541DE43C457* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef bool (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
+	return ((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 13507
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Func_2_Invoke_mDD5AFB4E5492F56E47B3CC8A9784395B31C1720C_gshared_inline (Func_2_t47E09CDFE1D3A7BB08314AC4D14D2A4D3B138AC2* __this, uint8_t ___0_arg, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef bool (*FunctionPointerType) (RuntimeObject*, uint8_t, const RuntimeMethod*);
+	return ((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, ___0_arg, reinterpret_cast<RuntimeMethod*>(__this->___method));
+}
+// Method Definition Index: 13318
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline (String_t* __this, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		int32_t L_0 = __this->____stringLength;
+		return L_0;
+	}
+}
+// Method Definition Index: 14804
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ReadOnlySpan_1__ctor_mFA6EE52BCF39100AE30C79E73F0F972182D0CA2A_fshared_inline (ReadOnlySpan_1_tC416A5627E04F69CA2947A2A13F0A1DF096CABAC* __this, Il2CppFullySharedGenericAny* ___0_ptr, int32_t ___1_length, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	{
+		Il2CppFullySharedGenericAny* L_0 = ___0_ptr;
+		ByReference_1_t607C1F3BC28B0E21B969461CDB0720FB01A82141 L_1;
+		memset((&L_1), 0, sizeof(L_1));
+		il2cpp_codegen_by_reference_constructor((Il2CppByReference*)(&L_1), L_0);
+		__this->____pointer = L_1;
+		int32_t L_2 = ___1_length;
+		__this->____length = L_2;
+		return;
+	}
+}

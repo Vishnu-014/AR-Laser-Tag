@@ -1,0 +1,49 @@
+﻿#include "pch-c.h"
+
+
+#include "codegen/il2cpp-codegen-metadata.h"
+
+
+
+
+
+extern void EmbeddedAttribute__ctor_mB7CB7C52C930E48B8E02D3DD1B56B33DD237AD70 (void);
+extern void RefSafetyRulesAttribute__ctor_m9995FDD7F67B5D671BBD100F259D1459DEB6BBA1 (void);
+extern void __UnityModuleInitialization_Initialize_m5D9723F0AFDB3C7D6394A9F48790B154BD66169D (void);
+extern void UnityEngine__GridModule__SFR_FIWk4_m2B4F8805F1CC3428A72C9E669DF71E8A34C522EB (void);
+extern void UnityEngine__GridModule__SFR_F1g5x_m80C4B15114DB6785D449AF2DBA71A6C8FB514B24 (void);
+extern void UnityEngine__GridModule__SFR_FAli5_m800C17C291A95757590F36B053C5477C4C0B8EB7 (void);
+extern void UnityEngine__GridModule__SFR_FJQbU_mC2A69F1C3FF3DDBE2F11F32EDEAA63714B41BF46 (void);
+extern void UnityEngine__GridModule__SFR_Register_m3239AB7895AFB05045EA943CBC22C874AB686130 (void);
+extern void UnityEngine__GridModule__SFR_RegisterLifecycleMethod_mB8EED094C8A221B34C6AEE8710B143ABA4E26E63 (void);
+extern void GridLayout_DoNothing_mA280987BF98D257023D46C2C01902FC82EE6A00A (void);
+extern void GridLayout__ctor_m9266D2F9A58091E4214E9E5B69C0E5350F344828 (void);
+static Il2CppMethodPointer s_methodPointers[11] = 
+{
+	EmbeddedAttribute__ctor_mB7CB7C52C930E48B8E02D3DD1B56B33DD237AD70,
+	RefSafetyRulesAttribute__ctor_m9995FDD7F67B5D671BBD100F259D1459DEB6BBA1,
+	__UnityModuleInitialization_Initialize_m5D9723F0AFDB3C7D6394A9F48790B154BD66169D,
+	UnityEngine__GridModule__SFR_FIWk4_m2B4F8805F1CC3428A72C9E669DF71E8A34C522EB,
+	UnityEngine__GridModule__SFR_F1g5x_m80C4B15114DB6785D449AF2DBA71A6C8FB514B24,
+	UnityEngine__GridModule__SFR_FAli5_m800C17C291A95757590F36B053C5477C4C0B8EB7,
+	UnityEngine__GridModule__SFR_FJQbU_mC2A69F1C3FF3DDBE2F11F32EDEAA63714B41BF46,
+	UnityEngine__GridModule__SFR_Register_m3239AB7895AFB05045EA943CBC22C874AB686130,
+	UnityEngine__GridModule__SFR_RegisterLifecycleMethod_mB8EED094C8A221B34C6AEE8710B143ABA4E26E63,
+	GridLayout_DoNothing_mA280987BF98D257023D46C2C01902FC82EE6A00A,
+	GridLayout__ctor_m9266D2F9A58091E4214E9E5B69C0E5350F344828,
+};
+IL2CPP_EXTERN_C const Il2CppCodeGenModule g_UnityEngine_GridModule_CodeGenModule;
+const Il2CppCodeGenModule g_UnityEngine_GridModule_CodeGenModule = 
+{
+	"UnityEngine.GridModule.dll",
+	11,
+	s_methodPointers,
+	0,
+	NULL,
+	0,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+};
