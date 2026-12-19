@@ -1750,7 +1750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraManager: {fileID: 132712461}
-  targetCaptureFps: 5
+  targetCaptureFps: 3
   inferenceImageSize: 640
   mirrorY: 1
   logFrameAcquisition: 0
@@ -1774,7 +1774,7 @@ MonoBehaviour:
   confidenceThreshold: 0.45
   nmsIoUThreshold: 0.5
   maxDetections: 20
-  preferGpu: 1
+  preferGpu: 0
   showDetectionOverlay: 1
   showDiagnostics: 1
 --- !u!114 &2026121903
