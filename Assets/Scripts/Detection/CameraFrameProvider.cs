@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
-using UnityEngine.UI;
 
 /// <summary>
 /// Acquires AR camera CPU-image metadata at a controlled rate.
@@ -22,8 +21,8 @@ public sealed class CameraFrameProvider : MonoBehaviour
     [SerializeField, Min(1f)] private float targetCaptureFps = 5f;
     [SerializeField] private bool logFrameAcquisition;
 
-    [Header("Optional diagnostics UI")]
-    [SerializeField] private Text statusText;
+    [Header("Diagnostics")]
+    [SerializeField] private bool showOnScreenDiagnostics = true;
 
     private float nextCaptureTime;
     private bool subscribed;
@@ -57,7 +56,6 @@ public sealed class CameraFrameProvider : MonoBehaviour
     private void OnEnable()
     {
         Subscribe();
-        RefreshStatus("Waiting for AR camera frames...");
     }
 
     private void OnDisable()
@@ -73,7 +71,11 @@ public sealed class CameraFrameProvider : MonoBehaviour
     private void Subscribe()
     {
         if (subscribed || cameraManager == null)
+        {
+            if (cameraManager == null)
+                Debug.LogError("[CameraFrameProvider] ARCameraManager reference is missing.", this);
             return;
+        }
 
         cameraManager.frameReceived += OnCameraFrameReceived;
         subscribed = true;
@@ -100,7 +102,6 @@ public sealed class CameraFrameProvider : MonoBehaviour
             !cameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
         {
             UnavailableFrameCount++;
-            RefreshStatus("AR camera active; CPU image not available yet.");
             return;
         }
 
@@ -135,19 +136,29 @@ public sealed class CameraFrameProvider : MonoBehaviour
                 $"{frameInfo.Width}x{frameInfo.Height}");
         }
 
-        RefreshStatus(
-            $"Camera frames: {AcquiredFrameCount}\n" +
-            $"Last image: {LastFrameWidth} x {LastFrameHeight}\n" +
-            $"Unavailable: {UnavailableFrameCount}\n" +
-            $"Target capture: {safeFps:0.#} FPS");
-
         FrameMetadataCaptured?.Invoke(frameInfo);
     }
 
-    private void RefreshStatus(string message)
+    private void OnGUI()
     {
-        if (statusText != null)
-            statusText.text = message;
+        if (!showOnScreenDiagnostics)
+            return;
+
+        const float width = 310f;
+        const float height = 112f;
+        GUI.Box(new Rect(12f, 12f, width, height), "AR CAMERA DIAGNOSTICS");
+
+        string managerState = cameraManager == null
+            ? "ARCameraManager: MISSING"
+            : subscribed ? "ARCameraManager: subscribed" : "ARCameraManager: not subscribed";
+
+        string message =
+            managerState + "\\n" +
+            $"Frames acquired: {AcquiredFrameCount}\\n" +
+            $"Last image: {LastFrameWidth} x {LastFrameHeight}\\n" +
+            $"Unavailable: {UnavailableFrameCount} | Target: {targetCaptureFps:0.#} FPS";
+
+        GUI.Label(new Rect(24f, 38f, width - 24f, height - 38f), message);
     }
 
     /// <summary>
