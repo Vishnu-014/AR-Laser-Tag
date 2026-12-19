@@ -16,7 +16,7 @@ public sealed class CameraFrameProvider : MonoBehaviour
     [SerializeField] private ARCameraManager cameraManager;
 
     [Header("Capture")]
-    [SerializeField, Min(1f)] private float targetCaptureFps = 5f;
+    [SerializeField, Min(1f)] private float targetCaptureFps = 2f;
     [SerializeField, Range(160, 1280)] private int inferenceImageSize = 640;
     [SerializeField] private bool mirrorY = true;
     [SerializeField] private bool logFrameAcquisition;
@@ -28,6 +28,8 @@ public sealed class CameraFrameProvider : MonoBehaviour
     private bool conversionPending;
     private CameraFrameInfo pendingFrameInfo;
     private Texture2D convertedTexture;
+    // Reuse the CPU pixel buffer to avoid allocating ~900 KB on every frame.
+    private byte[] pixelBuffer;
     private int conversionFailureCount;
 
     public int AcquiredFrameCount { get; private set; }
@@ -193,9 +195,11 @@ public sealed class CameraFrameProvider : MonoBehaviour
                 };
             }
 
-            byte[] pixelBytes = new byte[data.Length];
-            data.CopyTo(pixelBytes);
-            convertedTexture.LoadRawTextureData(pixelBytes);
+            if (pixelBuffer == null || pixelBuffer.Length != data.Length)
+                pixelBuffer = new byte[data.Length];
+
+            data.CopyTo(pixelBuffer);
+            convertedTexture.LoadRawTextureData(pixelBuffer);
             convertedTexture.Apply(false, false);
             FrameImageCaptured?.Invoke(pendingFrameInfo, convertedTexture);
         }
