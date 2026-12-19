@@ -12,14 +12,14 @@ public static class LaserTagMultiplayerSetup
     [MenuItem("LaserTag/3 Add multiplayer (host and join)")]
     public static void AddMultiplayer()
     {
-        if (Object.FindFirstObjectByType<NetManager>() != null)
+        if (Object.FindAnyObjectByType<NetManager>() != null)
         {
             Debug.Log("LaserTag: multiplayer is already in this scene.");
             return;
         }
 
         Camera cam = Camera.main;
-        if (cam == null) cam = Object.FindFirstObjectByType<Camera>();
+        if (cam == null) cam = Object.FindAnyObjectByType<Camera>();
         GameObject canvasGo = GameObject.Find("Canvas");
         if (cam == null || canvasGo == null)
         {

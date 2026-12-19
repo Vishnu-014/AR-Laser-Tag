@@ -47,8 +47,8 @@ public class NetManager : MonoBehaviour
         public GameObject avatar;
     }
 
-    static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
-    static readonly Color[] Colors =
+    readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+    readonly Color[] Colors =
     {
         new Color(0.2f, 0.6f, 1f), new Color(0.2f, 0.9f, 0.4f),
         new Color(1f, 0.8f, 0.2f), new Color(0.9f, 0.3f, 0.9f)
@@ -208,12 +208,12 @@ public class NetManager : MonoBehaviour
         return sb.ToString();
     }
 
-    static string Entry(int id, Vector3 p, float yaw)
+    string Entry(int id, Vector3 p, float yaw)
     {
         return id + "," + F(p.x) + "," + F(p.y) + "," + F(p.z) + "," + F(yaw);
     }
 
-    static string F(float v) { return v.ToString("F2", Inv); }
+    string F(float v) { return v.ToString("F2", Inv); }
 
     // ---------- incoming messages ----------
 
@@ -275,7 +275,7 @@ public class NetManager : MonoBehaviour
         }
     }
 
-    static float P(string s) { return float.Parse(s, Inv); }
+    float P(string s) { return float.Parse(s, Inv); }
 
     // ---------- players ----------
 

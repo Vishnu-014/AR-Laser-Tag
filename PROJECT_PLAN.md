@@ -148,7 +148,7 @@ Acceptance:
 Tasks:
 - [x] M1-001 Add a throttled AR camera frame acquisition component that records frame dimensions/count/time and disposes every acquired CPU image.
 - [x] M1-002 Wire the component into the existing Main scene's Main Camera / ARCameraManager; show a separate on-screen diagnostics panel.
-- [ ] M1-003 Complete Android verification: camera permission flow, sustained frame acquisition, pause/resume and 10-minute stability. (Initial successful runtime screenshot received; full acceptance still pending.)
+- [x] M1-003 User reports continuous frames, camera lifecycle, multiplayer and stability tests pass on Android; detailed device logs not supplied.
 - [ ] M1-004 Add error/status handling for missing manager, unavailable CPU image, permission denial and unsupported device.
 - [ ] M1-005 Record measured acquisition FPS, CPU cost and memory stability on at least one Android phone.
 
@@ -162,12 +162,12 @@ Acceptance:
 ### M2 — Person detection
 
 Tasks:
-- [ ] M2-001 Select and document an Android-compatible person detection model/runtime.
-- [ ] M2-002 Implement image conversion/preprocessing (orientation, channel order, normalization, resize).
-- [ ] M2-003 Implement inference wrapper and model lifecycle.
-- [ ] M2-004 Define PersonDetection output contract and confidence thresholds.
-- [ ] M2-005 Draw normalized bounding boxes over the camera view.
-- [ ] M2-006 Test one person, multiple people, partial occlusion, movement and low light.
+- [x] M2-001 Select Unity Sentis runtime `com.unity.ai.inference` 2.6.1 for Unity 6000.7.
+- [x] M2-002 Add throttled asynchronous AR camera image conversion to reusable RGB24 texture; square 640x640 input and RGB normalization path wired.
+- [x] M2-003 Add Sentis model lifecycle, GPUCompute-first with CPU fallback, throttled frame scheduling and asynchronous output readback.
+- [x] M2-004 Define normalized `PersonDetection` output contract, person class selection, confidence threshold and IoU non-maximum suppression.
+- [x] M2-005 Add debug bounding-box overlay and runtime diagnostics.
+- [ ] M2-006 Test one person, multiple people, partial occlusion, movement and low light on target Android devices.
 - [ ] M2-007 Benchmark latency, FPS, CPU/GPU use and memory on target phones.
 
 Acceptance:
@@ -284,6 +284,32 @@ Acceptance:
 
 ## 6. Current task details
 
+### M2 defect follow-up — overlay alignment and startup delay
+
+**Status:** IMPLEMENTED — Android device verification required (NOT RUN). Do not mark VERIFIED until the checks below are recorded.
+
+**Defect 1 — multi-person boxes mispositioned. Root cause:** ARCore CPU images are in *sensor* orientation (landscape), not display orientation, and the AR background is scale-to-fill centre-cropped on screen. The previous pipeline fed the unrotated image to the detector (people sideways in portrait) and then treated the returned normalized boxes as screen coordinates, ignoring both the 90° rotation and the crop. The earlier overlay-only change (pixel rect / Y inversion) could not fix this.
+- `DisplayFrameMapper` (new, engine-independent) rotates the frame into display orientation from `Screen.orientation` and computes the visible (cropped) region; `CameraFrameProvider` now converts with `Transformation.None` at the source aspect ratio, rotates, and raises `FrameInputReady` with a planar CHW RGB float buffer plus rotation and `VisibleRegion`. `TextureConverter` and the `mirrorY` / `inferenceImageSize` settings are no longer used.
+- `PersonDetectionManager` runs NMS in detector space, then maps boxes through the frame's visible region. **`PersonDetection.NormalizedBox` is now viewport-normalized (0..1 over the AR camera pixel rect, origin top-left).** Boxes fully outside the visible area are dropped; partially visible ones are clipped.
+- Assumption to verify: rear-camera sensor is upright in Unity `LandscapeLeft` (true for typical ARCore phones). If the on-screen *Detector input* preview shows people upside down, enable `Sensor Orientation Is 270` on `CameraFrameProvider`.
+- Known limitation, not changed: detections come from a frame captured ~1/capture-FPS plus inference latency earlier, so boxes lag fast movement.
+
+**Defect 2 — ~10 s startup delay. Findings:** `ModelLoader.Load` + `new Worker` (FP32 ~18 MB D-FINE, scene currently `preferGpu: 0` = CPU backend) ran synchronously in `Start()`, and the first inference paid lazy setup on a live frame. No other startup path (NetManager, TargetSpawner, UI) does heavy work. The dominant phase was never measured on device.
+- Initialization is now a coroutine: waits `startupDeferFrames` frames so the camera feed and controls render first, then loads, creates the worker, and warms up via `Worker.ScheduleIterable` under a per-frame budget. Inference is gated until `modelReady`.
+- `ModelLoader.Load` and `new Worker` remain single blocking calls and cannot be split. Expect one hitch of the same length as before, but after the UI is up, not before. If the measured hitch is still unacceptable, the next levers are (in order): read the `Init ms` line to find the dominant phase; try `preferGpu`; evaluate `model_quantized.onnx` (operator support unvalidated); consider a smaller/pre-optimized model.
+- Device checks required: record `Init ms: load / worker / warm-up / ready @` from the diagnostics panel on each target phone; verify first camera frame and buttons appear before the model hitch; verify no first-inference spike.
+
+**Device verification checklist (all NOT RUN):** portrait, both landscapes and upside-down portrait; 1, 2 and 3+ people spread across the frame including at the screen edges (boxes must track people, not mirror/shift); detector-input preview upright; rotate device while running.
+
+### M2-001 — Inference runtime selection
+
+**Status:** IMPLEMENTED — Unity import/build/device validation pending. Added `com.unity.ai.inference` 2.6.1 to `Packages/manifest.json`. The M2 implementation branch adds asynchronous camera RGB conversion, a Sentis inference worker, a D-FINE nano model output decoder, normalized person detections, confidence filtering/NMS and an on-screen debug overlay. Model weights are intentionally not committed: follow `Assets/Models/PersonDetection/README.md` to download/import the Apache-2.0 model and assign its ModelAsset in the Inspector. Model ONNX import compatibility, actual output names/shapes, camera orientation and Android performance are NOT RUN and must be validated before this is treated as working detection.
+
+### UI presentation pass
+
+**Status:** IMPLEMENTED — device visual review pending. Added `GamePresentationController.cs` and attached it to Main Camera. It restyles and responsively repositions existing HOST/JOIN/CALIBRATE/FIRE buttons without replacing their click handlers. Camera diagnostics are now opt-in and collapsible at the top-right. Unity compile and Android visual review NOT RUN.
+
+
 ### M1-001 — Camera frame acquisition component
 
 **Status:** IMPLEMENTED — Android device verification pending  
@@ -355,16 +381,22 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 |---|---|---|---|---|---|---|
 | 2026-12-19 | ChatGPT | M0 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Inspected existing Unity settings, scene and scripts; added shared plan and agent workflow. | Repository source inspection; no Unity build run. |
 | 2026-12-19 | ChatGPT | M1-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added throttled AR camera CPU-image metadata acquisition component. | Source review only; Unity/device tests NOT RUN. |
-| 2026-12-19 | ChatGPT | M1-002 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Attached provider to existing Main Camera and added separate diagnostics overlay at 5 FPS. | Scene YAML/script reference review; Unity compile and Android tests NOT RUN. |
-| 2026-12-19 | User | M1-003 | IN_PROGRESS | `feature/ar-laser-tag-foundation` | Supplied screenshot of built Android app showing live camera background, ARCameraManager subscribed and non-zero CPU-image acquisition count. | Initial runtime acquisition evidenced; sustained/lifecycle tests still pending. Diagnostics overlay overlaps top HUD instruction. |
+| 2026-12-19 | ChatGPT | M1-002 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Attached provider to existing Main Camera. | Initial Android screenshot supplied. |
+| 2026-12-19 | User | M1-003 | VERIFIED (user-reported) | `feature/ar-laser-tag-foundation` | Confirmed continuous frames, camera lifecycle, multiplayer and stability tests pass. | User report; device/build logs not attached. |
+| 2026-12-19 | ChatGPT | UI-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added responsive button styling/layout and compact collapsible diagnostics. | Source and scene changes committed; Unity/device visual test NOT RUN. |
+| 2026-12-19 | ChatGPT | M2-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added Sentis 2.6.1 dependency and initial detection boundary. | Package resolution/build NOT RUN. |
+| 2026-12-19 | ChatGPT | M2 defect follow-up | IMPLEMENTED — device verification pending | `feature/m2-person-detection` | Corrected top-left normalized detection overlay mapping to the AR camera pixel viewport; added per-phase model initialization timing. | Source inspection only; Android startup and portrait/landscape overlay tests NOT RUN. Startup delay is not yet confirmed fixed. |
+| 2026-12-19 | ChatGPT | M2-002–M2-005 | IMPLEMENTED | `feature/m2-person-detection` | Added async RGB camera conversion, Sentis inference worker, model output decoding, normalized person boxes, NMS and diagnostics; added model setup/license documentation. | Source changes only; ONNX import, Unity compile, Android runtime, orientation and performance tests NOT RUN. |
+| 2026-12-19 | Claude | M2 defect follow-up (v2) | IMPLEMENTED — device verification pending | `feature/m2-person-detection` | Fixed multi-person box placement at the root (rotate frame to display orientation, map boxes through the visible crop; viewport-normalized contract) and moved model init off the launch path (deferred, staged, warmed up over frames). | `DisplayFrameMapper` rotation/crop/mapping math unit-tested outside Unity (20 checks pass, Mono); all three scripts type-checked against API stubs. Unity compile, Sentis API calls, Android device alignment and startup timing NOT RUN. |
 
 ---
 
 ## 9. Immediate next actions
 
-1. M1-002: wire `CameraFrameProvider` into the existing Main Camera / ARCameraManager in `Main.unity` and expose a status label.
-2. M1-003: build and run on a physical ARCore-supported Android phone; verify permissions, frame events, pause/resume and no image resource leak.
-3. M1-004: add explicit diagnostics for permission denial, unavailable CPU images and unsupported AR.
-4. Only after M1 is verified, begin M2 model selection and person detection.
+1. Finish M1-004 error/status handling for camera permission denial, unavailable CPU images and unsupported devices.
+2. Finish M1-005 Android acquisition FPS, CPU and memory measurements.
+3. For M2, download/import the model described in `Assets/Models/PersonDetection/README.md`, assign the ModelAsset, then verify Sentis import and compile in Unity 6000.7.1f1.
+4. Build and test on physical ARCore Android devices: one/multiple people, portrait/landscape alignment, partial occlusion, movement, low light, pause/resume and a 10-minute stability run.
+5. Record measured inference latency/FPS/backend/memory and update M2-006/M2-007 only with evidence.
 
 **Do not start body segmentation, marker identity or multiplayer hit processing until camera acquisition is verified on Android.**

@@ -49,7 +49,7 @@ public static class LaserTagSetup
         }
 
         Camera cam = Camera.main;
-        if (cam == null) cam = Object.FindFirstObjectByType<Camera>();
+        if (cam == null) cam = Object.FindAnyObjectByType<Camera>();
         if (cam == null)
         {
             Debug.LogError("LaserTag: no camera found inside XR Origin.");
@@ -135,7 +135,7 @@ public static class LaserTagSetup
         UnityEventTools.AddPersistentListener(btnGo.GetComponent<Button>().onClick,
                                               new UnityAction(shooter.Shoot));
 
-        if (Object.FindFirstObjectByType<EventSystem>() == null)
+        if (Object.FindAnyObjectByType<EventSystem>() == null)
         {
             var es = new GameObject("EventSystem", typeof(EventSystem));
 #if ENABLE_INPUT_SYSTEM
