@@ -42,8 +42,17 @@ public class NetManager : MonoBehaviour
     public int damage = 20;             // per hit on another player
     public float shotCooldown = 0.2f;   // minimum seconds between one player's shots
 
-    // Extra line for the status text, set by ImageCalibrator.
+    // Extra line for the status text, set by ImageCalibrator and PosterShare.
     public string extraStatus = "";
+
+    // Hooks for other components (PosterShare) that share this UDP socket.
+    // ExtraMessage fires for any message type NetManager does not know.
+    public event Action<string[], IPEndPoint> ExtraMessage;
+    public IPEndPoint HostEndpoint { get { return hostEp; } }
+    public void SendMessage(string text, IPEndPoint to)
+    {
+        if (udp != null && to != null) Send(text, to);
+    }
 
     public Role CurrentRole { get; private set; } = Role.None;
     public int MyHp { get { return myHp; } }
@@ -346,6 +355,10 @@ public class NetManager : MonoBehaviour
                     foreach (var kv in peers) if (!seen.Contains(kv.Key)) gone.Add(kv.Key);
                     foreach (int id in gone) RemovePeer(id);
                 }
+                break;
+
+            default:
+                if (ExtraMessage != null) ExtraMessage(p, from);
                 break;
         }
     }

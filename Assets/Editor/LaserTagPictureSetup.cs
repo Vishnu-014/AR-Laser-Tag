@@ -121,16 +121,46 @@ public static class LaserTagPictureSetup
         cal.net = net;
         EditorUtility.SetDirty(cal);
 
-        // SCAN PICTURE button under the other three.
-        if (canvasGo.transform.Find("ScanButton") == null)
+        // Poster sharing: the host photographs any poster and the other phones download it.
+        var share = net.GetComponent<PosterShare>();
+        if (share == null) share = net.gameObject.AddComponent<PosterShare>();
+        share.net = net;
+        share.calibrator = cal;
+        share.cameraManager = Object.FindFirstObjectByType<ARCameraManager>();
+        if (share.cameraManager != null) share.viewCamera = share.cameraManager.GetComponent<Camera>();
+
+        // Three buttons stacked at the bottom-left (clear of FIRE in the middle and
+        // the detection panel at the top right). Bottom to top:
+        // SCAN PICTURE, WIDTH, SET POSTER.
+        Text scanLabel, widthLabel, posterLabel;
+        EnsureButton(canvasGo.transform, "ScanButton", "SCAN PICTURE", 20,
+                     new Color(0.55f, 0.25f, 0.75f, 0.9f), cal.StartScan, out scanLabel);
+        EnsureButton(canvasGo.transform, "WidthButton", "WIDTH: AUTO", 132,
+                     new Color(0.25f, 0.35f, 0.45f, 0.9f), share.OnWidthPressed, out widthLabel);
+        EnsureButton(canvasGo.transform, "SetPosterButton", "SET POSTER", 244,
+                     new Color(0.85f, 0.45f, 0.1f, 0.9f), share.OnSetPosterPressed, out posterLabel);
+        share.widthLabel = widthLabel;
+        share.setPosterLabel = posterLabel;
+        share.frameGuide = EnsureFrameGuide(canvasGo.transform);
+        EditorUtility.SetDirty(share);
+
+        EditorSceneManager.MarkSceneDirty(net.gameObject.scene);
+        EditorSceneManager.SaveOpenScenes();
+        Debug.Log("LaserTag: picture calibration added and scene saved.");
+    }
+
+    // Creates a bottom-left button, or moves and relabels it if it already exists.
+    // The click handler is added only once, so running the menu again is safe.
+    static void EnsureButton(Transform canvas, string name, string text, float y, Color color,
+                             UnityAction onClick, out Text label)
+    {
+        Transform existing = canvas.Find(name);
+        GameObject go;
+        bool isNew = existing == null;
+        if (isNew)
         {
-            var go = new GameObject("ScanButton", typeof(RectTransform), typeof(Image), typeof(Button));
-            go.transform.SetParent(canvasGo.transform, false);
-            var rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(0, -490);
-            rt.sizeDelta = new Vector2(500, 120);
-            go.GetComponent<Image>().color = new Color(0.55f, 0.25f, 0.75f, 0.9f);
+            go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(canvas, false);
 
             var txtGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
             txtGo.transform.SetParent(go.transform, false);
@@ -138,19 +168,71 @@ public static class LaserTagPictureSetup
             trt.anchorMin = Vector2.zero;
             trt.anchorMax = Vector2.one;
             trt.offsetMin = trt.offsetMax = Vector2.zero;
-            var txt = txtGo.GetComponent<Text>();
-            txt.text = "SCAN PICTURE";
-            txt.alignment = TextAnchor.MiddleCenter;
-            txt.fontSize = 44;
-            txt.color = Color.white;
-            txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-
-            UnityEventTools.AddPersistentListener(go.GetComponent<Button>().onClick,
-                                                  new UnityAction(cal.StartScan));
+            var t = txtGo.GetComponent<Text>();
+            t.text = text;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.fontSize = 34;
+            t.color = Color.white;
+            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        }
+        else
+        {
+            go = existing.gameObject;
         }
 
-        EditorSceneManager.MarkSceneDirty(net.gameObject.scene);
-        EditorSceneManager.SaveOpenScenes();
-        Debug.Log("LaserTag: picture calibration added and scene saved.");
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = rt.anchorMax = Vector2.zero;
+        rt.pivot = Vector2.zero;
+        rt.anchoredPosition = new Vector2(20f, y);
+        rt.sizeDelta = new Vector2(360f, 100f);
+        go.GetComponent<Image>().color = color;
+
+        label = go.transform.Find("Label") != null ? go.transform.Find("Label").GetComponent<Text>() : null;
+        if (label != null) label.fontSize = 34;
+
+        if (isNew)
+            UnityEventTools.AddPersistentListener(go.GetComponent<Button>().onClick, onClick);
+        EditorUtility.SetDirty(go);
+    }
+
+    // A square outline (four thin bars) in the middle of the screen. PosterShare
+    // sizes and shows it while the host is lining up the poster.
+    static RectTransform EnsureFrameGuide(Transform canvas)
+    {
+        Transform existing = canvas.Find("PosterFrame");
+        if (existing != null) return existing.GetComponent<RectTransform>();
+
+        var go = new GameObject("PosterFrame", typeof(RectTransform));
+        go.transform.SetParent(canvas, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = new Vector2(600f, 600f);
+
+        Color c = new Color(1f, 0.85f, 0.1f, 0.95f);
+        Bar(go.transform, "Top",    new Vector2(0, 1), new Vector2(1, 1), new Vector2(0.5f, 1f),   new Vector2(0, 8), c);
+        Bar(go.transform, "Bottom", new Vector2(0, 0), new Vector2(1, 0), new Vector2(0.5f, 0f),   new Vector2(0, 8), c);
+        Bar(go.transform, "Left",   new Vector2(0, 0), new Vector2(0, 1), new Vector2(0f, 0.5f),   new Vector2(8, 0), c);
+        Bar(go.transform, "Right",  new Vector2(1, 0), new Vector2(1, 1), new Vector2(1f, 0.5f),   new Vector2(8, 0), c);
+
+        go.SetActive(false);
+        return rt;
+    }
+
+    static void Bar(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax,
+                    Vector2 pivot, Vector2 size, Color color)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(parent, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = anchorMin;
+        rt.anchorMax = anchorMax;
+        rt.pivot = pivot;
+        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = size;
+        var img = go.GetComponent<Image>();
+        img.color = color;
+        img.raycastTarget = false;   // never block taps on the buttons underneath
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
@@ -19,6 +20,82 @@ public class ImageCalibrator : MonoBehaviour
     bool scanning;
     float seenFor, scanStart;
 
+    // Runtime poster (see PosterShare): a photo added to a new image library
+    // while the app runs. The library is swapped in once ARCore accepts it.
+    MutableRuntimeReferenceImageLibrary pendingLib;
+    AddReferenceImageJobState pendingJob;
+    bool adding;
+    Action<bool, string> addDone;
+
+    // Adds a photo as the picture to scan. widthMeters = real width of what the
+    // photo shows (0 = unknown, ARCore estimates it). done(true, "") when ARCore
+    // accepted it, done(false, reason) when it cannot be used.
+    public bool AddPoster(Texture2D tex, float widthMeters, string imageName, Action<bool, string> done)
+    {
+        if (imageManager == null || tex == null)
+        {
+            if (done != null) done(false, "Picture tracking is not set up. Run LaserTag > 5 in Unity.");
+            return false;
+        }
+        if (adding)
+        {
+            if (done != null) done(false, "Still checking the previous poster.");
+            return false;
+        }
+
+        try
+        {
+            var lib = imageManager.CreateRuntimeLibrary() as MutableRuntimeReferenceImageLibrary;
+            if (lib == null)
+            {
+                if (done != null) done(false, "This phone cannot add pictures while the app is running.");
+                return false;
+            }
+            pendingJob = lib.ScheduleAddImageWithValidationJob(
+                tex, imageName, widthMeters > 0f ? (float?)widthMeters : null);
+            pendingLib = lib;
+            addDone = done;
+            adding = true;
+            return true;
+        }
+        catch (Exception e)
+        {
+            if (done != null) done(false, "Poster error: " + e.Message);
+            return false;
+        }
+    }
+
+    void CheckPendingPoster()
+    {
+        AddReferenceImageJobStatus st = pendingJob.status;
+        if (st == AddReferenceImageJobStatus.None || st == AddReferenceImageJobStatus.Pending) return;
+
+        adding = false;
+        Action<bool, string> cb = addDone;
+        addDone = null;
+
+        if (st == AddReferenceImageJobStatus.Success)
+        {
+            try
+            {
+                imageManager.referenceLibrary = pendingLib;
+            }
+            catch (Exception e)
+            {
+                if (cb != null) cb(false, "Could not use the poster: " + e.Message);
+                return;
+            }
+            if (cb != null) cb(true, "");
+        }
+        else
+        {
+            string why = st == AddReferenceImageJobStatus.ErrorInvalidImage
+                ? "Not enough detail to recognise (too plain, blurry or too small)."
+                : "ARCore could not add the picture.";
+            if (cb != null) cb(false, why);
+        }
+    }
+
     // Hook to the SCAN PICTURE button.
     public void StartScan()
     {
@@ -30,6 +107,8 @@ public class ImageCalibrator : MonoBehaviour
 
     void Update()
     {
+        if (adding) CheckPendingPoster();
+
         if (!scanning || imageManager == null) return;
 
         if (Time.time - scanStart > scanTimeout)
