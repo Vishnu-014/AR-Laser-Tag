@@ -163,10 +163,7 @@ public sealed class PersonDetectionManager : MonoBehaviour
         {
             // The camera provider supplies an RGB24 640x640 texture. Sentis
             // converts it to NCHW float values normalized to [0,1].
-            TextureConverter.ToTensor(
-                image,
-                inputTensor,
-                new TextureTransform().SetTensorLayout(TensorLayout.NCHW));
+            TextureConverter.ToTensor(image, inputTensor);
 
             inferenceStartedAt = Time.realtimeSinceStartup;
             worker.Schedule(inputTensor);
