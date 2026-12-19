@@ -4,12 +4,9 @@ using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
 /// <summary>
-/// Acquires AR camera CPU-image metadata at a controlled rate.
-///
-/// This first implementation deliberately does not convert pixels or run
-/// inference. It verifies that AR Foundation can provide camera frames and
-/// safely releases every acquired XRCpuImage. Image conversion and model
-/// preprocessing will be added in a later milestone.
+/// Throttles AR camera CPU-image acquisition and asynchronously converts frames
+/// to a reusable RGB texture for on-device inference. The native CPU image is
+/// disposed immediately after the async conversion request is created.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class CameraFrameProvider : MonoBehaviour
@@ -19,25 +16,31 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
     [Header("Capture")]
     [SerializeField, Min(1f)] private float targetCaptureFps = 5f;
+    [SerializeField, Range(160, 1280)] private int inferenceImageSize = 640;
+    [SerializeField] private bool mirrorY = true;
     [SerializeField] private bool logFrameAcquisition;
 
     [Header("Diagnostics")]
-    [SerializeField] private bool showOnScreenDiagnostics = true;
+    [SerializeField] private bool showOnScreenDiagnostics;
 
     private float nextCaptureTime;
     private bool subscribed;
+    private bool conversionPending;
+    private XRCpuImage.AsyncConversion pendingConversion;
+    private CameraFrameInfo pendingFrameInfo;
+    private Texture2D convertedTexture;
+    private int conversionFailureCount;
 
     public int AcquiredFrameCount { get; private set; }
     public int UnavailableFrameCount { get; private set; }
+    public int ConversionFailureCount => conversionFailureCount;
     public int LastFrameWidth { get; private set; }
     public int LastFrameHeight { get; private set; }
     public double LastCaptureTime { get; private set; }
+    public bool IsConversionPending => conversionPending;
 
-    /// <summary>
-    /// Raised after a CPU image was successfully acquired and its metadata read.
-    /// The image has already been disposed when subscribers receive this event.
-    /// </summary>
     public event Action<CameraFrameInfo> FrameMetadataCaptured;
+    public event Action<CameraFrameInfo, Texture2D> FrameImageCaptured;
 
     public struct CameraFrameInfo
     {
@@ -53,27 +56,42 @@ public sealed class CameraFrameProvider : MonoBehaviour
             cameraManager = FindFirstObjectByType<ARCameraManager>();
     }
 
-    private void OnEnable()
+    private void OnEnable() => Subscribe();
+
+    private void Update()
     {
-        Subscribe();
+        CompletePendingConversion();
     }
 
     private void OnDisable()
     {
         Unsubscribe();
+        DisposePendingConversion();
     }
 
     private void OnDestroy()
     {
         Unsubscribe();
+        DisposePendingConversion();
+
+        if (convertedTexture != null)
+        {
+            Destroy(convertedTexture);
+            convertedTexture = null;
+        }
     }
 
     private void Subscribe()
     {
-        if (subscribed || cameraManager == null)
+        if (subscribed)
+            return;
+
+        if (cameraManager == null)
+            cameraManager = FindFirstObjectByType<ARCameraManager>();
+
+        if (cameraManager == null)
         {
-            if (cameraManager == null)
-                Debug.LogError("[CameraFrameProvider] ARCameraManager reference is missing.", this);
+            Debug.LogError("[CameraFrameProvider] ARCameraManager reference is missing.", this);
             return;
         }
 
@@ -92,20 +110,16 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
     private void OnCameraFrameReceived(ARCameraFrameEventArgs eventArgs)
     {
-        if (Time.unscaledTime < nextCaptureTime)
+        if (conversionPending || Time.unscaledTime < nextCaptureTime)
             return;
 
-        float safeFps = Mathf.Max(1f, targetCaptureFps);
-        nextCaptureTime = Time.unscaledTime + (1f / safeFps);
+        nextCaptureTime = Time.unscaledTime + 1f / Mathf.Max(1f, targetCaptureFps);
 
-        if (cameraManager == null ||
-            !cameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
+        if (cameraManager == null || !cameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
         {
             UnavailableFrameCount++;
             return;
         }
-
-        CameraFrameInfo frameInfo;
 
         try
         {
@@ -114,29 +128,99 @@ public sealed class CameraFrameProvider : MonoBehaviour
             LastCaptureTime = Time.realtimeSinceStartupAsDouble;
             AcquiredFrameCount++;
 
-            frameInfo = new CameraFrameInfo
+            pendingFrameInfo = new CameraFrameInfo
             {
                 FrameNumber = AcquiredFrameCount,
-                Width = LastFrameWidth,
-                Height = LastFrameHeight,
+                Width = image.width,
+                Height = image.height,
                 CaptureTime = LastCaptureTime
             };
+
+            FrameMetadataCaptured?.Invoke(pendingFrameInfo);
+
+            var conversionParams = new XRCpuImage.ConversionParams
+            {
+                inputRect = new RectInt(0, 0, image.width, image.height),
+                outputDimensions = new Vector2Int(inferenceImageSize, inferenceImageSize),
+                outputFormat = TextureFormat.RGB24,
+                transformation = mirrorY
+                    ? XRCpuImage.Transformation.MirrorY
+                    : XRCpuImage.Transformation.None
+            };
+
+            pendingConversion = image.ConvertAsync(conversionParams);
+            conversionPending = true;
+        }
+        catch (Exception exception)
+        {
+            conversionFailureCount++;
+            Debug.LogWarning($"[CameraFrameProvider] Could not start image conversion: {exception.Message}", this);
         }
         finally
         {
-            // XRCpuImage owns native resources. Always release them, including
-            // when metadata handling throws an exception.
+            // ConvertAsync owns its conversion data; the acquired CPU image can
+            // be released immediately and must not be retained by subscribers.
             image.Dispose();
         }
 
         if (logFrameAcquisition)
-        {
-            Debug.Log(
-                $"[CameraFrameProvider] Frame {frameInfo.FrameNumber}: " +
-                $"{frameInfo.Width}x{frameInfo.Height}");
-        }
+            Debug.Log($"[CameraFrameProvider] Frame {pendingFrameInfo.FrameNumber}: {pendingFrameInfo.Width}x{pendingFrameInfo.Height}", this);
+    }
 
-        FrameMetadataCaptured?.Invoke(frameInfo);
+    private void CompletePendingConversion()
+    {
+        if (!conversionPending || pendingConversion.status == XRCpuImage.AsyncConversionStatus.Processing)
+            return;
+
+        try
+        {
+            if (pendingConversion.status != XRCpuImage.AsyncConversionStatus.Ready)
+            {
+                conversionFailureCount++;
+                return;
+            }
+
+            var pixels = pendingConversion.GetData<byte>();
+            int size = inferenceImageSize;
+
+            if (convertedTexture == null || convertedTexture.width != size || convertedTexture.height != size)
+            {
+                if (convertedTexture != null)
+                    Destroy(convertedTexture);
+
+                convertedTexture = new Texture2D(size, size, TextureFormat.RGB24, false, false)
+                {
+                    name = "AR Camera Inference Frame",
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+            }
+
+            convertedTexture.LoadRawTextureData(pixels);
+            convertedTexture.Apply(false, false);
+            FrameImageCaptured?.Invoke(pendingFrameInfo, convertedTexture);
+        }
+        catch (Exception exception)
+        {
+            conversionFailureCount++;
+            Debug.LogWarning($"[CameraFrameProvider] Image conversion failed: {exception.Message}", this);
+        }
+        finally
+        {
+            pendingConversion.Dispose();
+            pendingConversion = default;
+            conversionPending = false;
+        }
+    }
+
+    private void DisposePendingConversion()
+    {
+        if (!conversionPending)
+            return;
+
+        pendingConversion.Dispose();
+        pendingConversion = default;
+        conversionPending = false;
     }
 
     private void OnGUI()
@@ -144,26 +228,17 @@ public sealed class CameraFrameProvider : MonoBehaviour
         if (!showOnScreenDiagnostics)
             return;
 
-        const float width = 310f;
+        const float width = 300f;
         const float height = 112f;
-        GUI.Box(new Rect(12f, 12f, width, height), "AR CAMERA DIAGNOSTICS");
-
+        GUI.Box(new Rect(12f, 12f, width, height), "AR CAMERA");
         string managerState = cameraManager == null
             ? "ARCameraManager: MISSING"
             : subscribed ? "ARCameraManager: subscribed" : "ARCameraManager: not subscribed";
-
-        string message =
-            managerState + "\\n" +
-            $"Frames acquired: {AcquiredFrameCount}\\n" +
-            $"Last image: {LastFrameWidth} x {LastFrameHeight}\\n" +
-            $"Unavailable: {UnavailableFrameCount} | Target: {targetCaptureFps:0.#} FPS";
-
-        GUI.Label(new Rect(24f, 38f, width - 24f, height - 38f), message);
+        GUI.Label(new Rect(24f, 38f, width - 24f, height - 38f),
+            $"{managerState}\nFrames: {AcquiredFrameCount} | Unavailable: {UnavailableFrameCount}\n" +
+            $"Source: {LastFrameWidth} x {LastFrameHeight}\nConversion failures: {conversionFailureCount}");
     }
 
-    /// <summary>
-    /// Allows a scene/controller to change the capture throttle at runtime.
-    /// </summary>
     public void SetTargetCaptureFps(float fps)
     {
         targetCaptureFps = Mathf.Max(1f, fps);
