@@ -135,11 +135,11 @@ public static class LaserTagPictureSetup
         // the detection panel at the top right). Bottom to top:
         // SCAN PICTURE, WIDTH, SET POSTER.
         Text scanLabel, widthLabel, posterLabel;
-        EnsureButton(canvasGo.transform, "ScanButton", "SCAN PICTURE", 20,
+        EnsureButton(canvasGo.transform, "ScanButton", "SCAN PICTURE", 150,
                      new Color(0.55f, 0.25f, 0.75f, 0.9f), cal.StartScan, out scanLabel);
-        EnsureButton(canvasGo.transform, "WidthButton", "WIDTH: AUTO", 132,
+        EnsureButton(canvasGo.transform, "WidthButton", "WIDTH: AUTO", 262,
                      new Color(0.25f, 0.35f, 0.45f, 0.9f), share.OnWidthPressed, out widthLabel);
-        EnsureButton(canvasGo.transform, "SetPosterButton", "SET POSTER", 244,
+        EnsureButton(canvasGo.transform, "SetPosterButton", "SET POSTER", 374,
                      new Color(0.85f, 0.45f, 0.1f, 0.9f), share.OnSetPosterPressed, out posterLabel);
         share.widthLabel = widthLabel;
         share.setPosterLabel = posterLabel;

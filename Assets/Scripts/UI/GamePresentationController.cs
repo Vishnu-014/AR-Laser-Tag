@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public sealed class GamePresentationController : MonoBehaviour
 {
     [Header("Layout")]
-    [SerializeField] private float topMargin = 28f;
+    [SerializeField] private float bottomMargin = 28f;   // HOST / JOIN / CALIBRATE row sits this far above the screen bottom
     [SerializeField] private float sideMargin = 24f;
     [SerializeField] private float buttonHeight = 58f;
     [SerializeField] private float buttonGap = 10f;
@@ -72,15 +72,19 @@ public sealed class GamePresentationController : MonoBehaviour
         float gap = buttonGap;
         float each = (available - gap * 2f) / 3f;
 
-        Place(host, new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(sideMargin, -topMargin), new Vector2(each, buttonHeight));
-        Place(join, new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(sideMargin + each + gap, -topMargin), new Vector2(each, buttonHeight));
-        Place(calibrate, new Vector2(0f, 1f), new Vector2(0f, 1f),
-            new Vector2(sideMargin + (each + gap) * 2f, -topMargin), new Vector2(each, buttonHeight));
+        // Bottom row: HOST | JOIN | CALIBRATE. The top of the screen stays free
+        // for the status text.
+        Place(host, new Vector2(0f, 0f), new Vector2(0f, 0f),
+            new Vector2(sideMargin, bottomMargin), new Vector2(each, buttonHeight));
+        Place(join, new Vector2(0f, 0f), new Vector2(0f, 0f),
+            new Vector2(sideMargin + each + gap, bottomMargin), new Vector2(each, buttonHeight));
+        Place(calibrate, new Vector2(0f, 0f), new Vector2(0f, 0f),
+            new Vector2(sideMargin + (each + gap) * 2f, bottomMargin), new Vector2(each, buttonHeight));
 
+        // FIRE sits just above that row, in the middle.
         Place(fire, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-            new Vector2(0f, 34f), new Vector2(Mathf.Min(fireButtonWidth, available), 76f));
+            new Vector2(0f, bottomMargin + buttonHeight + 20f),
+            new Vector2(Mathf.Min(fireButtonWidth, available), 76f));
     }
 
     private static void Place(Button button, Vector2 anchorMin, Vector2 anchorMax,
