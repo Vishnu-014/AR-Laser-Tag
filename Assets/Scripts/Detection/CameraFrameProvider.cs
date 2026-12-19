@@ -24,7 +24,6 @@ public sealed class CameraFrameProvider : MonoBehaviour
     [SerializeField] private bool showOnScreenDiagnostics;
 
     private float nextCaptureTime;
-    private bool subscribed;
     private bool conversionPending;
     private XRCpuImage.AsyncConversion pendingConversion;
     private CameraFrameInfo pendingFrameInfo;
@@ -56,22 +55,21 @@ public sealed class CameraFrameProvider : MonoBehaviour
             cameraManager = FindAnyObjectByType<ARCameraManager>();
     }
 
-    private void OnEnable() => Subscribe();
+    private void OnEnable() { }
 
     private void Update()
     {
         CompletePendingConversion();
+        TryAcquireLatestFrame();
     }
 
     private void OnDisable()
     {
-        Unsubscribe();
         DisposePendingConversion();
     }
 
     private void OnDestroy()
     {
-        Unsubscribe();
         DisposePendingConversion();
 
         if (convertedTexture != null)
@@ -81,41 +79,21 @@ public sealed class CameraFrameProvider : MonoBehaviour
         }
     }
 
-    private void Subscribe()
-    {
-        if (subscribed)
-            return;
-
-        if (cameraManager == null)
-            cameraManager = FindAnyObjectByType<ARCameraManager>();
-
-        if (cameraManager == null)
-        {
-            Debug.LogError("[CameraFrameProvider] ARCameraManager reference is missing.", this);
-            return;
-        }
-
-        cameraManager.frameReceived += OnCameraFrameReceived;
-        subscribed = true;
-    }
-
-    private void Unsubscribe()
-    {
-        if (!subscribed || cameraManager == null)
-            return;
-
-        cameraManager.frameReceived -= OnCameraFrameReceived;
-        subscribed = false;
-    }
-
-    private void OnCameraFrameReceived(ARCameraFrameEventArgs eventArgs)
+    // Poll the AR camera manager at a controlled rate instead of relying only
+    // on frameReceived. Some device/provider combinations do not deliver that
+    // callback reliably even while the AR camera background is rendering.
+    private void TryAcquireLatestFrame()
     {
         if (conversionPending || Time.unscaledTime < nextCaptureTime)
             return;
 
         nextCaptureTime = Time.unscaledTime + 1f / Mathf.Max(1f, targetCaptureFps);
 
-        if (cameraManager == null || !cameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
+        if (cameraManager == null)
+            cameraManager = FindAnyObjectByType<ARCameraManager>();
+
+        if (cameraManager == null || !cameraManager.enabled ||
+            !cameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
         {
             UnavailableFrameCount++;
             return;
@@ -154,17 +132,15 @@ public sealed class CameraFrameProvider : MonoBehaviour
         catch (Exception exception)
         {
             conversionFailureCount++;
-            Debug.LogWarning($"[CameraFrameProvider] Could not start image conversion: {exception.Message}", this);
+            Debug.LogWarning($"[CameraFrameProvider] Could not start image conversion: {exception}", this);
         }
         finally
         {
-            // ConvertAsync owns its conversion data; the acquired CPU image can
-            // be released immediately and must not be retained by subscribers.
             image.Dispose();
         }
 
         if (logFrameAcquisition)
-            Debug.Log($"[CameraFrameProvider] Frame {pendingFrameInfo.FrameNumber}: {pendingFrameInfo.Width}x{pendingFrameInfo.Height}", this);
+            Debug.Log($"[CameraFrameProvider] Acquired frame {pendingFrameInfo.FrameNumber}: {pendingFrameInfo.Width}x{pendingFrameInfo.Height}", this);
     }
 
     private void CompletePendingConversion()
@@ -243,7 +219,7 @@ public sealed class CameraFrameProvider : MonoBehaviour
         GUI.Box(new Rect(12f, 12f, width, height), "AR CAMERA");
         string managerState = cameraManager == null
             ? "ARCameraManager: MISSING"
-            : subscribed ? "ARCameraManager: subscribed" : "ARCameraManager: not subscribed";
+            : cameraManager.enabled ? "ARCameraManager: enabled (polling)" : "ARCameraManager: disabled";
         GUI.Label(new Rect(24f, 38f, width - 24f, height - 38f),
             $"{managerState}\nFrames: {AcquiredFrameCount} | Unavailable: {UnavailableFrameCount}\n" +
             $"Source: {LastFrameWidth} x {LastFrameHeight}\nConversion failures: {conversionFailureCount}");
