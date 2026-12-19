@@ -39,6 +39,7 @@ public sealed class PersonDetectionManager : MonoBehaviour
     private Tensor<float> scoresOutput;
     private Tensor<float> boxesOutput;
     private bool readbackPending;
+    private bool hasStarted;
     private float inferenceStartedAt;
     private float lastInferenceCompletedAt;
     private string runtimeStatus = "Waiting for model";
@@ -85,10 +86,14 @@ public sealed class PersonDetectionManager : MonoBehaviour
 
         if (frameProvider != null)
             frameProvider.FrameImageCaptured += OnFrameImageCaptured;
+
+        if (hasStarted && worker == null)
+            InitializeModel();
     }
 
     private void Start()
     {
+        hasStarted = true;
         InitializeModel();
     }
 
@@ -197,13 +202,11 @@ public sealed class PersonDetectionManager : MonoBehaviour
 
         try
         {
-            // ReadbackRequest was issued after scheduling. ReadbackAndClone is
-            // immediate once the async request completes and gives CPU tensors
-            // that can safely be downloaded without blocking on GPU work.
-            using Tensor<float> scoresCpu = scoresOutput.ReadbackAndClone();
-            using Tensor<float> boxesCpu = boxesOutput.ReadbackAndClone();
-            float[] scores = scoresCpu.DownloadToArray();
-            float[] boxes = boxesCpu.DownloadToArray();
+            // Both ReadbackRequest operations have completed before this
+            // method is called, so DownloadToArray reads the CPU copies without
+            // waiting for GPU work on the main thread.
+            float[] scores = scoresOutput.DownloadToArray();
+            float[] boxes = boxesOutput.DownloadToArray();
 
             if (scores.Length < QueryCount * ClassCount || boxes.Length < QueryCount * 4)
                 throw new InvalidOperationException(
