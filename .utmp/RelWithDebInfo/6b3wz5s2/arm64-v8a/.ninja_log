@@ -1,10 +1,19 @@
 # ninja log v5
-0	1414	1797659422284883381	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	5fcde830fcf88e88
-1	1543	1797659422413807316	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	400f88543fd861dd
-4	1546	1797659422412810235	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	f5ae8de89b86026f
-2	1560	1797659422431337940	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	cd84419aeca47d3f
-4	1619	1797659422490265130	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	2609373633c63a40
-1	1676	1797659422547774614	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	425dc112be7bf4c9
-6	1862	1797659422734058035	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	125028439d83c87d
 1	1999	1797659422871161867	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	19c16323455aa03a
+6	1862	1797659422734058035	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	125028439d83c87d
+1	1676	1797659422547774614	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	425dc112be7bf4c9
+4	1619	1797659422490265130	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	2609373633c63a40
+2	1560	1797659422431337940	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	cd84419aeca47d3f
 1999	2075	1797659422947676764	/Users/vishnu/AR Laser Tag/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6b3wz5s2/obj/arm64-v8a/libgame.so	a4e54671dc43ea69
+4	1546	1797659422412810235	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	f5ae8de89b86026f
+1	1543	1797659422413807316	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	400f88543fd861dd
+0	1414	1797659422284883381	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	5fcde830fcf88e88
+7	1596	1797690159403488406	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	5fcde830fcf88e88
+7	1640	1797690159450366041	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	400f88543fd861dd
+5	1646	1797690159458447702	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	cd84419aeca47d3f
+5	1692	1797690159500653298	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	f5ae8de89b86026f
+5	1699	1797690159509686250	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	2609373633c63a40
+8	1781	1797690159593799650	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	425dc112be7bf4c9
+6	1931	1797690159735359052	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	125028439d83c87d
+4	2035	1797690159846457892	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	19c16323455aa03a
+2035	2122	1797690159933297374	/Users/vishnu/AR Laser Tag/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6b3wz5s2/obj/arm64-v8a/libgame.so	a4e54671dc43ea69
