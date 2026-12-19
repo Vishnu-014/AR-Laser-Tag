@@ -212,6 +212,7 @@ GameObject:
   - component: {fileID: 132712461}
   - component: {fileID: 132712460}
   - component: {fileID: 132712459}
+  - component: {fileID: 2026121901}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -417,6 +418,22 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 132712457}
   m_Enabled: 1
+--- !u!114 &2026121901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132712457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b1c6e2f4a7d48c5a0e3f6b2d8c19475, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraManager: {fileID: 132712461}
+  targetCaptureFps: 5
+  logFrameAcquisition: 0
+  statusText: {fileID: 145062987}
 --- !u!4 &132712463
 Transform:
   m_ObjectHideFlags: 0
