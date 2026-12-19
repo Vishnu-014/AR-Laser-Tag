@@ -340,8 +340,10 @@ public sealed class PersonDetectionManager : MonoBehaviour
         {
             const float width = 300f;
             const float height = 126f;
-            GUI.Box(new Rect(Screen.width - width - 12f, 12f, width, height), "PERSON DETECTION");
-            GUI.Label(new Rect(Screen.width - width, 38f, width - 20f, height - 30f),
+            // Keep diagnostics below the top-row game controls.
+            const float diagnosticsTop = 112f;
+            GUI.Box(new Rect(Screen.width - width - 12f, diagnosticsTop, width, height), "PERSON DETECTION");
+            GUI.Label(new Rect(Screen.width - width, diagnosticsTop + 26f, width - 20f, height - 30f),
                 $"Status: {runtimeStatus}\nBackend: {backendName}\n" +
                 $"Frames: {FramesReceived} | Inferences: {InferenceCount}\n" +
                 $"People: {detections.Count} | Skipped: {SkippedFrames}\n" +
