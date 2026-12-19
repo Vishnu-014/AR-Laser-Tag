@@ -36,6 +36,11 @@ public class PosterShare : MonoBehaviour
     public Text setPosterLabel;
     public Text widthLabel;
 
+    [Header("Buttons")]
+    // Off by default: calibrate with the CALIBRATE button (stand together and tap).
+    // Tick this in the Inspector to show SET POSTER / WIDTH / SCAN PICTURE again.
+    public bool showPosterTools = false;
+
     [Header("Photo")]
     public float frameFraction = 0.9f; // square side as a share of the screen's shorter side
     public int maxPhotoSide = 640;
@@ -81,6 +86,19 @@ public class PosterShare : MonoBehaviour
         if (viewCamera == null && cameraManager != null) viewCamera = cameraManager.GetComponent<Camera>();
         if (frameGuide != null) frameGuide.gameObject.SetActive(false);
         RefreshLabels();
+
+        if (!showPosterTools)
+        {
+            HideButton("ScanButton");
+            HideButton("WidthButton");
+            HideButton("SetPosterButton");
+        }
+    }
+
+    static void HideButton(string objectName)
+    {
+        GameObject go = GameObject.Find(objectName);
+        if (go != null) go.SetActive(false);
     }
 
     // ---------- buttons ----------
