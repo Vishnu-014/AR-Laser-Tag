@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
+using Unity.Collections;
 
 /// <summary>
 /// Throttles AR camera CPU-image acquisition and asynchronously converts frames
@@ -25,7 +26,6 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
     private float nextCaptureTime;
     private bool conversionPending;
-    private XRCpuImage.AsyncConversion pendingConversion;
     private CameraFrameInfo pendingFrameInfo;
     private Texture2D convertedTexture;
     private int conversionFailureCount;
@@ -59,18 +59,15 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
     private void Update()
     {
-        CompletePendingConversion();
         TryAcquireLatestFrame();
     }
 
     private void OnDisable()
     {
-        DisposePendingConversion();
     }
 
     private void OnDestroy()
     {
-        DisposePendingConversion();
 
         if (convertedTexture != null)
         {
@@ -126,8 +123,8 @@ public sealed class CameraFrameProvider : MonoBehaviour
                     : XRCpuImage.Transformation.None
             };
 
-            pendingConversion = image.ConvertAsync(conversionParams);
             conversionPending = true;
+            image.ConvertAsync(conversionParams, OnImageConversionComplete);
         }
         catch (Exception exception)
         {
@@ -143,38 +140,48 @@ public sealed class CameraFrameProvider : MonoBehaviour
             Debug.Log($"[CameraFrameProvider] Acquired frame {pendingFrameInfo.FrameNumber}: {pendingFrameInfo.Width}x{pendingFrameInfo.Height}", this);
     }
 
-    private void CompletePendingConversion()
+    // The callback overload avoids polling AsyncConversion.status. Unity
+    // guarantees the NativeArray is valid for the duration of this callback,
+    // so copy it into managed memory before returning.
+    private void OnImageConversionComplete(
+        XRCpuImage.AsyncConversionStatus status,
+        XRCpuImage.ConversionParams conversionParams,
+        NativeArray<byte> data)
     {
-        if (!conversionPending)
-            return;
-
-        // Both Pending and Processing mean the asynchronous conversion is not
-        // finished yet. Do not count either state as a conversion failure.
-        XRCpuImage.AsyncConversionStatus status = pendingConversion.status;
-        if (status == XRCpuImage.AsyncConversionStatus.Pending ||
-            status == XRCpuImage.AsyncConversionStatus.Processing)
-            return;
-
         try
         {
-            if (pendingConversion.status != XRCpuImage.AsyncConversionStatus.Ready)
+            if (status != XRCpuImage.AsyncConversionStatus.Ready)
             {
                 conversionFailureCount++;
                 Debug.LogWarning(
-                    $"[CameraFrameProvider] Async image conversion ended with status: {pendingConversion.status}",
+                    $"[CameraFrameProvider] Camera conversion callback failed: {status}. " +
+                    $"Source={LastFrameWidth}x{LastFrameHeight}, output={conversionParams.outputDimensions}.",
                     this);
                 return;
             }
 
-            var pixels = pendingConversion.GetData<byte>();
-            int size = inferenceImageSize;
+            int expectedBytes = conversionParams.outputDimensions.x *
+                                conversionParams.outputDimensions.y * 3;
+            if (!data.IsCreated || data.Length < expectedBytes)
+            {
+                conversionFailureCount++;
+                Debug.LogWarning(
+                    $"[CameraFrameProvider] Converted frame has unexpected data length. " +
+                    $"Expected at least {expectedBytes}, received {(data.IsCreated ? data.Length : 0)}.",
+                    this);
+                return;
+            }
 
-            if (convertedTexture == null || convertedTexture.width != size || convertedTexture.height != size)
+            int sizeX = conversionParams.outputDimensions.x;
+            int sizeY = conversionParams.outputDimensions.y;
+            if (convertedTexture == null ||
+                convertedTexture.width != sizeX ||
+                convertedTexture.height != sizeY)
             {
                 if (convertedTexture != null)
                     Destroy(convertedTexture);
 
-                convertedTexture = new Texture2D(size, size, TextureFormat.RGB24, false, false)
+                convertedTexture = new Texture2D(sizeX, sizeY, TextureFormat.RGB24, false, false)
                 {
                     name = "AR Camera Inference Frame",
                     filterMode = FilterMode.Bilinear,
@@ -182,31 +189,21 @@ public sealed class CameraFrameProvider : MonoBehaviour
                 };
             }
 
-            convertedTexture.LoadRawTextureData(pixels);
+            byte[] pixelBytes = new byte[data.Length];
+            data.CopyTo(pixelBytes);
+            convertedTexture.LoadRawTextureData(pixelBytes);
             convertedTexture.Apply(false, false);
             FrameImageCaptured?.Invoke(pendingFrameInfo, convertedTexture);
         }
         catch (Exception exception)
         {
             conversionFailureCount++;
-            Debug.LogWarning($"[CameraFrameProvider] Image conversion failed: {exception.Message}", this);
+            Debug.LogError($"[CameraFrameProvider] Processing converted camera frame failed: {exception}", this);
         }
         finally
         {
-            pendingConversion.Dispose();
-            pendingConversion = default;
             conversionPending = false;
         }
-    }
-
-    private void DisposePendingConversion()
-    {
-        if (!conversionPending)
-            return;
-
-        pendingConversion.Dispose();
-        pendingConversion = default;
-        conversionPending = false;
     }
 
     private void OnGUI()
