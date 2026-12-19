@@ -169,7 +169,14 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
     private void CompletePendingConversion()
     {
-        if (!conversionPending || pendingConversion.status == XRCpuImage.AsyncConversionStatus.Processing)
+        if (!conversionPending)
+            return;
+
+        // Both Pending and Processing mean the asynchronous conversion is not
+        // finished yet. Do not count either state as a conversion failure.
+        XRCpuImage.AsyncConversionStatus status = pendingConversion.status;
+        if (status == XRCpuImage.AsyncConversionStatus.Pending ||
+            status == XRCpuImage.AsyncConversionStatus.Processing)
             return;
 
         try
@@ -177,6 +184,9 @@ public sealed class CameraFrameProvider : MonoBehaviour
             if (pendingConversion.status != XRCpuImage.AsyncConversionStatus.Ready)
             {
                 conversionFailureCount++;
+                Debug.LogWarning(
+                    $"[CameraFrameProvider] Async image conversion ended with status: {pendingConversion.status}",
+                    this);
                 return;
             }
 
