@@ -24,7 +24,7 @@ public class TargetSpawner : MonoBehaviour
         if (timer < interval) return;
         timer = 0f;
 
-        if (FindObjectsByType<Target>().Length >= maxTargets) return;
+        if (FindObjectsByType<Target>(FindObjectsInactive.Exclude).Length >= maxTargets) return;
 
         // Random direction around the player on the ground plane.
         float angle = Random.Range(0f, 360f);
