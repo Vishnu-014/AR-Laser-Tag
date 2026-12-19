@@ -147,7 +147,7 @@ Acceptance:
 
 Tasks:
 - [x] M1-001 Add a throttled AR camera frame acquisition component that records frame dimensions/count/time and disposes every acquired CPU image.
-- [ ] M1-002 Wire the component into the existing Main scene's Main Camera / ARCameraManager and expose a useful status readout.
+- [x] M1-002 Wire the component into the existing Main scene's Main Camera / ARCameraManager; show a separate on-screen diagnostics panel.
 - [ ] M1-003 Verify Android camera permission, AR session startup, frame acquisition and pause/resume on a physical ARCore-supported device.
 - [ ] M1-004 Add error/status handling for missing manager, unavailable CPU image, permission denial and unsupported device.
 - [ ] M1-005 Record measured acquisition FPS, CPU cost and memory stability on at least one Android phone.
@@ -354,7 +354,8 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | Date | Agent | Task | Status | Branch / PR | Summary | Evidence |
 |---|---|---|---|---|---|---|
 | 2026-12-19 | ChatGPT | M0 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Inspected existing Unity settings, scene and scripts; added shared plan and agent workflow. | Repository source inspection; no Unity build run. |
-| 2026-12-19 | ChatGPT | M1-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added throttled AR camera CPU-image metadata acquisition component. | Source review only; Android device test NOT RUN. |
+| 2026-12-19 | ChatGPT | M1-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added throttled AR camera CPU-image metadata acquisition component. | Source review only; Unity/device tests NOT RUN. |
+| 2026-12-19 | ChatGPT | M1-002 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Attached provider to existing Main Camera and added separate diagnostics overlay at 5 FPS. | Scene YAML/script reference review; Unity compile and Android tests NOT RUN. |
 
 ---
 
