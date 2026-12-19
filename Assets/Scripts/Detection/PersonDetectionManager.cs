@@ -197,8 +197,13 @@ public sealed class PersonDetectionManager : MonoBehaviour
 
         try
         {
-            float[] scores = scoresOutput.DownloadToArray();
-            float[] boxes = boxesOutput.DownloadToArray();
+            // ReadbackRequest was issued after scheduling. ReadbackAndClone is
+            // immediate once the async request completes and gives CPU tensors
+            // that can safely be downloaded without blocking on GPU work.
+            using Tensor<float> scoresCpu = scoresOutput.ReadbackAndClone();
+            using Tensor<float> boxesCpu = boxesOutput.ReadbackAndClone();
+            float[] scores = scoresCpu.DownloadToArray();
+            float[] boxes = boxesCpu.DownloadToArray();
 
             if (scores.Length < QueryCount * ClassCount || boxes.Length < QueryCount * 4)
                 throw new InvalidOperationException(
