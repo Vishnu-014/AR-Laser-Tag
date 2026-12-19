@@ -42,6 +42,9 @@ public class NetManager : MonoBehaviour
     public int damage = 20;             // per hit on another player
     public float shotCooldown = 0.2f;   // minimum seconds between one player's shots
 
+    // Extra line for the status text, set by ImageCalibrator.
+    public string extraStatus = "";
+
     public Role CurrentRole { get; private set; } = Role.None;
     public int MyHp { get { return myHp; } }
     public int MyKills { get { return myKills; } }
@@ -131,6 +134,15 @@ public class NetManager : MonoBehaviour
     {
         originPos = arCamera.transform.position;
         originYaw = Heading(arCamera.transform);
+        calibrated = true;
+    }
+
+    // Used by ImageCalibrator: both phones set the shared zero point to the
+    // same printed picture, so the position and direction match exactly.
+    public void CalibrateFromPose(Vector3 pos, float yawDegrees)
+    {
+        originPos = pos;
+        originYaw = yawDegrees;
         calibrated = true;
     }
 
@@ -524,6 +536,7 @@ public class NetManager : MonoBehaviour
                 s = "Tap HOST on one phone, JOIN on the other";
                 break;
         }
+        if (extraStatus.Length > 0) s += "\n" + extraStatus;
         if (showDebug && calibrated && CurrentRole != Role.None)
         {
             GetMyShared(out Vector3 me, out float myYaw);
