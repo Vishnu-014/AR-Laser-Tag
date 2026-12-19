@@ -10,8 +10,8 @@ public static class LaserTagShootingSetup
     [MenuItem("LaserTag/4 Add shooting between players")]
     public static void AddShooting()
     {
-        NetManager net = Object.FindFirstObjectByType<NetManager>();
-        Shooter shooter = Object.FindFirstObjectByType<Shooter>();
+        NetManager net = Object.FindAnyObjectByType<NetManager>();
+        Shooter shooter = Object.FindAnyObjectByType<Shooter>();
         GameObject canvasGo = GameObject.Find("Canvas");
         if (net == null || shooter == null || canvasGo == null)
         {

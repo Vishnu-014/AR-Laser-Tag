@@ -52,9 +52,9 @@ public static class LaserTagPictureSetup
     [MenuItem("LaserTag/5 Add picture calibration")]
     public static void AddPictureCalibration()
     {
-        NetManager net = Object.FindFirstObjectByType<NetManager>();
+        NetManager net = Object.FindAnyObjectByType<NetManager>();
         GameObject canvasGo = GameObject.Find("Canvas");
-        Unity.XR.CoreUtils.XROrigin origin = Object.FindFirstObjectByType<Unity.XR.CoreUtils.XROrigin>();
+        Unity.XR.CoreUtils.XROrigin origin = Object.FindAnyObjectByType<Unity.XR.CoreUtils.XROrigin>();
         if (net == null || canvasGo == null || origin == null)
         {
             Debug.LogError("LaserTag: open Assets/Scenes/Main and run steps 2 and 3 first.");
@@ -111,7 +111,9 @@ public static class LaserTagPictureSetup
         // Image tracking on the XR Origin.
         var manager = origin.GetComponent<ARTrackedImageManager>();
         if (manager == null) manager = origin.gameObject.AddComponent<ARTrackedImageManager>();
+#pragma warning disable CS0618   // setter is obsolete in AR Foundation 6.7 but still works
         manager.referenceLibrary = lib;
+#pragma warning restore CS0618
         EditorUtility.SetDirty(manager);
 
         // The calibrator, next to NetManager.
@@ -126,7 +128,7 @@ public static class LaserTagPictureSetup
         if (share == null) share = net.gameObject.AddComponent<PosterShare>();
         share.net = net;
         share.calibrator = cal;
-        share.cameraManager = Object.FindFirstObjectByType<ARCameraManager>();
+        share.cameraManager = Object.FindAnyObjectByType<ARCameraManager>();
         if (share.cameraManager != null) share.viewCamera = share.cameraManager.GetComponent<Camera>();
 
         // Three buttons stacked at the bottom-left (clear of FIRE in the middle and

@@ -45,7 +45,13 @@ public class ImageCalibrator : MonoBehaviour
 
         try
         {
+            // CreateRuntimeLibrary and the referenceLibrary setter are marked
+            // obsolete in AR Foundation 6.7 (async replacements exist) but still
+            // work. Kept on purpose so this compiles on the project's 6.7.1;
+            // moving to the async versions is a later clean-up.
+#pragma warning disable CS0618
             var lib = imageManager.CreateRuntimeLibrary() as MutableRuntimeReferenceImageLibrary;
+#pragma warning restore CS0618
             if (lib == null)
             {
                 if (done != null) done(false, "This phone cannot add pictures while the app is running.");
@@ -78,7 +84,9 @@ public class ImageCalibrator : MonoBehaviour
         {
             try
             {
+#pragma warning disable CS0618
                 imageManager.referenceLibrary = pendingLib;
+#pragma warning restore CS0618
             }
             catch (Exception e)
             {
@@ -119,9 +127,10 @@ public class ImageCalibrator : MonoBehaviour
         }
 
         ARTrackedImage found = null;
-        foreach (var kv in imageManager.trackables)
+        // AR Foundation 6: the collection gives the tracked images directly.
+        foreach (ARTrackedImage image in imageManager.trackables)
         {
-            if (kv.Value.trackingState == TrackingState.Tracking) { found = kv.Value; break; }
+            if (image.trackingState == TrackingState.Tracking) { found = image; break; }
         }
 
         if (found == null) { seenFor = 0f; return; }

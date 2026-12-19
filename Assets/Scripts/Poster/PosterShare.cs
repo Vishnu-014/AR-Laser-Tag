@@ -77,7 +77,7 @@ public class PosterShare : MonoBehaviour
 
     void Start()
     {
-        if (cameraManager == null) cameraManager = FindFirstObjectByType<ARCameraManager>();
+        if (cameraManager == null) cameraManager = FindAnyObjectByType<ARCameraManager>();
         if (viewCamera == null && cameraManager != null) viewCamera = cameraManager.GetComponent<Camera>();
         if (frameGuide != null) frameGuide.gameObject.SetActive(false);
         RefreshLabels();
