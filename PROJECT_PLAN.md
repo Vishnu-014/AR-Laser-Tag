@@ -1,0 +1,370 @@
+# AR Laser Tag — Shared Project Plan & Agent Handoff
+
+> **This file is the single source of truth for requirements, architecture, milestone progress, task ownership, decisions, and verification.**
+> Every AI agent and human contributor must read this file before making changes and update it when work changes status.
+>
+> Repository: https://github.com/Vishnu-014/AR-Laser-Tag  
+> Integration branch: `feature/ar-laser-tag-foundation`  
+> Production branch: `main` (do not commit or merge directly without owner approval)
+
+---
+
+## 1. Project goal
+
+Build an Android-first, indoor, multiplayer augmented-reality laser-tag game using Unity and AR Foundation. Players use their phones as AR viewers/controllers. The game detects visible people, identifies registered players using unique physical markers, estimates their positions relative to a shared physical reference, and processes simulated laser-tag hits through an authoritative game session.
+
+The first deliverable is **reliable on-device camera frame acquisition and person detection**, not a complete multiplayer game.
+
+### Product requirements
+
+- Android is the first supported platform.
+- Use the existing Unity project and scene; do not recreate the project.
+- Indoor coordinate sharing must use a common visual reference / shared AR reference. Per-device AR world coordinates must never be compared as if they were already aligned.
+- Each player has a unique visual marker. Marker identity must be associated with the corresponding detected person/body.
+- Person detection and body/instance segmentation are the first gameplay computer-vision priorities.
+- Run inference locally on the Android device for the initial implementation; do not require cloud inference for normal gameplay.
+- A hit must not be registered when target identity or detection confidence is insufficient.
+- Use software-only simulated laser effects. No physical laser hardware is required.
+- The game must support a target of up to 10 players, subject to device/network performance validation.
+- Game rules, player health, team rules, hit validation and score must ultimately be authoritative at the host/session authority, not trusted from arbitrary clients.
+- Handle camera permission denial, unsupported AR devices, AR tracking loss, marker loss, network disconnects and app pause/resume gracefully.
+- Respect privacy: no face recognition is required or planned.
+
+### Initial game-rule defaults (configurable; not final product decisions)
+
+- 100 health points per player.
+- 20 damage per accepted hit.
+- Five hits to eliminate.
+- Friendly fire disabled.
+- Initial detection inference target: 5 FPS on a mid-range Android device, then benchmark 10–15 FPS.
+- Initial playable test: two devices; scale to four, six and then ten devices.
+
+---
+
+## 2. Repository baseline (inspected)
+
+### Existing project configuration
+
+| Item | Existing value |
+|---|---|
+| Unity editor | 6000.7.1f1 |
+| AR Foundation | 6.7.1 |
+| ARCore XR Plugin | 6.7.1 |
+| Input System | 6.7.0 |
+| Render pipeline | URP 17.7.0 |
+| Main scene | `Assets/Scenes/Main.unity` |
+
+Keep these versions initially. Do not upgrade Unity or AR packages as part of an unrelated task.
+
+### Existing scene objects
+
+The current `Main.unity` includes an EventSystem, Main Camera with AR camera components, AR Session, XR Origin, Canvas, Crosshair, StatusText, CalibrateButton, FireButton, JoinButton, HostButton, and a Game object with existing gameplay components.
+
+### Existing scripts
+
+| File | Existing behavior | Planned treatment |
+|---|---|---|
+| `Assets/Scripts/NetManager.cs` | UDP host/join, manual local-origin calibration, peer avatars | Preserve initially; later harden and replace calibration with shared-reference coordinates |
+| `Assets/Scripts/Shooter.cs` | Centre-screen physics raycast against Unity Target colliders | Preserve for virtual-target prototype; later route real-player hits through validated detection results |
+| `Assets/Scripts/Target.cs` | Basic health for virtual target | Preserve as a test target; later generalize game health state |
+| `Assets/Scripts/TargetSpawner.cs` | Spawns virtual targets after AR tracking starts | Preserve for AR smoke tests; disable in real-player mode |
+
+**Known limitations:** current UDP messages are unauthenticated; manual calibration does not guarantee robust shared AR coordinates; current raycasts cannot hit a real person without a corresponding virtual representation; virtual target health is not a multiplayer-authoritative player health system.
+
+---
+
+## 3. Architecture and data flow
+
+Keep these responsibilities separate. A detected human is not automatically a registered player, and a player marker is not itself a body detection.
+
+1. **AR/camera input:** AR Foundation / ARCore provides camera frames and local camera pose.
+2. **Preprocessing:** convert camera image data to the model's required pixel format, rotation and dimensions.
+3. **Person detection:** model returns person boxes, confidence, class and frame metadata.
+4. **Segmentation:** produce per-person masks, preferably using an instance-segmentation model if its Android performance is acceptable.
+5. **Temporal tracking:** associate detections across frames; do not use an unstable per-frame list index as a player ID.
+6. **Marker identity:** detect unique player markers and associate each marker to the correct body detection. Preserve an explicit Unknown identity state.
+7. **Shared localization:** estimate camera/player pose in a common marker/reference coordinate system; monitor drift and tracking confidence.
+8. **Combat:** map crosshair/aim to current detection and mask, resolve player identity, check confidence/rules, then emit a hit request.
+9. **Session authority:** validate session membership, teams, cooldowns, hit freshness and health; publish accepted game state.
+10. **UI/feedback:** display camera/AR state, detection overlays, identity, health, score and simulated effects.
+
+### Suggested data contracts
+
+- `CameraFrameInfo`: frame number, width, height, capture time, image rotation/format when available.
+- `PersonDetection`: frame number, normalized bounding box, class, confidence.
+- `PersonMask`: frame number, mask dimensions/data, associated detection/track key.
+- `PlayerTrack`: stable local track key, latest box/mask, last-seen time, confidence.
+- `PlayerIdentity`: registered player ID, marker ID, confidence, last-confirmed time, identity state.
+- `SharedPose`: position/rotation relative to the common reference, timestamp and tracking quality.
+- `HitRequest`: shooter ID, target ID, frame/timestamp, aim evidence and session sequence.
+- `HitResult`: accepted/rejected, reason, authoritative health/score revision.
+
+Use explicit units and coordinate-space names. Prefer normalized image coordinates for image overlays; clearly distinguish image coordinates, camera coordinates, AR local coordinates and shared-reference coordinates.
+
+---
+
+## 4. Package and dependency policy
+
+Already present: AR Foundation 6.7.1, ARCore XR Plugin 6.7.1, Input System 6.7.0 and URP 17.7.0.
+
+Add dependencies only when a task requires them and record exact package/version, source, license and Android compatibility here before merging.
+
+Candidates to evaluate (not yet approved/installed):
+- Unity Inference Engine (Sentis successor/package naming depends on Unity release): local ONNX model inference.
+- AprilTag or ArUco detector: robust fiducial marker detection and pose.
+- Unity Test Framework: EditMode and PlayMode tests, if not already available.
+- ARCore Extensions / Cloud Anchors: optional later evaluation, not a Phase 1 dependency.
+
+Do not install multiple competing CV runtimes. Select one detector/inference path after a small Android benchmark. Verify package compatibility with Unity 6000.7.1f1 and AR Foundation 6.7.1 before adding it.
+
+---
+
+## 5. Milestones and acceptance criteria
+
+Status vocabulary:
+- `TODO`: not started.
+- `IN_PROGRESS`: actively being implemented.
+- `IMPLEMENTED`: code/config exists, but required verification is not complete.
+- `VERIFIED`: acceptance criteria passed with recorded evidence.
+- `BLOCKED`: waiting on a dependency, device, decision or external issue.
+- `DEFERRED`: intentionally postponed with a reason.
+
+A milestone is not complete merely because code compiles. Device-specific acceptance criteria require real Android-device evidence.
+
+### M0 — Repository foundation and collaboration
+
+**Goal:** establish a stable shared project plan and multi-agent workflow.
+
+Acceptance:
+- [x] Baseline Unity settings, main scene and existing scripts inspected.
+- [x] Shared canonical plan and status tracker added.
+- [x] Agent handoff instructions added for Claude and Codex/ChatGPT-style agents.
+- [ ] Branch protection / PR review policy configured by repository owner (optional but recommended).
+
+### M1 — Camera frame acquisition (CURRENT)
+
+**Goal:** safely acquire camera CPU-image metadata from the existing AR Camera Manager at a configurable rate, without leaking image resources or blocking the Unity main thread.
+
+Tasks:
+- [x] M1-001 Add a throttled AR camera frame acquisition component that records frame dimensions/count/time and disposes every acquired CPU image.
+- [x] M1-002 Wire the component into the existing Main scene's Main Camera / ARCameraManager; show a separate on-screen diagnostics panel.
+- [ ] M1-003 Complete Android verification: camera permission flow, sustained frame acquisition, pause/resume and 10-minute stability. (Initial successful runtime screenshot received; full acceptance still pending.)
+- [ ] M1-004 Add error/status handling for missing manager, unavailable CPU image, permission denial and unsupported device.
+- [ ] M1-005 Record measured acquisition FPS, CPU cost and memory stability on at least one Android phone.
+
+Acceptance:
+- Camera frames can be acquired repeatedly on a supported Android device.
+- Every successfully acquired XRCpuImage is disposed exactly once.
+- Capture throttling is configurable (initial target 5 FPS).
+- No unbounded allocations or growing native image resource usage during a 10-minute test.
+- App remains responsive; no synchronous model inference or expensive conversion on the main thread.
+
+### M2 — Person detection
+
+Tasks:
+- [ ] M2-001 Select and document an Android-compatible person detection model/runtime.
+- [ ] M2-002 Implement image conversion/preprocessing (orientation, channel order, normalization, resize).
+- [ ] M2-003 Implement inference wrapper and model lifecycle.
+- [ ] M2-004 Define PersonDetection output contract and confidence thresholds.
+- [ ] M2-005 Draw normalized bounding boxes over the camera view.
+- [ ] M2-006 Test one person, multiple people, partial occlusion, movement and low light.
+- [ ] M2-007 Benchmark latency, FPS, CPU/GPU use and memory on target phones.
+
+Acceptance:
+- Correctly detects one and multiple people in test scenes.
+- Boxes align with the camera image in portrait and landscape orientations.
+- Confidence and inference timing are visible in debug UI.
+- No crash or memory growth during a 10-minute test.
+- Record model name/version, input size, measured FPS and known limitations.
+
+### M3 — Body / instance segmentation
+
+Tasks:
+- [ ] M3-001 Select segmentation model; prefer one instance-segmentation model if practical.
+- [ ] M3-002 Implement mask output and association to each detection.
+- [ ] M3-003 Render debug masks with adjustable opacity.
+- [ ] M3-004 Handle overlapping people and partial visibility.
+- [ ] M3-005 Benchmark combined detection + segmentation on Android.
+
+Acceptance:
+- Masks distinguish visible person pixels from background.
+- Each mask maps to the correct detection/track.
+- Overlay is correctly aligned after camera rotation/cropping.
+- Runtime meets agreed device performance budget.
+
+### M4 — Temporal tracking and player markers
+
+Tasks:
+- [ ] M4-001 Implement stable local person tracks across frames.
+- [ ] M4-002 Evaluate AprilTag/ArUco detector and choose one implementation.
+- [ ] M4-003 Define printable player marker IDs and marker physical size.
+- [ ] M4-004 Detect markers and estimate marker pose/quality.
+- [ ] M4-005 Associate marker to the correct person detection/mask.
+- [ ] M4-006 Implement registration, duplicate-marker rejection and Unknown identity state.
+- [ ] M4-007 Handle temporary marker occlusion and re-identification.
+
+Acceptance:
+- Marker IDs map to the correct visible body.
+- One marker cannot identify two players simultaneously.
+- Low-confidence/ambiguous associations remain Unknown and cannot cause hits.
+- Temporary occlusion does not immediately create a new player identity.
+
+### M5 — Shared indoor coordinate reference
+
+Tasks:
+- [ ] M5-001 Select common printed calibration marker / reference layout.
+- [ ] M5-002 Implement marker-relative camera pose calculation.
+- [ ] M5-003 Define coordinate convention, origin, scale, units and handedness.
+- [ ] M5-004 Integrate shared pose with existing NetManager without assuming local AR spaces align.
+- [ ] M5-005 Test two devices at known positions/orientations.
+- [ ] M5-006 Add tracking-loss, drift and recalibration state handling.
+- [ ] M5-007 Evaluate Cloud Anchors only if marker-based localization is insufficient.
+
+Acceptance:
+- Two devices observing the same reference express poses in the same coordinate frame within a documented tolerance.
+- Tracking loss is surfaced; stale poses are not treated as current.
+- Recalibration does not silently teleport or corrupt player state.
+- Test report documents accuracy and environmental limits.
+
+### M6 — Combat / hit validation
+
+Tasks:
+- [ ] M6-001 Replace direct real-player physics raycast assumptions with detection/mask-based aim evaluation.
+- [ ] M6-002 Resolve the aimed body to a stable track and registered player identity.
+- [ ] M6-003 Add confidence, freshness, range and team validation.
+- [ ] M6-004 Add hit cooldown and duplicate-event protection.
+- [ ] M6-005 Implement authoritative health, elimination and score updates.
+- [ ] M6-006 Preserve virtual Target/Shooter mode for development smoke tests.
+- [ ] M6-007 Add visual/audio/haptic simulated hit feedback.
+
+Acceptance:
+- No hit is accepted for unknown or stale identity.
+- Friendly fire follows configured rules.
+- Replayed/duplicate hit requests cannot apply repeated damage.
+- Client cannot directly set another player's health.
+- Test hit/miss, occlusion, cooldown, team and tracking-loss cases.
+
+### M7 — Multiplayer and session reliability
+
+Tasks:
+- [ ] M7-001 Document current UDP protocol and its limitations.
+- [ ] M7-002 Introduce versioned message schema, sequence numbers and timestamps.
+- [ ] M7-003 Add session identity and player registration.
+- [ ] M7-004 Add host-authoritative validation of hit/game events.
+- [ ] M7-005 Add pose interpolation and stale-peer handling.
+- [ ] M7-006 Add reconnect, host loss and app pause/resume handling.
+- [ ] M7-007 Test two, four, six and ten devices on a dedicated Wi-Fi/hotspot setup.
+- [ ] M7-008 Evaluate dedicated backend only if host-authoritative LAN design is insufficient.
+
+Acceptance:
+- Players join with unique session IDs.
+- State updates are validated and versioned.
+- Disconnect/reconnect does not duplicate players or corrupt score.
+- Host authority owns health, teams, hits and results.
+- Ten-device target is tested and limitations documented.
+
+### M8 — UX, performance, release hardening
+
+Tasks:
+- [ ] M8-001 Build registration/lobby/team selection UI.
+- [ ] M8-002 Build detection/marker/tracking diagnostics screen.
+- [ ] M8-003 Build HUD, health, scoreboard, timer and results.
+- [ ] M8-004 Add onboarding and safe-play guidance.
+- [ ] M8-005 Profile thermal behavior, battery, frame time and memory.
+- [ ] M8-006 Test a full game session and failure/recovery scenarios.
+- [ ] M8-007 Document Android build/signing/release process.
+
+Acceptance:
+- Full match can start, run, end and show correct results.
+- App recovers gracefully from camera/network interruptions.
+- Performance and supported-device requirements are documented.
+- No known critical crash or game-state corruption remains.
+
+---
+
+## 6. Current task details
+
+### M1-001 — Camera frame acquisition component
+
+**Status:** IMPLEMENTED — Android device verification pending  
+**Implementation:** `Assets/Scripts/Detection/CameraFrameProvider.cs`  
+**Scope:** subscribe to the existing ARCameraManager frame event, throttle CPU-image acquisition, capture width/height/frame count/time, dispose the acquired XRCpuImage in a finally block, and expose status for later diagnostics.  
+**Not included yet:** pixel conversion, inference, model execution, scene wiring or proof of Android device behavior.  
+**Verification evidence:** source added on the integration branch; no physical-device test has been run by this change.  
+**Next task:** M1-002 wire the component into `Assets/Scenes/Main.unity` and expose status; then M1-003 physical Android validation.
+
+---
+
+## 7. Multi-agent collaboration rules (mandatory)
+
+This repository may be used by ChatGPT, Claude Code, Codex, or other agents in unrelated sessions/accounts. Do not depend on chat memory. This file is the handoff.
+
+### Before starting any task
+
+1. Read `PROJECT_PLAN.md`, `AGENTS.md` and `CLAUDE.md` (the latter two point back to this canonical plan).
+2. Fetch the latest integration branch. Do not assume a branch or local checkout is current.
+3. Check this file's task table and recent commits/PRs.
+4. Claim a task by changing its status to `IN_PROGRESS`, adding agent name/identifier, branch and date. If another agent owns it, choose a different unclaimed task or coordinate first.
+5. Work only on the task's scope. Do not silently change product requirements or package versions.
+
+### Branch and merge policy
+
+- Integration branch: `feature/ar-laser-tag-foundation`.
+- Production branch: `main`.
+- Agents must not push directly to `main`.
+- For parallel work, each agent creates a task branch from the latest integration branch, e.g. `agent/claude/M1-002-scene-wiring` or `agent/chatgpt/M2-001-model-evaluation`.
+- Open a PR from the task branch into `feature/ar-laser-tag-foundation`.
+- Do not merge another agent's branch automatically. The repository owner/coordinator reviews and merges.
+- Avoid two agents editing the same file at the same time. In particular, only one coordinator should update this canonical plan at a time.
+- Once integration branch is tested and approved, the repository owner creates/reviews a PR into `main`.
+
+### Required task completion report
+
+For every task, update the matching task entry in this file with:
+- status (`IMPLEMENTED` or `VERIFIED`, never claim VERIFIED without evidence);
+- agent/tool identity (e.g. Claude Code, ChatGPT, human);
+- branch and PR/commit link;
+- files changed;
+- tests executed and exact result;
+- Android device/model/Android version for device tests;
+- known limitations and next task.
+
+If you cannot run Unity or Android device tests, explicitly say **NOT RUN** and leave the task at IMPLEMENTED or IN_PROGRESS.
+
+### Conflict and safety rules
+
+- Never overwrite another agent's unmerged work.
+- Before updating this plan, fetch the latest branch version and reconcile changes.
+- Never mark a milestone complete while any required acceptance criterion is unverified.
+- Do not add guessed package versions, fake test results, fake performance numbers or invented device evidence.
+- Preserve existing working scene/gameplay behavior unless the task explicitly replaces it.
+- Keep changes small, buildable and reviewable.
+- No direct commits to `main`; no automatic merge to `main`.
+
+### Status update format
+
+Append a short entry under **Progress log** whenever a meaningful change is made:
+
+`YYYY-MM-DD | Agent | Task ID | Status | Branch/PR | Summary | Tests/evidence`
+
+---
+
+## 8. Progress log
+
+| Date | Agent | Task | Status | Branch / PR | Summary | Evidence |
+|---|---|---|---|---|---|---|
+| 2026-12-19 | ChatGPT | M0 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Inspected existing Unity settings, scene and scripts; added shared plan and agent workflow. | Repository source inspection; no Unity build run. |
+| 2026-12-19 | ChatGPT | M1-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added throttled AR camera CPU-image metadata acquisition component. | Source review only; Unity/device tests NOT RUN. |
+| 2026-12-19 | ChatGPT | M1-002 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Attached provider to existing Main Camera and added separate diagnostics overlay at 5 FPS. | Scene YAML/script reference review; Unity compile and Android tests NOT RUN. |
+| 2026-12-19 | User | M1-003 | IN_PROGRESS | `feature/ar-laser-tag-foundation` | Supplied screenshot of built Android app showing live camera background, ARCameraManager subscribed and non-zero CPU-image acquisition count. | Initial runtime acquisition evidenced; sustained/lifecycle tests still pending. Diagnostics overlay overlaps top HUD instruction. |
+
+---
+
+## 9. Immediate next actions
+
+1. M1-002: wire `CameraFrameProvider` into the existing Main Camera / ARCameraManager in `Main.unity` and expose a status label.
+2. M1-003: build and run on a physical ARCore-supported Android phone; verify permissions, frame events, pause/resume and no image resource leak.
+3. M1-004: add explicit diagnostics for permission denial, unavailable CPU images and unsupported AR.
+4. Only after M1 is verified, begin M2 model selection and person detection.
+
+**Do not start body segmentation, marker identity or multiplayer hit processing until camera acquisition is verified on Android.**
