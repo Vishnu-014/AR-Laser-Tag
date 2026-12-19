@@ -108,10 +108,18 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
             FrameMetadataCaptured?.Invoke(pendingFrameInfo);
 
+            // XRCpuImage does not upscale during conversion: output dimensions
+            // must fit inside the source image. Most ARCore streams are 4:3
+            // (for example 640x480), while the detector tensor is square.
+            // Convert at the source aspect ratio here; TextureConverter.ToTensor
+            // resizes this texture to the model's 640x640 input tensor.
+            var outputWidth = Mathf.Min(inferenceImageSize, image.width);
+            var outputHeight = Mathf.Min(inferenceImageSize, image.height);
+
             var conversionParams = new XRCpuImage.ConversionParams
             {
                 inputRect = new RectInt(0, 0, image.width, image.height),
-                outputDimensions = new Vector2Int(inferenceImageSize, inferenceImageSize),
+                outputDimensions = new Vector2Int(outputWidth, outputHeight),
                 outputFormat = TextureFormat.RGB24,
                 transformation = mirrorY
                     ? XRCpuImage.Transformation.MirrorY
