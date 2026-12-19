@@ -62,13 +62,8 @@ public sealed class CameraFrameProvider : MonoBehaviour
         TryAcquireLatestFrame();
     }
 
-    private void OnDisable()
-    {
-    }
-
     private void OnDestroy()
     {
-
         if (convertedTexture != null)
         {
             Destroy(convertedTexture);
@@ -128,6 +123,7 @@ public sealed class CameraFrameProvider : MonoBehaviour
         }
         catch (Exception exception)
         {
+            conversionPending = false;
             conversionFailureCount++;
             Debug.LogWarning($"[CameraFrameProvider] Could not start image conversion: {exception}", this);
         }
