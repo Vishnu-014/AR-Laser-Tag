@@ -6,6 +6,7 @@ using System.Net.Sockets;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.XR.ARFoundation;
 
 // Phones on the same Wi-Fi or hotspot share positions and shoot each other.
 // One phone is the HOST (it keeps health and kills), the others JOIN.
@@ -52,6 +53,7 @@ public class NetManager : MonoBehaviour
         public float yaw;        // shared yaw (degrees)
         public float lastSeen;
         public bool placed;
+        public bool tracking = true;   // false while that phone's AR tracking is lost
         public int hp = 100;     // host side only
         public int kills;        // host side only
         public GameObject avatar;
@@ -219,7 +221,7 @@ public class NetManager : MonoBehaviour
         {
             if (hostEp == null || !calibrated) return;
             GetMyShared(out Vector3 s, out float yaw);
-            Send("POS|" + F(s.x) + "|" + F(s.y) + "|" + F(s.z) + "|" + F(yaw), hostEp);
+            Send("POS|" + F(s.x) + "|" + F(s.y) + "|" + F(s.z) + "|" + F(yaw) + "|" + (IsTracking ? "1" : "0"), hostEp);
         }
         else if (CurrentRole == Role.Host)
         {
@@ -236,19 +238,26 @@ public class NetManager : MonoBehaviour
         if (calibrated)
         {
             GetMyShared(out Vector3 s, out float yaw);
-            sb.Append('|').Append(Entry(0, s, yaw));
+            sb.Append('|').Append(Entry(0, s, yaw, IsTracking));
         }
         foreach (var kv in peers)
         {
             if (kv.Key == recipientId) continue;
-            sb.Append('|').Append(Entry(kv.Key, kv.Value.pos, kv.Value.yaw));
+            sb.Append('|').Append(Entry(kv.Key, kv.Value.pos, kv.Value.yaw, kv.Value.tracking));
         }
         return sb.ToString();
     }
 
-    static string Entry(int id, Vector3 p, float yaw)
+    static string Entry(int id, Vector3 p, float yaw, bool tracking)
     {
-        return id + "," + F(p.x) + "," + F(p.y) + "," + F(p.z) + "," + F(yaw);
+        return id + "," + F(p.x) + "," + F(p.y) + "," + F(p.z) + "," + F(yaw) + "," + (tracking ? "1" : "0");
+    }
+
+    // True while ARCore knows where this phone is. When it is false (camera
+    // covered, blank wall, moving too fast) the position stops updating.
+    static bool IsTracking
+    {
+        get { return ARSession.state == ARSessionState.SessionTracking; }
     }
 
     static string F(float v) { return v.ToString("F2", Inv); }
@@ -285,6 +294,7 @@ public class NetManager : MonoBehaviour
                     Peer peer = GetPeer(id);
                     peer.pos = new Vector3(P(p[1]), P(p[2]), P(p[3]));
                     peer.yaw = P(p[4]);
+                    peer.tracking = p.Length < 6 || p[5] == "1";
                     peer.lastSeen = Time.time;
                 }
                 break;
@@ -317,6 +327,7 @@ public class NetManager : MonoBehaviour
                         Peer peer = GetPeer(id);
                         peer.pos = new Vector3(P(e[1]), P(e[2]), P(e[3]));
                         peer.yaw = P(e[4]);
+                        peer.tracking = e.Length < 6 || e[5] == "1";
                         peer.lastSeen = Time.time;
                     }
                     var gone = new List<int>();
@@ -424,8 +435,9 @@ public class NetManager : MonoBehaviour
             Peer peer = kv.Value;
             if (peer.avatar == null) continue;
 
-            peer.avatar.SetActive(calibrated);
-            if (!calibrated) continue;
+            bool show = calibrated && peer.tracking;
+            peer.avatar.SetActive(show);
+            if (!show) continue;
 
             Vector3 target = FromShared(peer.pos) + Vector3.up * avatarYOffset;
             Transform t = peer.avatar.transform;
@@ -487,6 +499,8 @@ public class NetManager : MonoBehaviour
     {
         string cal = calibrated ? "calibrated" : "NOT calibrated: tap CALIBRATE";
         string s;
+        string warn = (CurrentRole != Role.None && !IsTracking)
+            ? "TRACKING LOST: move slowly and show the room\n" : "";
         switch (CurrentRole)
         {
             case Role.Host:
@@ -516,9 +530,9 @@ public class NetManager : MonoBehaviour
             s += "\nme " + F(me.x) + "," + F(me.z) + " (" + F(myYaw) + ")";
             foreach (var kv in peers)
                 s += " | P" + kv.Key + " " + F(kv.Value.pos.x) + "," + F(kv.Value.pos.z) +
-                     " (" + F(kv.Value.yaw) + ")";
+                     " (" + F(kv.Value.yaw) + ")" + (kv.Value.tracking ? "" : " LOST");
         }
         if (error.Length > 0) s += "\n" + error;
-        return s;
+        return warn + s;
     }
 }
