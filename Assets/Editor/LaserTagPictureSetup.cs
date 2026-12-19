@@ -9,13 +9,45 @@ using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
 // Adds picture-scan calibration to the open scene (Assets/Scenes/Main):
-// builds the image library from Assets/Markers/LaserTagMarker.png, adds the
-// image tracking manager to the XR Origin, and adds a SCAN PICTURE button.
+// builds the image library, adds the image tracking manager to the XR Origin,
+// and adds a SCAN PICTURE button.
+//
+// Which picture is used:
+//   1. Your own photo of a poster or object in the room: put it in
+//      Assets/Markers and name it  RoomPoster_<width>cm.jpg  (or .png), for
+//      example  RoomPoster_60cm.jpg  = a poster that is 60 cm wide in real life.
+//      If you leave out the width (RoomPoster.jpg) the size is unknown and
+//      ARCore estimates it, which is less accurate.
+//   2. Otherwise the printed LaserTagMarker.png (20 cm wide).
 public static class LaserTagPictureSetup
 {
     const string MarkerPath = "Assets/Markers/LaserTagMarker.png";
     const string LibraryPath = "Assets/Markers/LaserTagImages.asset";
-    const float MarkerWidthMeters = 0.20f;   // print the picture exactly this wide
+    const float MarkerWidthMeters = 0.20f;   // printed picture: print exactly this wide
+
+    // Finds Assets/Markers/RoomPoster*.jpg|jpeg|png. Returns null if none.
+    static string FindRoomPoster()
+    {
+        string[] guids = AssetDatabase.FindAssets("RoomPoster t:Texture2D", new[] { "Assets/Markers" });
+        foreach (string g in guids)
+        {
+            string p = AssetDatabase.GUIDToAssetPath(g);
+            if (System.IO.Path.GetFileName(p).StartsWith("RoomPoster")) return p;
+        }
+        return null;
+    }
+
+    // "RoomPoster_60cm.jpg" -> 0.60. Returns 0 when no width is in the name.
+    static float WidthFromName(string path)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(
+            System.IO.Path.GetFileNameWithoutExtension(path), @"_(\d+(?:\.\d+)?)cm$");
+        if (!m.Success) return 0f;
+        float cm;
+        if (!float.TryParse(m.Groups[1].Value, System.Globalization.NumberStyles.Float,
+                            System.Globalization.CultureInfo.InvariantCulture, out cm)) return 0f;
+        return cm / 100f;
+    }
 
     [MenuItem("LaserTag/5 Add picture calibration")]
     public static void AddPictureCalibration()
@@ -29,15 +61,27 @@ public static class LaserTagPictureSetup
             return;
         }
 
-        AssetDatabase.ImportAsset(MarkerPath);
-        Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(MarkerPath);
+        string picturePath = FindRoomPoster();
+        float widthMeters;
+        if (picturePath != null)
+        {
+            widthMeters = WidthFromName(picturePath);
+        }
+        else
+        {
+            picturePath = MarkerPath;
+            widthMeters = MarkerWidthMeters;
+        }
+
+        AssetDatabase.ImportAsset(picturePath);
+        Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(picturePath);
         if (tex == null)
         {
-            Debug.LogError("LaserTag: " + MarkerPath + " not found.");
+            Debug.LogError("LaserTag: " + picturePath + " not found.");
             return;
         }
 
-        // Image library with the one picture, 20 cm wide.
+        // Image library with the one picture.
         var lib = AssetDatabase.LoadAssetAtPath<XRReferenceImageLibrary>(LibraryPath);
         if (lib == null)
         {
@@ -46,12 +90,23 @@ public static class LaserTagPictureSetup
         }
         while (lib.count > 0) lib.RemoveAt(0);
         lib.Add();
-        lib.SetName(0, "LaserTagMarker");
+        lib.SetName(0, System.IO.Path.GetFileNameWithoutExtension(picturePath));
         lib.SetTexture(0, tex, true);
-        lib.SetSpecifySize(0, true);
-        lib.SetSize(0, new Vector2(MarkerWidthMeters, MarkerWidthMeters));
+        if (widthMeters > 0f)
+        {
+            // Keep the photo's own proportions; only the width is known.
+            float height = widthMeters * tex.height / tex.width;
+            lib.SetSpecifySize(0, true);
+            lib.SetSize(0, new Vector2(widthMeters, height));
+        }
+        else
+        {
+            lib.SetSpecifySize(0, false);
+        }
         EditorUtility.SetDirty(lib);
         AssetDatabase.SaveAssets();
+        Debug.Log("LaserTag: using picture " + picturePath +
+                  (widthMeters > 0f ? " (" + (widthMeters * 100f) + " cm wide)" : " (size unknown, less accurate)"));
 
         // Image tracking on the XR Origin.
         var manager = origin.GetComponent<ARTrackedImageManager>();

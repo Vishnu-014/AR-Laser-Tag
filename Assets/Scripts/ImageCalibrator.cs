@@ -6,7 +6,9 @@ using UnityEngine.XR.ARSubsystems;
 // Both phones scan the SAME picture, so they get the same zero point and the
 // same forward direction. Scan again at any time to re-sync after drift.
 //
-// Put the picture on a wall (or stand it upright), printed 20 cm wide.
+// The "picture" can be the printed LaserTagMarker, or any detailed poster or
+// object already in the room (see LaserTagPictureSetup). It must stay in the
+// same place and be flat (on a wall, or upright).
 public class ImageCalibrator : MonoBehaviour
 {
     public ARTrackedImageManager imageManager;
