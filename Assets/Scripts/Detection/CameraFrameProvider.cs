@@ -169,7 +169,7 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
     private void CompletePendingConversion()
     {
-        if (!conversionPending || !pendingConversion.status.IsDone())
+        if (!conversionPending || pendingConversion.status == XRCpuImage.AsyncConversionStatus.Processing)
             return;
 
         try
