@@ -346,6 +346,8 @@ public sealed class PersonDetectionManager : MonoBehaviour
             GUI.Label(new Rect(Screen.width - width, diagnosticsTop + 26f, width - 20f, height - 30f),
                 $"Status: {runtimeStatus}\nBackend: {backendName}\n" +
                 $"Frames: {FramesReceived} | Inferences: {InferenceCount}\n" +
+                $"Camera acquired: {(frameProvider != null ? frameProvider.AcquiredFrameCount : 0)} | Unavailable: {(frameProvider != null ? frameProvider.UnavailableFrameCount : 0)}\n" +
+                $"Conversion failures: {(frameProvider != null ? frameProvider.ConversionFailureCount : 0)}\n" +
                 $"People: {detections.Count} | Skipped: {SkippedFrames}\n" +
                 $"Inference: {LastInferenceMs:0.0} ms | {InferenceFps:0.0} FPS");
         }
