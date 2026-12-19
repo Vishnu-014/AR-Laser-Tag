@@ -162,12 +162,12 @@ Acceptance:
 ### M2 — Person detection
 
 Tasks:
-- [x] M2-001 Select Unity Sentis runtime `com.unity.ai.inference` 2.6.1 for Unity 6000.7; model architecture/weights and decoder remain pending.
-- [ ] M2-002 Implement image conversion/preprocessing (orientation, channel order, normalization, resize).
-- [ ] M2-003 Implement inference wrapper and model lifecycle.
-- [ ] M2-004 Define PersonDetection output contract and confidence thresholds.
-- [ ] M2-005 Draw normalized bounding boxes over the camera view.
-- [ ] M2-006 Test one person, multiple people, partial occlusion, movement and low light.
+- [x] M2-001 Select Unity Sentis runtime `com.unity.ai.inference` 2.6.1 for Unity 6000.7.
+- [x] M2-002 Add throttled asynchronous AR camera image conversion to reusable RGB24 texture; square 640x640 input and RGB normalization path wired.
+- [x] M2-003 Add Sentis model lifecycle, GPUCompute-first with CPU fallback, throttled frame scheduling and asynchronous output readback.
+- [x] M2-004 Define normalized `PersonDetection` output contract, person class selection, confidence threshold and IoU non-maximum suppression.
+- [x] M2-005 Add debug bounding-box overlay and runtime diagnostics.
+- [ ] M2-006 Test one person, multiple people, partial occlusion, movement and low light on target Android devices.
 - [ ] M2-007 Benchmark latency, FPS, CPU/GPU use and memory on target phones.
 
 Acceptance:
@@ -286,7 +286,7 @@ Acceptance:
 
 ### M2-001 — Inference runtime selection
 
-**Status:** IMPLEMENTED — model validation pending. Added `com.unity.ai.inference` 2.6.1 to `Packages/manifest.json`, the Sentis release documented for Unity 6000.7. `PersonDetectionManager.cs` is a non-fabricating pipeline boundary that observes frame cadence. No model weights, preprocessing, inference worker, output decoder or actual person detections are included yet. Next: choose a compatible model and implement preprocessing/inference.
+**Status:** IMPLEMENTED — Unity import/build/device validation pending. Added `com.unity.ai.inference` 2.6.1 to `Packages/manifest.json`. The M2 implementation branch adds asynchronous camera RGB conversion, a Sentis inference worker, a D-FINE nano model output decoder, normalized person detections, confidence filtering/NMS and an on-screen debug overlay. Model weights are intentionally not committed: follow `Assets/Models/PersonDetection/README.md` to download/import the Apache-2.0 model and assign its ModelAsset in the Inspector. Model ONNX import compatibility, actual output names/shapes, camera orientation and Android performance are NOT RUN and must be validated before this is treated as working detection.
 
 ### UI presentation pass
 
@@ -367,15 +367,17 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2026-12-19 | ChatGPT | M1-002 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Attached provider to existing Main Camera. | Initial Android screenshot supplied. |
 | 2026-12-19 | User | M1-003 | VERIFIED (user-reported) | `feature/ar-laser-tag-foundation` | Confirmed continuous frames, camera lifecycle, multiplayer and stability tests pass. | User report; device/build logs not attached. |
 | 2026-12-19 | ChatGPT | UI-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added responsive button styling/layout and compact collapsible diagnostics. | Source and scene changes committed; Unity/device visual test NOT RUN. |
-| 2026-12-19 | ChatGPT | M2-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added Sentis 2.6.1 dependency and detection pipeline boundary. | Official Unity 6000.7 compatibility checked; package resolution/build NOT RUN. |
+| 2026-12-19 | ChatGPT | M2-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added Sentis 2.6.1 dependency and initial detection boundary. | Package resolution/build NOT RUN. |
+| 2026-12-19 | ChatGPT | M2-002–M2-005 | IMPLEMENTED | `feature/m2-person-detection` | Added async RGB camera conversion, Sentis inference worker, model output decoding, normalized person boxes, NMS and diagnostics; added model setup/license documentation. | Source changes only; ONNX import, Unity compile, Android runtime, orientation and performance tests NOT RUN. |
 
 ---
 
 ## 9. Immediate next actions
 
-1. M1-002: wire `CameraFrameProvider` into the existing Main Camera / ARCameraManager in `Main.unity` and expose a status label.
-2. M1-003: build and run on a physical ARCore-supported Android phone; verify permissions, frame events, pause/resume and no image resource leak.
-3. M1-004: add explicit diagnostics for permission denial, unavailable CPU images and unsupported AR.
-4. Only after M1 is verified, begin M2 model selection and person detection.
+1. Finish M1-004 error/status handling for camera permission denial, unavailable CPU images and unsupported devices.
+2. Finish M1-005 Android acquisition FPS, CPU and memory measurements.
+3. For M2, download/import the model described in `Assets/Models/PersonDetection/README.md`, assign the ModelAsset, then verify Sentis import and compile in Unity 6000.7.1f1.
+4. Build and test on physical ARCore Android devices: one/multiple people, portrait/landscape alignment, partial occlusion, movement, low light, pause/resume and a 10-minute stability run.
+5. Record measured inference latency/FPS/backend/memory and update M2-006/M2-007 only with evidence.
 
 **Do not start body segmentation, marker identity or multiplayer hit processing until camera acquisition is verified on Android.**
