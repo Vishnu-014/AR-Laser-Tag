@@ -90,7 +90,7 @@ public sealed class GamePresentationController : MonoBehaviour
         RectTransform rect = button.GetComponent<RectTransform>();
         rect.anchorMin = anchorMin;
         rect.anchorMax = anchorMax;
-        rect.pivot = new Vector2(0f, anchorMax.y == 1f ? 1f : 0f);
+        rect.pivot = new Vector2(anchorMin.x == 0.5f ? 0.5f : 0f, anchorMax.y == 1f ? 1f : 0f);
         rect.anchoredPosition = position;
         rect.sizeDelta = size;
     }
