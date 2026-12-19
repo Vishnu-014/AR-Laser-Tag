@@ -284,6 +284,14 @@ Acceptance:
 
 ## 6. Current task details
 
+### M2 defect follow-up — overlay alignment and startup profiling
+
+**Status:** IMPLEMENTED — Android verification required; startup root cause not yet fixed.
+- Corrected debug overlay mapping to use the AR camera pixel viewport and removed the extra vertical inversion between normalized top-left image coordinates and IMGUI coordinates.
+- Added separate timings for ONNX model load, worker creation, input tensor allocation and total initialization. These measurements are required to identify which synchronous startup phase causes the reported ~10-second delay.
+- The initialization path is still synchronous; do not mark the startup-delay defect fixed until device measurements identify the dominant phase and a follow-up change demonstrably removes the launch stall.
+- Multi-person overlay alignment must be re-tested in portrait and landscape on device. This change does not alter the model's documented stretch-to-square preprocessing, confidence threshold, NMS, CPU backend or capture rate.
+
 ### M2-001 — Inference runtime selection
 
 **Status:** IMPLEMENTED — Unity import/build/device validation pending. Added `com.unity.ai.inference` 2.6.1 to `Packages/manifest.json`. The M2 implementation branch adds asynchronous camera RGB conversion, a Sentis inference worker, a D-FINE nano model output decoder, normalized person detections, confidence filtering/NMS and an on-screen debug overlay. Model weights are intentionally not committed: follow `Assets/Models/PersonDetection/README.md` to download/import the Apache-2.0 model and assign its ModelAsset in the Inspector. Model ONNX import compatibility, actual output names/shapes, camera orientation and Android performance are NOT RUN and must be validated before this is treated as working detection.
@@ -368,6 +376,7 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2026-12-19 | User | M1-003 | VERIFIED (user-reported) | `feature/ar-laser-tag-foundation` | Confirmed continuous frames, camera lifecycle, multiplayer and stability tests pass. | User report; device/build logs not attached. |
 | 2026-12-19 | ChatGPT | UI-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added responsive button styling/layout and compact collapsible diagnostics. | Source and scene changes committed; Unity/device visual test NOT RUN. |
 | 2026-12-19 | ChatGPT | M2-001 | IMPLEMENTED | `feature/ar-laser-tag-foundation` | Added Sentis 2.6.1 dependency and initial detection boundary. | Package resolution/build NOT RUN. |
+| 2026-12-19 | ChatGPT | M2 defect follow-up | IMPLEMENTED — device verification pending | `feature/m2-person-detection` | Corrected top-left normalized detection overlay mapping to the AR camera pixel viewport; added per-phase model initialization timing. | Source inspection only; Android startup and portrait/landscape overlay tests NOT RUN. Startup delay is not yet confirmed fixed. |
 | 2026-12-19 | ChatGPT | M2-002–M2-005 | IMPLEMENTED | `feature/m2-person-detection` | Added async RGB camera conversion, Sentis inference worker, model output decoding, normalized person boxes, NMS and diagnostics; added model setup/license documentation. | Source changes only; ONNX import, Unity compile, Android runtime, orientation and performance tests NOT RUN. |
 
 ---
