@@ -7,18 +7,18 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Phase 2: two or more phones on the same Wi-Fi or hotspot share positions.
-// One phone is the HOST, the others JOIN. No internet and no server needed.
+// Phones on the same Wi-Fi or hotspot share positions and shoot each other.
+// One phone is the HOST (it keeps health and kills), the others JOIN.
 //
 // Messages (plain text over UDP, port 47777):
-//   DISC                      client -> broadcast: "is there a host?"
-//   HOST                      host   -> client:    "yes, I am here"
-//   POS|x|y|z|yaw             client -> host:      my position
-//   ST|id,x,y,z,yaw|id,...    host   -> client:    everyone else's position
+//   DISC                          client -> broadcast: "is there a host?"
+//   HOST                          host   -> client:    "yes, I am here"
+//   POS|x|y|z|yaw                 client -> host:      my position
+//   SHOT|targetId                 client -> host:      my crosshair hit this player
+//   ST|hp|kills|id,x,y,z,yaw|...  host   -> client:    your hp and kills, everyone else
 //
 // Each phone has its own AR coordinate system, so players press CALIBRATE
-// while standing at the same spot facing the same direction. Positions are
-// then sent relative to that shared start point.
+// while standing at the same spot facing the same direction.
 public class NetManager : MonoBehaviour
 {
     public enum Role { None, Host, Client }
@@ -27,6 +27,8 @@ public class NetManager : MonoBehaviour
     public Camera arCamera;
     public GameObject avatarPrefab;
     public Text statusText;
+    public Image damageFlash;   // full-screen red image, flashes when you are hit
+    public Text hitText;        // "HIT!" marker when your shot lands
 
     [Header("Network")]
     public int port = 47777;
@@ -35,7 +37,13 @@ public class NetManager : MonoBehaviour
     public float avatarYOffset = -0.4f; // capsule centre sits below the camera
     public bool showDebug = true;       // show shared x,z positions in the status line
 
+    [Header("Rules")]
+    public int damage = 20;             // per hit on another player
+    public float shotCooldown = 0.2f;   // minimum seconds between one player's shots
+
     public Role CurrentRole { get; private set; } = Role.None;
+    public int MyHp { get { return myHp; } }
+    public int MyKills { get { return myKills; } }
 
     class Peer
     {
@@ -44,6 +52,8 @@ public class NetManager : MonoBehaviour
         public float yaw;        // shared yaw (degrees)
         public float lastSeen;
         public bool placed;
+        public int hp = 100;     // host side only
+        public int kills;        // host side only
         public GameObject avatar;
     }
 
@@ -59,7 +69,12 @@ public class NetManager : MonoBehaviour
     readonly Dictionary<int, Peer> peers = new Dictionary<int, Peer>();
     readonly Dictionary<string, int> clientIds = new Dictionary<string, int>();   // host side
     readonly Dictionary<int, IPEndPoint> clientEps = new Dictionary<int, IPEndPoint>();
+    readonly Dictionary<int, float> lastShot = new Dictionary<int, float>();      // host side
     int nextId = 1;
+
+    int myHp = 100;
+    int myKills;
+    float flash, hitTimer;
 
     float sendTimer, discoverTimer, searchStart, lastStateTime;
     bool calibrated;
@@ -132,11 +147,31 @@ public class NetManager : MonoBehaviour
         return Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg;
     }
 
+    // Called by Shooter when the crosshair is on another player.
+    public void ReportHit(int targetId)
+    {
+        hitTimer = 0.4f;
+        if (CurrentRole == Role.Host) ApplyDamage(0, targetId);
+        else if (CurrentRole == Role.Client && hostEp != null) Send("SHOT|" + targetId, hostEp);
+    }
+
     // ---------- main loop ----------
 
     void Update()
     {
         if (statusText != null) statusText.text = BuildStatus();
+
+        if (damageFlash != null)
+        {
+            flash = Mathf.MoveTowards(flash, 0f, Time.deltaTime * 1.5f);
+            damageFlash.color = new Color(1f, 0f, 0f, flash * 0.5f);
+        }
+        if (hitText != null)
+        {
+            hitTimer -= Time.deltaTime;
+            hitText.text = hitTimer > 0f ? "HIT!" : "";
+        }
+
         if (udp == null) return;
 
         try { ReceiveAll(); }
@@ -194,7 +229,10 @@ public class NetManager : MonoBehaviour
 
     string BuildState(int recipientId)
     {
-        var sb = new StringBuilder("ST");
+        int hp = 100, kills = 0;
+        if (peers.TryGetValue(recipientId, out Peer rp)) { hp = rp.hp; kills = rp.kills; }
+
+        var sb = new StringBuilder("ST|" + hp + "|" + kills);
         if (calibrated)
         {
             GetMyShared(out Vector3 s, out float yaw);
@@ -251,12 +289,26 @@ public class NetManager : MonoBehaviour
                 }
                 break;
 
+            case "SHOT":
+                if (CurrentRole == Role.Host && p.Length >= 2 &&
+                    clientIds.TryGetValue(from.ToString(), out int shooterId))
+                {
+                    ApplyDamage(shooterId, int.Parse(p[1], Inv));
+                }
+                break;
+
             case "ST":
-                if (CurrentRole == Role.Client && from.Equals(hostEp))
+                if (CurrentRole == Role.Client && p.Length >= 3 && from.Equals(hostEp))
                 {
                     lastStateTime = Time.time;
+
+                    int newHp = int.Parse(p[1], Inv);
+                    if (newHp < myHp) flash = 1f;
+                    myHp = newHp;
+                    myKills = int.Parse(p[2], Inv);
+
                     var seen = new HashSet<int>();
-                    for (int i = 1; i < p.Length; i++)
+                    for (int i = 3; i < p.Length; i++)
                     {
                         string[] e = p[i].Split(',');
                         if (e.Length < 5) continue;
@@ -277,6 +329,37 @@ public class NetManager : MonoBehaviour
 
     static float P(string s) { return float.Parse(s, Inv); }
 
+    // ---------- rules (host only) ----------
+
+    void ApplyDamage(int shooterId, int targetId)
+    {
+        if (targetId == shooterId) return;
+
+        float now = Time.time;
+        if (lastShot.TryGetValue(shooterId, out float last) && now - last < shotCooldown) return;
+        lastShot[shooterId] = now;
+
+        bool killed = false;
+        if (targetId == 0)
+        {
+            myHp -= damage;
+            flash = 1f;
+            if (myHp <= 0) { myHp = 100; killed = true; }   // respawn with full health
+        }
+        else if (peers.TryGetValue(targetId, out Peer target))
+        {
+            target.hp -= damage;
+            if (target.hp <= 0) { target.hp = 100; killed = true; }
+        }
+        else return;
+
+        if (killed)
+        {
+            if (shooterId == 0) myKills++;
+            else if (peers.TryGetValue(shooterId, out Peer shooter)) shooter.kills++;
+        }
+    }
+
     // ---------- players ----------
 
     Peer GetPeer(int id)
@@ -289,6 +372,7 @@ public class NetManager : MonoBehaviour
             peer.avatar = Instantiate(avatarPrefab);
             peer.avatar.name = "Player " + id;
             peer.avatar.SetActive(false);
+            peer.avatar.AddComponent<PlayerAvatar>().id = id;
             Color c = Colors[id % Colors.Length];
             foreach (var r in peer.avatar.GetComponentsInChildren<Renderer>())
             {
@@ -386,8 +470,11 @@ public class NetManager : MonoBehaviour
         peers.Clear();
         clientIds.Clear();
         clientEps.Clear();
+        lastShot.Clear();
         hostEp = null;
         nextId = 1;
+        myHp = 100;
+        myKills = 0;
         CurrentRole = Role.None;
     }
 
@@ -403,7 +490,8 @@ public class NetManager : MonoBehaviour
         switch (CurrentRole)
         {
             case Role.Host:
-                s = "HOST | players joined: " + peers.Count + " | " + cal;
+                s = "HOST | players joined: " + peers.Count + " | " + cal +
+                    "\nHP " + myHp + "   Kills " + myKills;
                 break;
             case Role.Client:
                 if (hostEp == null)
@@ -412,13 +500,17 @@ public class NetManager : MonoBehaviour
                     if (Time.time - searchStart > 10f)
                         s += "\nNot found. Same Wi-Fi or hotspot? Host tapped HOST?";
                 }
-                else s = "CONNECTED to " + hostEp.Address + " | others: " + peers.Count + " | " + cal;
+                else
+                {
+                    s = "CONNECTED to " + hostEp.Address + " | others: " + peers.Count + " | " + cal +
+                        "\nHP " + myHp + "   Kills " + myKills;
+                }
                 break;
             default:
                 s = "Tap HOST on one phone, JOIN on the other";
                 break;
         }
-        if (showDebug && calibrated)
+        if (showDebug && calibrated && CurrentRole != Role.None)
         {
             GetMyShared(out Vector3 me, out float myYaw);
             s += "\nme " + F(me.x) + "," + F(me.z) + " (" + F(myYaw) + ")";
