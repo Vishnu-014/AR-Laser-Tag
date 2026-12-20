@@ -48,7 +48,10 @@ public sealed class GameHud : MonoBehaviour
     RectTransform hpFill;
     Image hpFillImage;
     Text hpText, timerText, aliveText, killsText, shotText, reasonText, tagText, outText;
-    Image reticle, flashImage, beam, muzzleFlash;
+    Image reticle, flashImage, beam, beamHalo;
+    UiFlash hitMarker, muzzleFx;
+    UiGunSway gunSway;
+    GameObject muzzleGo;
     float beamTimer;
     Color beamColor = Teal;
     RectTransform lockRoot;
@@ -59,7 +62,6 @@ public sealed class GameHud : MonoBehaviour
 
     // misc
     AudioSource audioSource;
-    AudioClip beepFire, beepHit, beepHurt, beepTick;
     float flash, shotTimer;
     int lastTick = -1;
     bool safetyOk, debugOn;
@@ -69,7 +71,7 @@ public sealed class GameHud : MonoBehaviour
     class LobbyRow
     {
         public GameObject root;
-        public Text name, status;
+        public Text name, status, initial;
         public Image shirt, pants;
     }
 
@@ -151,22 +153,65 @@ public sealed class GameHud : MonoBehaviour
     // ----- small widget helpers -----
 
     static readonly Vector2 Z = Vector2.zero, O = Vector2.one;
+    Sprite smallPill;
 
+    static void Place(RectTransform rt, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax)
+    {
+        rt.anchorMin = aMin; rt.anchorMax = aMax; rt.offsetMin = oMin; rt.offsetMax = oMax;
+    }
+
+    // Plain full-size container. Panels with a visible background block touches.
     GameObject Group(Transform parent, string name, Color bg)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(parent, false);
-        var rt = go.GetComponent<RectTransform>();
-        rt.anchorMin = Z; rt.anchorMax = O; rt.offsetMin = Z; rt.offsetMax = Z;
+        Place(go.GetComponent<RectTransform>(), Z, O, Z, Z);
         var img = go.GetComponent<Image>();
         img.color = bg;
         img.raycastTarget = bg.a > 0.01f;
         return go;
     }
 
-    static void Place(RectTransform rt, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax)
+    // A full screen with animated background that fades in when shown.
+    GameObject MakeScreen(string name, bool animatedBackdrop)
     {
-        rt.anchorMin = aMin; rt.anchorMax = aMax; rt.offsetMin = oMin; rt.offsetMax = oMax;
+        GameObject g = Group(canvas.transform, name, new Color(0, 0, 0, 0));
+        g.AddComponent<CanvasGroup>();
+        g.AddComponent<UiScreenFx>();
+        if (animatedBackdrop) Backdrop(g.transform);
+        g.GetComponent<Image>().raycastTarget = animatedBackdrop;
+        return g;
+    }
+
+    void Backdrop(Transform parent)
+    {
+        Image bg = Img(parent, "Bg", Color.white, UiKit.VerticalGradient(new Color(0.02f, 0.05f, 0.11f, 0.96f), new Color(0.10f, 0.03f, 0.18f, 0.96f)), Z, O, Z, Z);
+        bg.raycastTarget = true;
+        // soft glow behind the title
+        Img(parent, "BgGlow", new Color(0.1f, 0.9f, 0.85f, 0.22f), UiKit.GlowSprite, new Vector2(0.5f, 0.8f), new Vector2(0.5f, 0.8f), new Vector2(-620, -420), new Vector2(620, 420))
+            .gameObject.AddComponent<UiPulse>().amount = 0.06f;
+        // slow diagonal light streaks
+        float[] ys = { 250, 620, 980, 1350, 1700 };
+        float[] ws = { 50, 120, 30, 90, 60 };
+        float[] sp = { 26, -18, 40, -30, 22 };
+        for (int i = 0; i < ys.Length; i++)
+        {
+            Image s = Img(parent, "Streak" + i, new Color(0.2f, 0.95f, 0.9f, 0.05f), null,
+                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-ws[i] * 0.5f, ys[i]), new Vector2(ws[i] * 0.5f, ys[i] + 900));
+            s.rectTransform.localRotation = Quaternion.Euler(0, 0, 18f);
+            var d = s.gameObject.AddComponent<UiDrift>();
+            d.speed = sp[i]; d.range = 1600f;
+        }
+    }
+
+    // Glass card with a thin teal border.
+    RectTransform Card(Transform parent, string name, Vector2 aMin, Vector2 aMax)
+    {
+        Image border = Img(parent, name + "Border", new Color(0.1f, 0.95f, 0.85f, 0.45f), UiKit.PanelSprite, aMin, aMax, Z, Z);
+        border.type = Image.Type.Sliced;
+        Image inner = Img(border.transform, name, new Color(0.05f, 0.09f, 0.15f, 0.92f), UiKit.PanelSprite, Z, O, new Vector2(3, 3), new Vector2(-3, -3));
+        inner.type = Image.Type.Sliced;
+        return inner.rectTransform;
     }
 
     Image Img(Transform parent, string name, Color c, Sprite sprite, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax)
@@ -193,25 +238,48 @@ public sealed class GameHud : MonoBehaviour
         return t;
     }
 
+    static void Glow(Text t, Color c, float dist)
+    {
+        var o = t.gameObject.AddComponent<Outline>();
+        o.effectColor = c;
+        o.effectDistance = new Vector2(dist, -dist);
+    }
+
+    float popDelay;
+
+    // Premium button: rounded glossy body, glow edge, press spring, click sound, pop-in.
     Button Btn(Transform parent, string label, Color c, Sprite sprite, int fontSize,
         Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax, UnityAction action)
     {
+        bool round = sprite != null;     // a given sprite (the circle) keeps its shape
         var go = new GameObject(label + "Button", typeof(RectTransform), typeof(Image), typeof(Button));
         go.transform.SetParent(parent, false);
         Place(go.GetComponent<RectTransform>(), aMin, aMax, oMin, oMax);
         var img = go.GetComponent<Image>();
-        img.color = c; img.sprite = sprite;
+        img.color = c;
+        img.sprite = round ? sprite : UiKit.ButtonSprite;
+        if (!round) img.type = Image.Type.Sliced;
         var b = go.GetComponent<Button>();
         b.targetGraphic = img;
+        b.transition = Selectable.Transition.None;      // UiButtonFx does the animation
         var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
-        ColorBlock cb = b.colors;
-        cb.normalColor = Color.white;
-        cb.highlightedColor = new Color(1f, 1f, 1f, 0.9f);
-        cb.pressedColor = new Color(0.7f, 0.7f, 0.7f, 1f);
-        cb.disabledColor = new Color(1f, 1f, 1f, 0.35f);
-        b.colors = cb;
         b.onClick.AddListener(action);
-        Label(go.transform, label, fontSize, TextAnchor.MiddleCenter, Color.white, Z, O, Z, Z).fontStyle = FontStyle.Bold;
+
+        var glowEdge = go.AddComponent<Outline>();
+        glowEdge.effectColor = new Color(c.r, c.g, c.b, 0.55f);
+        glowEdge.effectDistance = new Vector2(0f, -6f);
+
+        var fx = go.AddComponent<UiButtonFx>();
+        fx.pulse = fontSize >= 46 && !round;
+        var pop = go.AddComponent<UiPop>();
+        pop.delay = popDelay;
+        popDelay += 0.06f;
+
+        Text t = Label(go.transform, label, fontSize, TextAnchor.MiddleCenter, Color.white, Z, O, Z, Z);
+        t.fontStyle = FontStyle.Bold;
+        var shadow = t.gameObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0, 0, 0, 0.5f);
+        shadow.effectDistance = new Vector2(0, -3);
         return b;
     }
 
@@ -221,8 +289,13 @@ public sealed class GameHud : MonoBehaviour
         var go = new GameObject("Input", typeof(RectTransform), typeof(Image), typeof(InputField));
         go.transform.SetParent(parent, false);
         Place(go.GetComponent<RectTransform>(), aMin, aMax, oMin, oMax);
-        go.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.12f);
-        Text ph = Label(go.transform, placeholder, 44, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.4f), Z, O, new Vector2(12, 0), new Vector2(-12, 0));
+        var bg = go.GetComponent<Image>();
+        bg.sprite = UiKit.ButtonSprite; bg.type = Image.Type.Sliced;
+        bg.color = new Color(1f, 1f, 1f, 0.10f);
+        var edge = go.AddComponent<Outline>();
+        edge.effectColor = new Color(0.1f, 0.95f, 0.85f, 0.35f);
+        edge.effectDistance = new Vector2(2, -2);
+        Text ph = Label(go.transform, placeholder, 44, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.35f), Z, O, new Vector2(12, 0), new Vector2(-12, 0));
         Text tx = Label(go.transform, "", 48, TextAnchor.MiddleCenter, Color.white, Z, O, new Vector2(12, 0), new Vector2(-12, 0));
         tx.supportRichText = false;
         var f = go.GetComponent<InputField>();
@@ -236,121 +309,146 @@ public sealed class GameHud : MonoBehaviour
 
     void BuildSafety()
     {
-        safety = Group(canvas.transform, "Safety", new Color(0.03f, 0.05f, 0.08f, 0.97f));
-        Label(safety.transform, "SAFETY FIRST", 72, TextAnchor.MiddleCenter, Teal,
-            new Vector2(0, 0.74f), new Vector2(1, 0.86f), Z, Z).fontStyle = FontStyle.Bold;
-        Label(safety.transform,
-            "This is a game of looking, not running.\n\n" +
-            "- Play only in a safe, open place\n" +
-            "- Walk. Never run while looking at the screen\n" +
-            "- Watch for stairs, roads, walls and other people\n" +
-            "- Only play with people who agreed to play\n" +
-            "- No toy guns: the phone is the only \"weapon\"\n" +
-            "- The app keeps no photos and no face data. Clothes colours are numbers and are deleted when the game ends",
-            40, TextAnchor.UpperLeft, Color.white, new Vector2(0.08f, 0.30f), new Vector2(0.92f, 0.72f), Z, Z);
-        Btn(safety.transform, "I UNDERSTAND", Green, null, 46, new Vector2(0.15f, 0.14f), new Vector2(0.85f, 0.23f), Z, Z,
-            () => { safetyOk = true; PlayerPrefs.SetInt("ltSafetyOk", 1); PlayerPrefs.Save(); });
+        safety = MakeScreen("Safety", true);
+        Label(safety.transform, "SAFETY FIRST", 80, TextAnchor.MiddleCenter, Teal,
+            new Vector2(0, 0.78f), new Vector2(1, 0.88f), Z, Z).fontStyle = FontStyle.Bold;
+        RectTransform card = Card(safety.transform, "SafetyCard", new Vector2(0.06f, 0.30f), new Vector2(0.94f, 0.76f));
+        Label(card, "This is a game of looking, not running.\n\n" +
+            "-  Play only in a safe, open place\n" +
+            "-  Walk. Never run while looking at the screen\n" +
+            "-  Watch for stairs, roads, walls and people\n" +
+            "-  Only play with people who agreed to play\n" +
+            "-  The phone is the only blaster. No toy guns\n" +
+            "-  No photos or face data are kept. Clothes colours are numbers, deleted when the game ends",
+            38, TextAnchor.UpperLeft, Color.white, Z, O, new Vector2(40, 30), new Vector2(-40, -30));
+        popDelay = 0.1f;
+        Btn(safety.transform, "I UNDERSTAND", Green, null, 48, new Vector2(0.12f, 0.15f), new Vector2(0.88f, 0.24f), Z, Z,
+            () => { safetyOk = true; PlayerPrefs.SetInt("ltSafetyOk", 1); PlayerPrefs.Save(); UiSfx.Play(UiSfx.Confirm); });
     }
 
     void BuildMenu()
     {
-        menu = Group(canvas.transform, "Menu", new Color(0.03f, 0.05f, 0.08f, 0.9f));
-        Label(menu.transform, "AR LASER TAG", 84, TextAnchor.MiddleCenter, Teal,
-            new Vector2(0, 0.80f), new Vector2(1, 0.92f), Z, Z).fontStyle = FontStyle.Bold;
+        menu = MakeScreen("Menu", true);
+        Text title = Label(menu.transform, "AR LASER TAG", 100, TextAnchor.MiddleCenter, Color.white,
+            new Vector2(0, 0.80f), new Vector2(1, 0.92f), Z, Z);
+        title.fontStyle = FontStyle.Bold;
+        Glow(title, new Color(0.1f, 0.95f, 0.85f, 0.55f), 5f);
+        title.gameObject.AddComponent<UiPulse>().amount = 0.025f;
+        Label(menu.transform, "REAL PLAYERS  •  REAL WORLD", 34, TextAnchor.MiddleCenter, Teal,
+            new Vector2(0, 0.765f), new Vector2(1, 0.805f), Z, Z);
 
         string saved = PlayerPrefs.GetString("ltName", "");
         if (saved.Length == 0) saved = "Player" + Random.Range(10, 99);
 
-        Label(menu.transform, "YOUR NAME", 34, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.6f),
-            new Vector2(0.1f, 0.70f), new Vector2(0.9f, 0.73f), Z, Z);
-        nameInput = MakeInput(menu.transform, "Name", saved, new Vector2(0.1f, 0.62f), new Vector2(0.9f, 0.70f), Z, Z,
-            12, InputField.ContentType.Alphanumeric);
+        RectTransform card = Card(menu.transform, "MenuCard", new Vector2(0.06f, 0.17f), new Vector2(0.94f, 0.74f));
+        Label(card, "CALLSIGN", 30, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.55f), new Vector2(0.07f, 0.89f), new Vector2(0.93f, 0.95f), Z, Z);
+        nameInput = MakeInput(card, "Name", saved, new Vector2(0.07f, 0.77f), new Vector2(0.93f, 0.89f), Z, Z, 12, InputField.ContentType.Alphanumeric);
 
-        Btn(menu.transform, "HOST A GAME", Blue, null, 48, new Vector2(0.1f, 0.48f), new Vector2(0.9f, 0.57f), Z, Z, OnHostClicked);
+        popDelay = 0.15f;
+        Btn(card, "HOST A GAME", Blue, null, 50, new Vector2(0.07f, 0.55f), new Vector2(0.93f, 0.70f), Z, Z, OnHostClicked);
 
-        Label(menu.transform, "or join a friend: type their ROOM CODE", 34, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.6f),
-            new Vector2(0.1f, 0.36f), new Vector2(0.9f, 0.40f), Z, Z);
-        codeInput = MakeInput(menu.transform, "1234", "", new Vector2(0.1f, 0.28f), new Vector2(0.9f, 0.36f), Z, Z,
-            4, InputField.ContentType.IntegerNumber);
-        Btn(menu.transform, "JOIN", Green, null, 48, new Vector2(0.1f, 0.17f), new Vector2(0.9f, 0.26f), Z, Z, OnJoinClicked);
+        Label(card, "—  OR JOIN A FRIEND  —", 30, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.45f), new Vector2(0.07f, 0.45f), new Vector2(0.93f, 0.52f), Z, Z);
+        Label(card, "ROOM CODE", 30, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.55f), new Vector2(0.07f, 0.37f), new Vector2(0.93f, 0.43f), Z, Z);
+        codeInput = MakeInput(card, "1234", "", new Vector2(0.07f, 0.25f), new Vector2(0.93f, 0.37f), Z, Z, 4, InputField.ContentType.IntegerNumber);
+        Btn(card, "JOIN", Green, null, 50, new Vector2(0.07f, 0.05f), new Vector2(0.93f, 0.20f), Z, Z, OnJoinClicked);
 
         menuMessage = Label(menu.transform, "", 36, TextAnchor.UpperCenter, new Color(1f, 0.8f, 0.3f),
-            new Vector2(0.08f, 0.07f), new Vector2(0.92f, 0.15f), Z, Z);
-        Label(menu.transform, "All phones: same Wi-Fi, or the host's hotspot", 32, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.5f),
-            new Vector2(0.05f, 0.02f), new Vector2(0.95f, 0.06f), Z, Z);
+            new Vector2(0.08f, 0.09f), new Vector2(0.92f, 0.16f), Z, Z);
+        Label(menu.transform, "All phones on the same Wi-Fi, or the host's hotspot", 30, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.45f),
+            new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.07f), Z, Z);
     }
 
     void BuildLobby()
     {
-        lobby = Group(canvas.transform, "Lobby", new Color(0.03f, 0.05f, 0.08f, 0.88f));
-        lobbyHeader = Label(lobby.transform, "", 56, TextAnchor.MiddleCenter, Teal,
-            new Vector2(0.05f, 0.86f), new Vector2(0.95f, 0.97f), Z, Z);
+        lobby = MakeScreen("Lobby", true);
+        lobbyHeader = Label(lobby.transform, "", 64, TextAnchor.MiddleCenter, Color.white,
+            new Vector2(0.05f, 0.85f), new Vector2(0.95f, 0.97f), Z, Z);
         lobbyHeader.fontStyle = FontStyle.Bold;
+        Glow(lobbyHeader, new Color(0.1f, 0.95f, 0.85f, 0.5f), 4f);
 
-        var list = new GameObject("Rows", typeof(RectTransform));
-        list.transform.SetParent(lobby.transform, false);
-        Place(list.GetComponent<RectTransform>(), new Vector2(0.04f, 0.30f), new Vector2(0.96f, 0.85f), Z, Z);
+        RectTransform listCard = Card(lobby.transform, "ListCard", new Vector2(0.04f, 0.31f), new Vector2(0.96f, 0.84f));
         for (int i = 0; i < 10; i++)
         {
             var row = new LobbyRow();
-            float top = 1f - i * 0.1f;
-            row.root = Group(list.transform, "Row" + i, new Color(1, 1, 1, 0.07f));
-            Place(row.root.GetComponent<RectTransform>(), new Vector2(0, top - 0.092f), new Vector2(1, top), Z, Z);
-            row.name = Label(row.root.transform, "", 40, TextAnchor.MiddleLeft, Color.white, new Vector2(0, 0), new Vector2(0.45f, 1), new Vector2(16, 0), Z);
-            row.shirt = Img(row.root.transform, "Shirt", Color.grey, null, new Vector2(0.47f, 0.2f), new Vector2(0.55f, 0.8f), Z, Z);
-            row.pants = Img(row.root.transform, "Pants", Color.grey, null, new Vector2(0.57f, 0.2f), new Vector2(0.65f, 0.8f), Z, Z);
-            row.status = Label(row.root.transform, "", 34, TextAnchor.MiddleRight, Color.white, new Vector2(0.66f, 0), new Vector2(1, 1), Z, new Vector2(-16, 0));
+            float top = 1f - i * 0.1f - 0.005f;
+            Image bg = Img(listCard, "Row" + i, new Color(1, 1, 1, 0.07f), UiKit.ButtonSprite,
+                new Vector2(0.02f, top - 0.088f), new Vector2(0.98f, top), Z, Z);
+            bg.type = Image.Type.Sliced;
+            row.root = bg.gameObject;
+            row.root.AddComponent<UiPop>().duration = 0.25f;
+            Image av = Img(row.root.transform, "Avatar", Teal, UiKit.GlowSprite, new Vector2(0.01f, 0.08f), new Vector2(0.1f, 0.92f), Z, Z);
+            av.color = new Color(0.1f, 0.6f, 0.9f, 0.9f);
+            row.initial = Label(row.root.transform, "", 34, TextAnchor.MiddleCenter, Color.white, new Vector2(0.01f, 0), new Vector2(0.1f, 1), Z, Z);
+            row.initial.fontStyle = FontStyle.Bold;
+            row.name = Label(row.root.transform, "", 38, TextAnchor.MiddleLeft, Color.white, new Vector2(0.12f, 0), new Vector2(0.52f, 1), Z, Z);
+            row.shirt = Img(row.root.transform, "Shirt", Color.grey, UiKit.ButtonSprite, new Vector2(0.53f, 0.2f), new Vector2(0.60f, 0.8f), Z, Z);
+            row.shirt.type = Image.Type.Sliced;
+            row.pants = Img(row.root.transform, "Pants", Color.grey, UiKit.ButtonSprite, new Vector2(0.62f, 0.2f), new Vector2(0.69f, 0.8f), Z, Z);
+            row.pants.type = Image.Type.Sliced;
+            row.status = Label(row.root.transform, "", 32, TextAnchor.MiddleRight, Color.white, new Vector2(0.70f, 0), new Vector2(1, 1), Z, new Vector2(-16, 0));
+            row.status.fontStyle = FontStyle.Bold;
             row.root.SetActive(false);
             rows.Add(row);
         }
 
-        lobbyInfo = Label(lobby.transform, "", 36, TextAnchor.UpperCenter, new Color(1f, 0.85f, 0.4f),
-            new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.30f), Z, Z);
+        lobbyInfo = Label(lobby.transform, "", 34, TextAnchor.UpperCenter, new Color(1f, 0.85f, 0.4f),
+            new Vector2(0.06f, 0.225f), new Vector2(0.94f, 0.305f), Z, Z);
 
-        scanButton = Btn(lobby.transform, "SCAN MY CLOTHES", Blue, null, 40, new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.21f), Z, Z,
+        popDelay = 0.1f;
+        scanButton = Btn(lobby.transform, "SCAN MY CLOTHES", Blue, null, 42, new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.215f), Z, Z,
             () => { if (scanner != null) scanner.Begin(); });
-        startButton = Btn(lobby.transform, "START GAME", Green, null, 46, new Vector2(0.06f, 0.04f), new Vector2(0.62f, 0.12f), Z, Z,
-            () => { if (game != null) game.StartGame(); });
-        Btn(lobby.transform, "LEAVE", Grey, null, 38, new Vector2(0.66f, 0.04f), new Vector2(0.94f, 0.12f), Z, Z,
-            () => { if (game != null) game.Leave(); });
+        startButton = Btn(lobby.transform, "START GAME", Green, null, 48, new Vector2(0.06f, 0.035f), new Vector2(0.62f, 0.12f), Z, Z,
+            () => { if (game != null) game.StartGame(); UiSfx.Play(UiSfx.Confirm); });
+        Btn(lobby.transform, "LEAVE", Grey, null, 40, new Vector2(0.66f, 0.035f), new Vector2(0.94f, 0.12f), Z, Z,
+            () => { if (game != null) game.Leave(); UiSfx.Play(UiSfx.Back); });
     }
 
     void BuildScan()
     {
-        scanPanel = Group(canvas.transform, "Scan", new Color(0, 0, 0, 0));
-        Image banner = Img(scanPanel.transform, "Banner", Panel, null, new Vector2(0, 0.80f), new Vector2(1, 1), Z, Z);
-        banner.raycastTarget = true;
-        scanTitle = Label(banner.transform, "", 54, TextAnchor.MiddleCenter, Teal, Z, O, new Vector2(20, 0), new Vector2(-20, 0));
+        scanPanel = MakeScreen("Scan", false);
+        Image banner = Img(scanPanel.transform, "Banner", new Color(0.03f, 0.06f, 0.1f, 0.9f), UiKit.PanelSprite, new Vector2(0.04f, 0.80f), new Vector2(0.96f, 0.97f), Z, Z);
+        banner.type = Image.Type.Sliced; banner.raycastTarget = true;
+        scanTitle = Label(banner.transform, "", 52, TextAnchor.MiddleCenter, Teal, Z, O, new Vector2(20, 0), new Vector2(-20, 0));
         scanTitle.fontStyle = FontStyle.Bold;
 
-        // ring in the middle: this is the spot that is read
-        Img(scanPanel.transform, "ScanRing", Teal, ring, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-70, -50), new Vector2(70, 50));
+        // scan ring in the middle: this is the spot that is read
+        Image sr = Img(scanPanel.transform, "ScanRing", Teal, ring, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-70, -50), new Vector2(70, 50));
+        sr.gameObject.AddComponent<UiPulse>().amount = 0.08f;
 
-        Label(scanPanel.transform, "Fill the ring with one colour of the clothes.\nClose enough that nothing else is inside it.",
+        Label(scanPanel.transform, "Fill the ring with one colour of the clothes.\nGet close so nothing else is inside it.",
             34, TextAnchor.MiddleCenter, Color.white, new Vector2(0.05f, 0.24f), new Vector2(0.95f, 0.32f), Z, Z);
-        Btn(scanPanel.transform, "CAPTURE", Red, null, 48, new Vector2(0.1f, 0.12f), new Vector2(0.62f, 0.22f), Z, Z,
-            () => { if (scanner != null) scanner.Capture(); });
-        Btn(scanPanel.transform, "BACK", Grey, null, 38, new Vector2(0.66f, 0.12f), new Vector2(0.92f, 0.22f), Z, Z,
-            () => { if (scanner != null) scanner.Cancel(); });
+        popDelay = 0f;
+        Btn(scanPanel.transform, "CAPTURE", Red, null, 50, new Vector2(0.08f, 0.11f), new Vector2(0.62f, 0.22f), Z, Z,
+            () => { if (scanner != null) scanner.Capture(); UiSfx.Play(UiSfx.Confirm); });
+        Btn(scanPanel.transform, "BACK", Grey, null, 40, new Vector2(0.66f, 0.11f), new Vector2(0.92f, 0.22f), Z, Z,
+            () => { if (scanner != null) scanner.Cancel(); UiSfx.Play(UiSfx.Back); });
     }
 
     void BuildHud()
     {
+        smallPill = UiKit.Rounded(64, 22, 1f, 0.78f);
         hud = Group(canvas.transform, "Hud", new Color(0, 0, 0, 0));
-        flashImage = Img(hud.transform, "Flash", new Color(1, 0, 0, 0), null, Z, O, Z, Z);
 
-        // top-left: HP
-        Img(hud.transform, "HpBack", new Color(0, 0, 0, 0.55f), null, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -120), new Vector2(504, -64));
-        hpFillImage = Img(hud.transform, "HpFill", Teal, null, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28, -116), new Vector2(500, -68));
+        // damage vignette (red edges) instead of a flat red screen
+        flashImage = Img(hud.transform, "Flash", new Color(1, 0.05f, 0.1f, 0), UiKit.VignetteSprite, Z, O, Z, Z);
+
+        // top-left: HP bar
+        Image back = Img(hud.transform, "HpBack", new Color(0.02f, 0.05f, 0.09f, 0.7f), smallPill, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -124), new Vector2(508, -60));
+        back.type = Image.Type.Sliced;
+        hpFillImage = Img(hud.transform, "HpFill", Teal, smallPill, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -118), new Vector2(502, -66));
+        hpFillImage.type = Image.Type.Sliced;
         hpFill = hpFillImage.GetComponent<RectTransform>();
-        hpText = Label(hud.transform, "HP 100", 40, TextAnchor.MiddleLeft, Color.white, new Vector2(0, 1), new Vector2(0, 1), new Vector2(34, -170), new Vector2(504, -124));
+        hpText = Label(hud.transform, "HP 100", 42, TextAnchor.MiddleLeft, Color.white, new Vector2(0, 1), new Vector2(0, 1), new Vector2(34, -176), new Vector2(504, -128));
         hpText.fontStyle = FontStyle.Bold;
-        killsText = Label(hud.transform, "KILLS 0", 34, TextAnchor.MiddleLeft, new Color(1, 1, 1, 0.8f), new Vector2(0, 1), new Vector2(0, 1), new Vector2(34, -214), new Vector2(504, -172));
+        Glow(hpText, new Color(0, 0, 0, 0.7f), 2f);
+        killsText = Label(hud.transform, "KILLS 0", 34, TextAnchor.MiddleLeft, new Color(1, 1, 1, 0.85f), new Vector2(0, 1), new Vector2(0, 1), new Vector2(34, -220), new Vector2(504, -178));
 
-        // top-centre-right: timer and alive
-        timerText = Label(hud.transform, "5:00", 64, TextAnchor.MiddleCenter, Color.white, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-330, -130), new Vector2(-24, -50));
+        // top-right: timer pill and alive count
+        Image timerBack = Img(hud.transform, "TimerBack", new Color(0.02f, 0.05f, 0.09f, 0.7f), smallPill, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -132), new Vector2(-24, -56));
+        timerBack.type = Image.Type.Sliced;
+        timerText = Label(hud.transform, "5:00", 62, TextAnchor.MiddleCenter, Color.white, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -132), new Vector2(-24, -56));
         timerText.fontStyle = FontStyle.Bold;
-        aliveText = Label(hud.transform, "ALIVE 0/0", 36, TextAnchor.MiddleCenter, Teal, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-330, -180), new Vector2(-24, -130));
+        aliveText = Label(hud.transform, "ALIVE 0/0", 34, TextAnchor.MiddleCenter, Teal, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -184), new Vector2(-24, -134));
 
         // lock-on box (4 lines) and its tag
         var lr = new GameObject("Lock", typeof(RectTransform));
@@ -362,114 +460,145 @@ public sealed class GameHud : MonoBehaviour
         tagText = Label(lockRoot, "", 36, TextAnchor.MiddleLeft, Red, Z, Z, Z, Z);
         tagText.fontStyle = FontStyle.Bold;
         tagText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        Glow(tagText, new Color(0, 0, 0, 0.8f), 2f);
 
-        // reticle: teal ring in the middle
-        reticle = Img(hud.transform, "Reticle", Teal, ring, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-60, -60), new Vector2(60, 60));
-        BuildBlaster();
-        reasonText = Label(hud.transform, "", 30, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.8f),
-            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-300, -140), new Vector2(300, -80));
+        // reticle: teal ring with a soft glow
+        Img(hud.transform, "ReticleGlow", new Color(0.1f, 0.95f, 0.85f, 0.18f), UiKit.GlowSprite, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-110, -110), new Vector2(110, 110));
+        reticle = Img(hud.transform, "Reticle", Teal, ring, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-56, -56), new Vector2(56, 56));
+        reasonText = Label(hud.transform, "", 30, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.85f),
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-330, -150), new Vector2(330, -85));
+        Glow(reasonText, new Color(0, 0, 0, 0.8f), 2f);
 
-        shotText = Label(hud.transform, "", 60, TextAnchor.MiddleCenter, Color.yellow,
-            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-400, 90), new Vector2(400, 190));
+        // hit marker (X) in the middle, pops when a shot lands
+        var hm = new GameObject("HitMarker", typeof(RectTransform));
+        hm.transform.SetParent(hud.transform, false);
+        Place(hm.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-30, -30), new Vector2(30, 30));
+        for (int i = 0; i < 2; i++)
+        {
+            Image bar = Img(hm.transform, "Bar" + i, Color.white, null, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-34, -4), new Vector2(34, 4));
+            bar.rectTransform.localRotation = Quaternion.Euler(0, 0, i == 0 ? 45f : -45f);
+        }
+        hitMarker = hm.AddComponent<UiFlash>();
+        hitMarker.duration = 0.25f; hitMarker.growth = 0.5f;
+        hm.SetActive(false);
+
+        shotText = Label(hud.transform, "", 58, TextAnchor.MiddleCenter, Color.yellow,
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-400, 110), new Vector2(400, 210));
         shotText.fontStyle = FontStyle.Bold;
+        Glow(shotText, new Color(0, 0, 0, 0.8f), 3f);
 
         outText = Label(hud.transform, "YOU ARE OUT\nwatch the others", 64, TextAnchor.MiddleCenter, Red,
             new Vector2(0, 0.55f), new Vector2(1, 0.7f), Z, Z);
         outText.fontStyle = FontStyle.Bold;
+        Glow(outText, new Color(0, 0, 0, 0.8f), 3f);
 
-        // FIRE: big round button, bottom right
-        Button fire = Btn(hud.transform, "FIRE", Red, circle, 52, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-330, 90), new Vector2(-50, 370),
+        BuildBlaster();
+
+        // FIRE: glowing round button, bottom right
+        Img(hud.transform, "FireGlow", new Color(1f, 0.2f, 0.25f, 0.35f), UiKit.GlowSprite, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-440, -20), new Vector2(60, 480))
+            .gameObject.AddComponent<UiPulse>().amount = 0.07f;
+        popDelay = 0f;
+        Button fire = Btn(hud.transform, "FIRE", Red, circle, 54, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-330, 90), new Vector2(-50, 370),
             () => { if (targeting != null) targeting.Fire(); });
         fire.gameObject.name = "FireRound";
+        Img(fire.transform, "FireRing", new Color(1, 1, 1, 0.55f), ring, Z, O, new Vector2(14, 14), new Vector2(-14, -14));
 
         // DBG toggle, small, bottom-left
-        Btn(hud.transform, "DBG", new Color(0.2f, 0.2f, 0.2f, 0.7f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(150, 90),
+        Btn(hud.transform, "DBG", new Color(0.2f, 0.2f, 0.25f, 0.75f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(150, 90),
             ToggleDebug);
     }
 
-    // A cartoon sci-fi blaster at the bottom centre (clearly a toy, not a real gun shape)
-    // and the laser beam that flies from its tip up to the reticle when you fire.
+    // The player's laser blaster (drawn in code), and the laser beam from its tip.
+    const float GunHeight = 440f, GunWidth = 314f, GunLift = -70f;
+    float GunTipY { get { return GunLift + GunHeight * BlasterArt.TipV; } }
+
     void BuildBlaster()
     {
-        const float tipY = 330f;   // height of the muzzle above the screen bottom
         Vector2 b = new Vector2(0.5f, 0f);
-        Color dark = new Color(0.10f, 0.14f, 0.20f, 0.95f);
-        Color mid = new Color(0.18f, 0.25f, 0.34f, 0.95f);
 
-        beam = Img(hud.transform, "Beam", Teal, null, b, b, new Vector2(-7, tipY), new Vector2(7, tipY + 10));
+        // soft glow behind the gun
+        Img(hud.transform, "GunGlow", new Color(0.1f, 0.9f, 0.85f, 0.16f), UiKit.GlowSprite, b, b, new Vector2(-300, 60), new Vector2(300, 520));
+
+        Image gun = Img(hud.transform, "Blaster", Color.white, BlasterArt.Create(), b, b,
+            new Vector2(-GunWidth * 0.5f, GunLift), new Vector2(GunWidth * 0.5f, GunLift + GunHeight));
+        gun.rectTransform.pivot = new Vector2(0.5f, 0f);
+        // pivot changed the position basis: set it explicitly
+        gun.rectTransform.anchorMin = gun.rectTransform.anchorMax = b;
+        gun.rectTransform.sizeDelta = new Vector2(GunWidth, GunHeight);
+        gun.rectTransform.anchoredPosition = new Vector2(0f, GunLift);
+        gun.preserveAspect = true;
+        gunSway = gun.gameObject.AddComponent<UiGunSway>();
+
+        // beam: bright core with a wide soft halo
+        beam = Img(hud.transform, "Beam", Color.white, null, b, b, new Vector2(-5, GunTipY), new Vector2(5, GunTipY + 10));
         beam.rectTransform.pivot = new Vector2(0.5f, 0f);
+        beamHalo = Img(beam.transform, "Halo", Teal, UiKit.GlowSprite, Z, O, new Vector2(-26, -10), new Vector2(26, 10));
         beam.gameObject.SetActive(false);
 
-        Img(hud.transform, "BlasterBarrel", mid, null, b, b, new Vector2(-28, 150), new Vector2(28, tipY));
-        Img(hud.transform, "BlasterTip", Teal, null, b, b, new Vector2(-34, tipY - 26), new Vector2(34, tipY));
-        Img(hud.transform, "BlasterBody", dark, null, b, b, new Vector2(-80, 40), new Vector2(80, 170));
-        Img(hud.transform, "BlasterStripe", Teal, null, b, b, new Vector2(-60, 96), new Vector2(60, 104));
-        Img(hud.transform, "BlasterCore", Teal, circle, b, b, new Vector2(-18, 60), new Vector2(18, 90));
-        Img(hud.transform, "BlasterGrip", dark, null, b, b, new Vector2(-34, -40), new Vector2(34, 50));
-
-        muzzleFlash = Img(hud.transform, "MuzzleFlash", new Color(1f, 1f, 0.8f, 0.9f), circle, b, b,
-            new Vector2(-60, tipY - 40), new Vector2(60, tipY + 80));
-        muzzleFlash.gameObject.SetActive(false);
+        // muzzle flash at the tip
+        muzzleGo = Img(hud.transform, "MuzzleFlash", new Color(0.9f, 1f, 0.95f, 0.95f), UiKit.GlowSprite, b, b,
+            new Vector2(-90, GunTipY - 90), new Vector2(90, GunTipY + 90)).gameObject;
+        muzzleFx = muzzleGo.AddComponent<UiFlash>();
+        muzzleFx.duration = 0.12f; muzzleFx.growth = 0.4f;
+        muzzleGo.SetActive(false);
     }
 
     void FireBeam(bool hit)
     {
         beamColor = hit ? Red : Teal;
-        beamTimer = 0.18f;
-        // The beam runs from the blaster tip straight up to the screen centre (the reticle).
+        beamTimer = 0.2f;
+        // straight up from the blaster tip to the screen centre (the reticle)
         float canvasH = canvas.GetComponent<RectTransform>().rect.height;
-        float length = Mathf.Max(50f, canvasH * 0.5f - 330f);
+        float length = Mathf.Max(60f, canvasH * 0.5f - GunTipY);
         RectTransform rt = beam.rectTransform;
-        rt.offsetMin = new Vector2(-7, 330f);
-        rt.offsetMax = new Vector2(7, 330f + length);
+        rt.offsetMin = new Vector2(-5, GunTipY);
+        rt.offsetMax = new Vector2(5, GunTipY + length);
+        beamHalo.color = new Color(beamColor.r, beamColor.g, beamColor.b, 0.8f);
         beam.gameObject.SetActive(true);
-        muzzleFlash.gameObject.SetActive(true);
+        muzzleFx.Show();
+        if (gunSway != null) gunSway.Kick();
+        if (hit && hitMarker != null) hitMarker.Show();
     }
 
     void BuildCountdown()
     {
-        countdownGo = Group(canvas.transform, "Countdown", new Color(0, 0, 0, 0.35f));
+        countdownGo = Group(canvas.transform, "Countdown", new Color(0, 0, 0, 0.4f));
         countdownGo.GetComponent<Image>().raycastTarget = false;
-        countdownText = Label(countdownGo.transform, "5", 300, TextAnchor.MiddleCenter, Teal, Z, O, Z, Z);
+        countdownText = Label(countdownGo.transform, "5", 320, TextAnchor.MiddleCenter, Color.white, Z, O, Z, Z);
         countdownText.fontStyle = FontStyle.Bold;
-        Label(countdownGo.transform, "GET READY", 56, TextAnchor.MiddleCenter, Color.white, new Vector2(0, 0.62f), new Vector2(1, 0.72f), Z, Z);
+        Glow(countdownText, new Color(0.1f, 0.95f, 0.85f, 0.7f), 6f);
+        Text ready = Label(countdownGo.transform, "GET READY", 60, TextAnchor.MiddleCenter, Teal, new Vector2(0, 0.62f), new Vector2(1, 0.72f), Z, Z);
+        ready.fontStyle = FontStyle.Bold;
+        ready.gameObject.AddComponent<UiPulse>().amount = 0.05f;
     }
 
     void BuildOver()
     {
-        over = Group(canvas.transform, "Over", new Color(0.03f, 0.05f, 0.08f, 0.92f));
-        overTitle = Label(over.transform, "", 72, TextAnchor.MiddleCenter, Teal, new Vector2(0.05f, 0.80f), new Vector2(0.95f, 0.92f), Z, Z);
+        over = MakeScreen("Over", true);
+        overTitle = Label(over.transform, "", 84, TextAnchor.MiddleCenter, Color.white, new Vector2(0.04f, 0.80f), new Vector2(0.96f, 0.93f), Z, Z);
         overTitle.fontStyle = FontStyle.Bold;
-        overBoard = Label(over.transform, "", 42, TextAnchor.UpperLeft, Color.white, new Vector2(0.1f, 0.30f), new Vector2(0.9f, 0.78f), Z, Z);
-        playAgain = Btn(over.transform, "PLAY AGAIN", Green, null, 44, new Vector2(0.06f, 0.14f), new Vector2(0.62f, 0.23f), Z, Z,
-            () => { if (game != null) game.PlayAgain(); });
-        Btn(over.transform, "LEAVE", Grey, null, 38, new Vector2(0.66f, 0.14f), new Vector2(0.94f, 0.23f), Z, Z,
-            () => { if (game != null) game.Leave(); });
+        Glow(overTitle, new Color(1f, 0.8f, 0.2f, 0.6f), 5f);
+        overTitle.gameObject.AddComponent<UiPulse>().amount = 0.03f;
+        RectTransform card = Card(over.transform, "BoardCard", new Vector2(0.06f, 0.30f), new Vector2(0.94f, 0.78f));
+        overBoard = Label(card, "", 42, TextAnchor.UpperLeft, Color.white, Z, O, new Vector2(40, 30), new Vector2(-40, -30));
+        popDelay = 0.1f;
+        playAgain = Btn(over.transform, "PLAY AGAIN", Green, null, 46, new Vector2(0.06f, 0.14f), new Vector2(0.62f, 0.24f), Z, Z,
+            () => { if (game != null) game.PlayAgain(); UiSfx.Play(UiSfx.Confirm); });
+        Btn(over.transform, "LEAVE", Grey, null, 40, new Vector2(0.66f, 0.14f), new Vector2(0.94f, 0.24f), Z, Z,
+            () => { if (game != null) game.Leave(); UiSfx.Play(UiSfx.Back); });
     }
 
     void BuildAudio()
     {
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
-        beepFire = Beep(900f, 0.07f, 0.35f);
-        beepHit = Beep(1400f, 0.12f, 0.45f);
-        beepHurt = Beep(180f, 0.25f, 0.5f);
-        beepTick = Beep(600f, 0.08f, 0.35f);
-    }
+        UiSfx.Source = audioSource;
 
-    static AudioClip Beep(float freq, float seconds, float volume)
-    {
-        int rate = 22050;
-        int n = Mathf.RoundToInt(rate * seconds);
-        var data = new float[n];
-        for (int i = 0; i < n; i++)
-        {
-            float env = 1f - (float)i / n;
-            data[i] = Mathf.Sin(2f * Mathf.PI * freq * i / rate) * volume * env;
-        }
-        AudioClip c = AudioClip.Create("beep", n, 1, rate, false);
-        c.SetData(data, 0);
-        return c;
+        var amb = gameObject.AddComponent<AudioSource>();
+        amb.clip = UiSfx.Ambient;
+        amb.loop = true;
+        amb.volume = 0.18f;
+        amb.Play();
     }
 
     // Soft-edged disc, or a ring when thickness > 0 (fraction of the radius).
@@ -523,31 +652,37 @@ public sealed class GameHud : MonoBehaviour
     {
         if (p != GameManager.Phase.Lobby && scanner != null) scanner.Cancel();
         lastTick = -1;
-        if (p == GameManager.Phase.Playing) Play(beepHit);
+        if (p == GameManager.Phase.Playing) Play(UiSfx.Go);
+        if (p == GameManager.Phase.Over)
+            Play(game.WinnerId >= 0 && game.WinnerId == net.MyId ? UiSfx.Win : UiSfx.Lose);
     }
 
     void OnGotHit()
     {
         flash = 1f;
-        Play(beepHurt);
+        Play(UiSfx.Hurt);
         Handheld.Vibrate();
     }
 
-    void OnHitLanded() { Play(beepHit); }
+    void OnHitLanded() { Play(UiSfx.HitMark); }
 
     void OnShot(bool hit, string msg)
     {
         shotText.text = msg;
         shotText.color = hit ? Color.yellow : new Color(1, 1, 1, 0.8f);
         shotTimer = 0.8f;
-        Play(hit ? beepHit : beepFire);
-        if (game != null && game.CurrentPhase == GameManager.Phase.Playing && game.IsMeAlive) FireBeam(hit);
+        if (game != null && game.CurrentPhase == GameManager.Phase.Playing && game.IsMeAlive)
+        {
+            Play(UiSfx.Pew);
+            if (hit) Play(UiSfx.HitMark);
+            FireBeam(hit);
+        }
         if (hit) Handheld.Vibrate();
     }
 
     void Play(AudioClip c)
     {
-        if (audioSource != null && c != null) audioSource.PlayOneShot(c);
+        UiSfx.Play(c);
     }
 
     // ------------------------------------------------------------------
@@ -598,6 +733,7 @@ public sealed class GameHud : MonoBehaviour
             if (!used) continue;
             GameManager.PlayerInfo p = game.Roster[i];
             row.name.text = p.name + (p.id == net.MyId ? " (you)" : "");
+            row.initial.text = p.name.Length > 0 ? p.name.Substring(0, 1).ToUpperInvariant() : "?";
             if (p.hasSig)
             {
                 row.shirt.color = ColourMath.LabToRgb(p.sig[0], p.sig[1], p.sig[2]);
@@ -654,7 +790,7 @@ public sealed class GameHud : MonoBehaviour
 
         // red flash after being hit
         flash = Mathf.MoveTowards(flash, 0f, Time.deltaTime * 1.5f);
-        flashImage.color = new Color(1f, 0f, 0f, flash * 0.45f);
+        flashImage.color = new Color(1f, 0.05f, 0.1f, flash * 0.9f);
 
         // shot message
         if (shotTimer > 0f) shotTimer -= Time.deltaTime;
@@ -664,9 +800,10 @@ public sealed class GameHud : MonoBehaviour
         if (beamTimer > 0f)
         {
             beamTimer -= Time.deltaTime;
-            float k = Mathf.Clamp01(beamTimer / 0.18f);
-            beam.color = new Color(beamColor.r, beamColor.g, beamColor.b, k);
-            if (beamTimer <= 0f) { beam.gameObject.SetActive(false); muzzleFlash.gameObject.SetActive(false); }
+            float k = Mathf.Clamp01(beamTimer / 0.2f);
+            beam.color = new Color(1f, 1f, 1f, k);
+            beamHalo.color = new Color(beamColor.r, beamColor.g, beamColor.b, 0.8f * k);
+            if (beamTimer <= 0f) beam.gameObject.SetActive(false);
         }
 
         // lock-on
@@ -711,7 +848,7 @@ public sealed class GameHud : MonoBehaviour
     {
         int n = Mathf.CeilToInt(game.TimeLeft);
         countdownText.text = n > 0 ? n.ToString() : "GO";
-        if (n != lastTick) { lastTick = n; Play(beepTick); }
+        if (n != lastTick) { lastTick = n; Play(UiSfx.Tick); }
     }
 
     void UpdateOver()
