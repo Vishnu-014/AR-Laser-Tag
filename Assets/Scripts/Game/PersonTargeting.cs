@@ -60,6 +60,8 @@ public sealed class PersonTargeting : MonoBehaviour
         public string name;
         public int hp;
         public float distance;
+        public float age;          // seconds since the detection this is based on
+        public bool isTeammate;
         public Rect box;           // viewport 0..1, origin top-left (moved forward for delay)
         public string reason;      // why not, when canHit is false
     }
@@ -308,6 +310,7 @@ public sealed class PersonTargeting : MonoBehaviour
         info.trackId = best.id;
         info.box = bestBox;
         info.distance = EstimateDistance(best.box);
+        info.age = now - best.lastSeen;
 
         if (info.distance > maxRange)
         {
@@ -333,6 +336,12 @@ public sealed class PersonTargeting : MonoBehaviour
         {
             if (!p.Alive) { info.canHit = false; info.reason = "already out"; }
             info.name = p.name; info.hp = p.hp;
+            GameManager.PlayerInfo me = game.Me;
+            if (game.TeamsEnabled && me != null && me.team != 0 && p.team == me.team)
+            {
+                info.isTeammate = true; info.canHit = false; info.reason = "TEAMMATE";
+            }
+            else if (!p.online) { info.canHit = false; info.reason = "offline"; }
         }
         return info;
     }
@@ -359,7 +368,7 @@ public sealed class PersonTargeting : MonoBehaviour
         if (!info.hasPerson) { Say(false, "MISS"); return; }
         if (!info.canHit) { Say(false, info.reason.ToUpperInvariant()); return; }
 
-        net.ReportHit(info.targetId);
+        net.ReportHit(info.targetId, info.distance, info.age);
         Say(true, "HIT " + info.name);
     }
 

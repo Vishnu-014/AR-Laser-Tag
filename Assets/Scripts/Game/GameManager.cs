@@ -10,14 +10,16 @@ using UnityEngine;
 //        -> COUNTDOWN (5 s) -> PLAYING (timer, elimination) -> OVER (scoreboard)
 //
 // Messages (extra to NetManager's, all plain text over the same UDP socket):
-//   SIG|l1|a1|b1|l2|a2|b2        client -> host : my shirt and trousers colour numbers
-//   GS|phase|timeLeft|winner|id,name,hp,kills,hasSig,alike,l1,a1,b1,l2,a2,b2;...   host -> everyone, 4 times a second
+//   SIG|l1|a1|b1|l2|a2|b2|secret client -> host : my shirt and trousers colour numbers
+//   GS|phase|timeLeft|winner|roster|mode|teams|winnerTeam   host -> everyone, 4 times a second
+//      roster entry: id,name,hp,kills,hasSig,alike,l1,a1,b1,l2,a2,b2,online,team,deaths
 //
 // Rules: 100 HP, 20 damage, 5 hits = out. Last player alive wins. If the
 // timer runs out the player with the most HP wins (kills break a tie).
 public sealed class GameManager : MonoBehaviour
 {
     public enum Phase { Menu = 0, Lobby = 1, Countdown = 2, Playing = 3, Over = 4 }
+    public enum Mode { Elimination = 0, Respawn = 1 }
 
     public sealed class PlayerInfo
     {
@@ -27,6 +29,9 @@ public sealed class GameManager : MonoBehaviour
         public int kills;
         public bool hasSig;
         public bool alike;                 // looks too much like another player
+        public bool online = true;         // false while the phone has dropped off
+        public int team;                   // 0 = no teams, 1 = RED, 2 = BLUE
+        public int deaths;
         public float[] sig = new float[6]; // shirt Lab, trousers Lab
         public bool Alive { get { return hp > 0; } }
     }
@@ -38,12 +43,17 @@ public sealed class GameManager : MonoBehaviour
     public float countdownSeconds = 5f;
     public float roundSeconds = 300f;
     public int maxPlayers = 10;
+    public float respawnSeconds = 5f;
     [Tooltip("Two players whose clothes are closer than this (sum of shirt + trousers distance) are flagged as look-alikes.")]
     public float alikeDistance = 30f;
 
     public Phase CurrentPhase { get; private set; } = Phase.Menu;
     public float TimeLeft { get; private set; }
     public int WinnerId { get; private set; } = -1;
+    public int WinnerTeam { get; private set; }
+    public Mode CurrentMode { get; private set; } = Mode.Elimination;
+    public bool TeamsEnabled { get; private set; }
+    public static string TeamName(int team) { return team == 1 ? "RED" : team == 2 ? "BLUE" : ""; }
     public string Message { get; private set; } = "";
     public bool HasMySignature { get; private set; }
     public float[] MySignature { get { return mySig; } }
@@ -56,7 +66,8 @@ public sealed class GameManager : MonoBehaviour
     readonly Dictionary<int, float[]> hostSigs = new Dictionary<int, float[]>();   // host side
     readonly float[] mySig = new float[6];
     readonly CultureInfo Inv = CultureInfo.InvariantCulture;
-    float broadcastTimer, sigResendTimer, lastGsTime;
+    readonly Dictionary<int, int> frozenTeams = new Dictionary<int, int>();   // host: teams are fixed once the game starts
+    float broadcastTimer, sigResendTimer, lastGsTime, searchingSince;
 
     void Awake()
     {
@@ -70,6 +81,7 @@ public sealed class GameManager : MonoBehaviour
         {
             net.ExtraMessage += OnMessage;
             net.PlayerEliminated += OnEliminated;
+            net.DamageAllowed = DamageAllowed;
         }
     }
 
@@ -79,6 +91,7 @@ public sealed class GameManager : MonoBehaviour
         {
             net.ExtraMessage -= OnMessage;
             net.PlayerEliminated -= OnEliminated;
+            if (net.DamageAllowed == (System.Func<int, int, bool>)DamageAllowed) net.DamageAllowed = null;
         }
     }
 
@@ -88,7 +101,10 @@ public sealed class GameManager : MonoBehaviour
     {
         net.playerName = NetManager.Clean(playerName);
         net.roomCode = code;
-        net.eliminationMode = true;
+        CurrentMode = Mode.Elimination;
+        TeamsEnabled = false;
+        frozenTeams.Clear();
+        ApplyModeToNet();
         net.combatEnabled = false;
         net.acceptNewPlayers = true;
         net.ResetPlayers();
@@ -105,6 +121,8 @@ public sealed class GameManager : MonoBehaviour
         net.playerName = NetManager.Clean(playerName);
         net.roomCode = code;
         net.StartJoin();
+        lastGsTime = Time.time;
+        searchingSince = 0f;
         ClearSignatures();
         roster.Clear();
         Message = "";
@@ -116,6 +134,10 @@ public sealed class GameManager : MonoBehaviour
         net.Leave();
         net.combatEnabled = true;       // plain phone-to-phone testing keeps working
         net.eliminationMode = false;
+        net.respawnDelay = 0f;
+        net.keepDisconnectedPlayers = false;
+        frozenTeams.Clear();
+        WinnerTeam = 0;
         net.acceptNewPlayers = true;
         ClearSignatures();
         roster.Clear();
@@ -144,8 +166,11 @@ public sealed class GameManager : MonoBehaviour
         net.ResetPlayers();
         net.acceptNewPlayers = false;
         net.combatEnabled = false;
+        ApplyModeToNet();
+        FreezeTeams();
         TimeLeft = countdownSeconds;
         WinnerId = -1;
+        WinnerTeam = 0;
         SetPhase(Phase.Countdown);
         Broadcast();
     }
@@ -157,9 +182,59 @@ public sealed class GameManager : MonoBehaviour
         net.ResetPlayers();
         net.acceptNewPlayers = true;
         net.combatEnabled = false;
+        frozenTeams.Clear();
         WinnerId = -1;
+        WinnerTeam = 0;
         SetPhase(Phase.Lobby);
         Broadcast();
+    }
+
+    // Host, lobby only.
+    public void CycleMode()
+    {
+        if (!IsHost || CurrentPhase != Phase.Lobby) return;
+        CurrentMode = CurrentMode == Mode.Elimination ? Mode.Respawn : Mode.Elimination;
+        ApplyModeToNet();
+        Broadcast();
+    }
+
+    public void ToggleTeams()
+    {
+        if (!IsHost || CurrentPhase != Phase.Lobby) return;
+        TeamsEnabled = !TeamsEnabled;
+        RebuildHostRoster();
+        Broadcast();
+    }
+
+    void ApplyModeToNet()
+    {
+        net.eliminationMode = CurrentMode == Mode.Elimination;
+        net.respawnDelay = CurrentMode == Mode.Respawn ? respawnSeconds : 0f;
+    }
+
+    // Teams alternate RED, BLUE by player number. Fixed when the game starts.
+    int TeamFor(int id, int index)
+    {
+        if (!TeamsEnabled) return 0;
+        int t;
+        if (frozenTeams.TryGetValue(id, out t)) return t;
+        return index % 2 == 0 ? 1 : 2;
+    }
+
+    void FreezeTeams()
+    {
+        frozenTeams.Clear();
+        RebuildHostRoster();
+        foreach (PlayerInfo p in roster) if (p.team != 0) frozenTeams[p.id] = p.team;
+    }
+
+    // Used by the host: friends cannot hurt each other when teams are on.
+    bool DamageAllowed(int shooterId, int targetId)
+    {
+        if (!TeamsEnabled) return true;
+        PlayerInfo a = GetPlayer(shooterId), b = GetPlayer(targetId);
+        if (a == null || b == null) return true;
+        return a.team == 0 || a.team != b.team;
     }
 
     // Called by ClothesScanner when the player has captured shirt and trousers.
@@ -225,12 +300,9 @@ public sealed class GameManager : MonoBehaviour
                 break;
             case Phase.Playing:
                 TimeLeft -= Time.deltaTime;
-                if (TimeLeft <= 0f) EndRound(BestByHp());
-                else
-                {
-                    RebuildHostRoster();
-                    if (roster.Count >= 2 && AliveCount <= 1) EndRound(LastAlive());
-                }
+                RebuildHostRoster();
+                if (TimeLeft <= 0f) EndOnTimer();
+                else if (CurrentMode == Mode.Elimination && roster.Count >= 2) CheckElimination();
                 break;
         }
 
@@ -245,11 +317,16 @@ public sealed class GameManager : MonoBehaviour
 
     void ClientTick()
     {
-        if (!net.Connected)
+        if (!net.Connected || IsConnectionStale)
         {
-            Message = "Searching for room " + net.roomCode + "...";
+            if (searchingSince == 0f) searchingSince = Time.time;
+            bool inGame = CurrentPhase == Phase.Countdown || CurrentPhase == Phase.Playing;
+            Message = inGame && Time.time - searchingSince > 20f
+                ? "Could not rejoin. The host may have removed you. Tap EXIT."
+                : "Connection lost. Reconnecting to room " + net.roomCode + "...";
             return;
         }
+        searchingSince = 0f;
         Message = "";
 
         sigResendTimer += Time.deltaTime;
@@ -270,9 +347,10 @@ public sealed class GameManager : MonoBehaviour
         if (IsHost) RebuildHostRoster();
     }
 
-    void EndRound(int winner)
+    void EndRound(int winnerId, int winnerTeam)
     {
-        WinnerId = winner;
+        WinnerId = winnerId;
+        WinnerTeam = winnerTeam;
         net.combatEnabled = false;
         RebuildHostRoster();
         ClearSignatures();             // clothes numbers are deleted when the game ends
@@ -281,18 +359,46 @@ public sealed class GameManager : MonoBehaviour
         Broadcast();
     }
 
+    // Elimination: round ends when one player (or one team) is left standing.
+    void CheckElimination()
+    {
+        if (TeamsEnabled)
+        {
+            int aliveTeam = 0, teamsAlive = 0;
+            for (int t = 1; t <= 2; t++)
+                foreach (PlayerInfo p in roster) if (p.team == t && p.Alive) { teamsAlive++; aliveTeam = t; break; }
+            if (teamsAlive <= 1) EndRound(-1, aliveTeam);
+        }
+        else if (AliveCount <= 1) EndRound(LastAlive(), 0);
+    }
+
+    // Timer ran out. Elimination: most HP. Respawn: most kills (fewer deaths breaks a tie).
+    void EndOnTimer()
+    {
+        if (TeamsEnabled)
+        {
+            int[] score = new int[3];
+            foreach (PlayerInfo p in roster)
+                score[p.team] += CurrentMode == Mode.Respawn ? p.kills * 1000 - p.deaths : Mathf.Max(0, p.hp) * 10 + p.kills;
+            EndRound(-1, score[1] == score[2] ? 0 : (score[1] > score[2] ? 1 : 2));
+            return;
+        }
+        PlayerInfo best = null;
+        foreach (PlayerInfo p in roster)
+        {
+            if (best == null) { best = p; continue; }
+            bool better = CurrentMode == Mode.Respawn
+                ? (p.kills > best.kills || (p.kills == best.kills && p.deaths < best.deaths))
+                : (p.hp > best.hp || (p.hp == best.hp && p.kills > best.kills));
+            if (better) best = p;
+        }
+        EndRound(best != null ? best.id : -1, 0);
+    }
+
     int LastAlive()
     {
         foreach (PlayerInfo p in roster) if (p.Alive) return p.id;
         return -1;
-    }
-
-    int BestByHp()
-    {
-        PlayerInfo best = null;
-        foreach (PlayerInfo p in roster)
-            if (best == null || p.hp > best.hp || (p.hp == best.hp && p.kills > best.kills)) best = p;
-        return best != null ? best.id : -1;
     }
 
     // ---------- roster (host builds it, clients receive it) ----------
@@ -316,6 +422,9 @@ public sealed class GameManager : MonoBehaviour
             pi.name = net.GetName(id);
             pi.hp = net.GetHp(id);
             pi.kills = net.GetKills(id);
+            pi.deaths = net.GetDeaths(id);
+            pi.online = net.IsOnline(id);
+            pi.team = TeamFor(id, ids.IndexOf(id));
             float[] s;
             pi.hasSig = hostSigs.TryGetValue(id, out s);
             if (pi.hasSig) Array.Copy(s, pi.sig, 6);
@@ -342,7 +451,9 @@ public sealed class GameManager : MonoBehaviour
             sb.Append(p.id).Append(',').Append(p.name).Append(',').Append(p.hp).Append(',')
               .Append(p.kills).Append(',').Append(p.hasSig ? 1 : 0).Append(',').Append(p.alike ? 1 : 0);
             for (int k = 0; k < 6; k++) sb.Append(',').Append(p.sig[k].ToString("F1", Inv));
+            sb.Append(',').Append(p.online ? 1 : 0).Append(',').Append(p.team).Append(',').Append(p.deaths);
         }
+        sb.Append('|').Append((int)CurrentMode).Append('|').Append(TeamsEnabled ? 1 : 0).Append('|').Append(WinnerTeam);
         net.BroadcastToClients(sb.ToString());
     }
 
@@ -351,6 +462,7 @@ public sealed class GameManager : MonoBehaviour
         if (net.HostEndpoint == null) return;
         var sb = new StringBuilder("SIG");
         for (int k = 0; k < 6; k++) sb.Append('|').Append(mySig[k].ToString("F1", Inv));
+        sb.Append('|').Append(net.MySecret);
         net.SendMessage(sb.ToString(), net.HostEndpoint);
     }
 
@@ -358,10 +470,10 @@ public sealed class GameManager : MonoBehaviour
     {
         try
         {
-            if (p[0] == "SIG" && IsHost && p.Length >= 7 && CurrentPhase == Phase.Lobby)
+            if (p[0] == "SIG" && IsHost && p.Length >= 8 && CurrentPhase == Phase.Lobby)
             {
                 int id = net.IdOf(from);
-                if (id < 0) return;
+                if (id < 0 || !net.VerifySecret(from, p[7])) return;
                 var s = new float[6];
                 for (int k = 0; k < 6; k++) s[k] = float.Parse(p[1 + k], Inv);
                 hostSigs[id] = s;
@@ -382,6 +494,12 @@ public sealed class GameManager : MonoBehaviour
         Phase newPhase = (Phase)int.Parse(p[1], Inv);
         float timeLeft = float.Parse(p[2], Inv);
         WinnerId = int.Parse(p[3], Inv);
+        if (p.Length >= 8)
+        {
+            CurrentMode = (Mode)int.Parse(p[5], Inv);
+            TeamsEnabled = p[6] == "1";
+            WinnerTeam = int.Parse(p[7], Inv);
+        }
         lastGsTime = Time.time;
 
         roster.Clear();
@@ -400,6 +518,12 @@ public sealed class GameManager : MonoBehaviour
                     hasSig = f[4] == "1",
                     alike = f[5] == "1"
                 };
+                if (f.Length >= 15)
+                {
+                    pi.online = f[12] == "1";
+                    pi.team = int.Parse(f[13], Inv);
+                    pi.deaths = int.Parse(f[14], Inv);
+                }
                 for (int k = 0; k < 6; k++) pi.sig[k] = float.Parse(f[6 + k], Inv);
                 roster.Add(pi);
             }
@@ -425,6 +549,7 @@ public sealed class GameManager : MonoBehaviour
     {
         if (CurrentPhase == p) return;
         CurrentPhase = p;
+        if (net != null) net.keepDisconnectedPlayers = p == Phase.Countdown || p == Phase.Playing;
         if (PhaseChanged != null) PhaseChanged(p);
     }
 

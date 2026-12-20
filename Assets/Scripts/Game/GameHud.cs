@@ -37,7 +37,8 @@ public sealed class GameHud : MonoBehaviour
     Text menuMessage;
 
     // lobby
-    Text lobbyHeader, lobbyInfo;
+    Text lobbyHeader, lobbyInfo, connText;
+    Button modeButton, teamsButton;
     Button startButton, scanButton;
     readonly List<LobbyRow> rows = new List<LobbyRow>();
 
@@ -72,6 +73,7 @@ public sealed class GameHud : MonoBehaviour
     {
         public GameObject root;
         public Text name, status, initial;
+        public Image avatar;
         public Image shirt, pants;
     }
 
@@ -366,7 +368,13 @@ public sealed class GameHud : MonoBehaviour
         lobbyHeader.fontStyle = FontStyle.Bold;
         Glow(lobbyHeader, new Color(0.1f, 0.95f, 0.85f, 0.5f), 4f);
 
-        RectTransform listCard = Card(lobby.transform, "ListCard", new Vector2(0.04f, 0.31f), new Vector2(0.96f, 0.84f));
+        popDelay = 0f;
+        modeButton = Btn(lobby.transform, "MODE", Blue, null, 32, new Vector2(0.04f, 0.79f), new Vector2(0.52f, 0.845f), Z, Z,
+            () => { if (game != null) game.CycleMode(); });
+        teamsButton = Btn(lobby.transform, "TEAMS", Grey, null, 32, new Vector2(0.56f, 0.79f), new Vector2(0.96f, 0.845f), Z, Z,
+            () => { if (game != null) game.ToggleTeams(); });
+
+        RectTransform listCard = Card(lobby.transform, "ListCard", new Vector2(0.04f, 0.35f), new Vector2(0.96f, 0.78f));
         for (int i = 0; i < 10; i++)
         {
             var row = new LobbyRow();
@@ -378,6 +386,7 @@ public sealed class GameHud : MonoBehaviour
             row.root.AddComponent<UiPop>().duration = 0.25f;
             Image av = Img(row.root.transform, "Avatar", Teal, UiKit.GlowSprite, new Vector2(0.01f, 0.08f), new Vector2(0.1f, 0.92f), Z, Z);
             av.color = new Color(0.1f, 0.6f, 0.9f, 0.9f);
+            row.avatar = av;
             row.initial = Label(row.root.transform, "", 34, TextAnchor.MiddleCenter, Color.white, new Vector2(0.01f, 0), new Vector2(0.1f, 1), Z, Z);
             row.initial.fontStyle = FontStyle.Bold;
             row.name = Label(row.root.transform, "", 38, TextAnchor.MiddleLeft, Color.white, new Vector2(0.12f, 0), new Vector2(0.52f, 1), Z, Z);
@@ -392,7 +401,7 @@ public sealed class GameHud : MonoBehaviour
         }
 
         lobbyInfo = Label(lobby.transform, "", 34, TextAnchor.UpperCenter, new Color(1f, 0.85f, 0.4f),
-            new Vector2(0.06f, 0.225f), new Vector2(0.94f, 0.305f), Z, Z);
+            new Vector2(0.06f, 0.225f), new Vector2(0.94f, 0.345f), Z, Z);
 
         popDelay = 0.1f;
         scanButton = Btn(lobby.transform, "SCAN MY CLOTHES", Blue, null, 42, new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.215f), Z, Z,
@@ -492,6 +501,11 @@ public sealed class GameHud : MonoBehaviour
         outText.fontStyle = FontStyle.Bold;
         Glow(outText, new Color(0, 0, 0, 0.8f), 3f);
 
+        connText = Label(hud.transform, "", 38, TextAnchor.MiddleCenter, new Color(1f, 0.8f, 0.3f),
+            new Vector2(0.05f, 0.82f), new Vector2(0.95f, 0.88f), Z, Z);
+        connText.fontStyle = FontStyle.Bold;
+        Glow(connText, new Color(0, 0, 0, 0.85f), 3f);
+
         BuildBlaster();
 
         // FIRE: glowing round button, bottom right
@@ -504,6 +518,8 @@ public sealed class GameHud : MonoBehaviour
         Img(fire.transform, "FireRing", new Color(1, 1, 1, 0.55f), ring, Z, O, new Vector2(14, 14), new Vector2(-14, -14));
 
         // DBG toggle, small, bottom-left
+        Btn(hud.transform, "EXIT", new Color(0.35f, 0.12f, 0.15f, 0.8f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(164, 24), new Vector2(290, 90),
+            () => { if (game != null) game.Leave(); UiSfx.Play(UiSfx.Back); });
         Btn(hud.transform, "DBG", new Color(0.2f, 0.2f, 0.25f, 0.75f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(150, 90),
             ToggleDebug);
     }
@@ -723,6 +739,11 @@ public sealed class GameHud : MonoBehaviour
             : "ROOM  " + net.roomCode;
         lobbyHeader.supportRichText = true;
 
+        modeButton.GetComponentInChildren<Text>().text = game.CurrentMode == GameManager.Mode.Elimination ? "MODE: ELIMINATION" : "MODE: RESPAWN";
+        teamsButton.GetComponentInChildren<Text>().text = game.TeamsEnabled ? "TEAMS: ON" : "TEAMS: OFF";
+        modeButton.interactable = host;      // only the host can change the rules
+        teamsButton.interactable = host;
+
         int count = game.Roster.Count;
         bool needScan = count >= 3;
         for (int i = 0; i < rows.Count; i++)
@@ -732,7 +753,8 @@ public sealed class GameHud : MonoBehaviour
             row.root.SetActive(used);
             if (!used) continue;
             GameManager.PlayerInfo p = game.Roster[i];
-            row.name.text = p.name + (p.id == net.MyId ? " (you)" : "");
+            row.name.text = p.name + (p.id == net.MyId ? " (you)" : "") + (p.team != 0 ? "  [" + GameManager.TeamName(p.team) + "]" : "");
+            row.avatar.color = p.team == 1 ? new Color(0.9f, 0.2f, 0.25f, 0.95f) : p.team == 2 ? new Color(0.15f, 0.45f, 1f, 0.95f) : new Color(0.1f, 0.6f, 0.9f, 0.9f);
             row.initial.text = p.name.Length > 0 ? p.name.Substring(0, 1).ToUpperInvariant() : "?";
             if (p.hasSig)
             {
@@ -740,7 +762,8 @@ public sealed class GameHud : MonoBehaviour
                 row.pants.color = ColourMath.LabToRgb(p.sig[3], p.sig[4], p.sig[5]);
             }
             else { row.shirt.color = row.pants.color = new Color(0.3f, 0.3f, 0.3f, 1f); }
-            if (p.alike) { row.status.text = "TOO ALIKE"; row.status.color = Red; }
+            if (!p.online) { row.status.text = "OFFLINE"; row.status.color = Red; }
+            else if (p.alike) { row.status.text = "TOO ALIKE"; row.status.color = Red; }
             else if (needScan && !p.hasSig) { row.status.text = "SCAN"; row.status.color = new Color(1f, 0.8f, 0.3f); }
             else { row.status.text = "READY"; row.status.color = Teal; }
         }
@@ -783,9 +806,11 @@ public sealed class GameHud : MonoBehaviour
 
         int secs = Mathf.CeilToInt(game.TimeLeft);
         timerText.text = phase == GameManager.Phase.Playing ? (secs / 60) + ":" + (secs % 60).ToString("00") : "--:--";
-        aliveText.text = "ALIVE " + game.AliveCount + "/" + game.Roster.Count;
+        aliveText.text = ScoreLine();
+        connText.text = (!net.Connected || game.IsConnectionStale) && !game.IsHost ? game.Message : "";
 
         bool out_ = phase == GameManager.Phase.Playing && !game.IsMeAlive;
+        outText.text = game.CurrentMode == GameManager.Mode.Respawn ? "DOWN\nrespawning..." : "YOU ARE OUT\nwatch the others";
         outText.gameObject.SetActive(out_);
 
         // red flash after being hit
@@ -819,7 +844,7 @@ public sealed class GameHud : MonoBehaviour
     {
         Rect b = li.box;
         float x0 = b.xMin, x1 = b.xMax, yTop = 1f - b.yMin, yBot = 1f - b.yMax;
-        Color c = li.canHit ? Red : new Color(1f, 0.85f, 0.3f);
+        Color c = li.canHit ? Red : li.isTeammate ? new Color(0.25f, 0.55f, 1f) : new Color(1f, 0.85f, 0.3f);
         const float t = 4f;
 
         SetLine(lockLines[0], new Vector2(x0, yTop), new Vector2(x1, yTop), new Vector2(0, -t), new Vector2(0, t), c);   // top
@@ -834,7 +859,7 @@ public sealed class GameHud : MonoBehaviour
         tr.sizeDelta = new Vector2(500, 50);
         tagText.color = c;
         tagText.text = li.canHit ? li.name.ToUpperInvariant() + "  " + li.hp + "  " + Mathf.RoundToInt(li.distance) + "m"
-                                 : "PERSON  " + Mathf.RoundToInt(li.distance) + "m";
+                                 : li.isTeammate ? "TEAMMATE " + li.name.ToUpperInvariant() : "PERSON  " + Mathf.RoundToInt(li.distance) + "m";
     }
 
     static void SetLine(Image img, Vector2 aMin, Vector2 aMax, Vector2 oMin, Vector2 oMax, Color c)
@@ -842,6 +867,28 @@ public sealed class GameHud : MonoBehaviour
         RectTransform rt = img.rectTransform;
         rt.anchorMin = aMin; rt.anchorMax = aMax; rt.offsetMin = oMin; rt.offsetMax = oMax;
         img.color = c;
+    }
+
+    // Top-right line under the timer.
+    string ScoreLine()
+    {
+        if (game.TeamsEnabled)
+        {
+            int red = 0, blue = 0;
+            foreach (GameManager.PlayerInfo p in game.Roster)
+            {
+                int v = game.CurrentMode == GameManager.Mode.Respawn ? p.kills : (p.Alive ? 1 : 0);
+                if (p.team == 1) red += v; else if (p.team == 2) blue += v;
+            }
+            return "RED " + red + "  BLUE " + blue;
+        }
+        if (game.CurrentMode == GameManager.Mode.Respawn)
+        {
+            int top = 0;
+            foreach (GameManager.PlayerInfo p in game.Roster) top = Mathf.Max(top, p.kills);
+            return "TOP KILLS " + top;
+        }
+        return "ALIVE " + game.AliveCount + "/" + game.Roster.Count;
     }
 
     void UpdateCountdown()
@@ -854,7 +901,11 @@ public sealed class GameHud : MonoBehaviour
     void UpdateOver()
     {
         string title;
-        if (game.WinnerId < 0) title = "NO WINNER";
+        GameManager.PlayerInfo meInfo = game.Me;
+        if (game.WinnerTeam != 0)
+            title = meInfo != null && meInfo.team == game.WinnerTeam ? "YOUR TEAM WINS!" : GameManager.TeamName(game.WinnerTeam) + " TEAM WINS";
+        else if (game.TeamsEnabled && game.WinnerId < 0) title = "DRAW";
+        else if (game.WinnerId < 0) title = "NO WINNER";
         else if (game.WinnerId == net.MyId) title = "YOU WIN!";
         else
         {
@@ -866,6 +917,7 @@ public sealed class GameHud : MonoBehaviour
         var sorted = new List<GameManager.PlayerInfo>(game.Roster);
         sorted.Sort((a, b) =>
         {
+            if (game.WinnerTeam != 0 && a.team != b.team) return a.team == game.WinnerTeam ? -1 : 1;
             if (a.id == game.WinnerId) return -1;
             if (b.id == game.WinnerId) return 1;
             int k = b.kills.CompareTo(a.kills);
@@ -875,8 +927,12 @@ public sealed class GameHud : MonoBehaviour
         for (int i = 0; i < sorted.Count; i++)
         {
             GameManager.PlayerInfo p = sorted[i];
-            sb.Append(i + 1).Append(".  ").Append(p.name).Append("   kills ").Append(p.kills)
-              .Append("   HP ").Append(Mathf.Max(0, p.hp)).Append(p.Alive ? "" : "   (out)").Append('\n');
+            sb.Append(i + 1).Append(".  ").Append(p.name);
+            if (p.team != 0) sb.Append(" [").Append(GameManager.TeamName(p.team)).Append(']');
+            sb.Append("   kills ").Append(p.kills);
+            if (game.CurrentMode == GameManager.Mode.Respawn) sb.Append("   deaths ").Append(p.deaths);
+            else sb.Append("   HP ").Append(Mathf.Max(0, p.hp)).Append(p.Alive ? "" : "   (out)");
+            sb.Append('\n');
         }
         overBoard.text = sb.ToString();
         playAgain.gameObject.SetActive(game.IsHost);
