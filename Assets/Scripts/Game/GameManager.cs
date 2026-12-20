@@ -1,0 +1,435 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Net;
+using System.Text;
+using UnityEngine;
+
+// Game flow on top of NetManager. The HOST phone is the referee:
+//   MENU -> LOBBY (room code, player list, clothes scans)
+//        -> COUNTDOWN (5 s) -> PLAYING (timer, elimination) -> OVER (scoreboard)
+//
+// Messages (extra to NetManager's, all plain text over the same UDP socket):
+//   SIG|l1|a1|b1|l2|a2|b2        client -> host : my shirt and trousers colour numbers
+//   GS|phase|timeLeft|winner|id,name,hp,kills,hasSig,alike,l1,a1,b1,l2,a2,b2;...   host -> everyone, 4 times a second
+//
+// Rules: 100 HP, 20 damage, 5 hits = out. Last player alive wins. If the
+// timer runs out the player with the most HP wins (kills break a tie).
+public sealed class GameManager : MonoBehaviour
+{
+    public enum Phase { Menu = 0, Lobby = 1, Countdown = 2, Playing = 3, Over = 4 }
+
+    public sealed class PlayerInfo
+    {
+        public int id;
+        public string name = "";
+        public int hp = 100;
+        public int kills;
+        public bool hasSig;
+        public bool alike;                 // looks too much like another player
+        public float[] sig = new float[6]; // shirt Lab, trousers Lab
+        public bool Alive { get { return hp > 0; } }
+    }
+
+    [Header("References")]
+    public NetManager net;
+
+    [Header("Rules")]
+    public float countdownSeconds = 5f;
+    public float roundSeconds = 300f;
+    public int maxPlayers = 10;
+    [Tooltip("Two players whose clothes are closer than this (sum of shirt + trousers distance) are flagged as look-alikes.")]
+    public float alikeDistance = 30f;
+
+    public Phase CurrentPhase { get; private set; } = Phase.Menu;
+    public float TimeLeft { get; private set; }
+    public int WinnerId { get; private set; } = -1;
+    public string Message { get; private set; } = "";
+    public bool HasMySignature { get; private set; }
+    public float[] MySignature { get { return mySig; } }
+    public List<PlayerInfo> Roster { get { return roster; } }
+    public bool IsHost { get { return net != null && net.CurrentRole == NetManager.Role.Host; } }
+
+    public event Action<Phase> PhaseChanged;
+
+    readonly List<PlayerInfo> roster = new List<PlayerInfo>();
+    readonly Dictionary<int, float[]> hostSigs = new Dictionary<int, float[]>();   // host side
+    readonly float[] mySig = new float[6];
+    readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+    float broadcastTimer, sigResendTimer, lastGsTime;
+
+    void Awake()
+    {
+        if (net == null) net = FindAnyObjectByType<NetManager>();
+    }
+
+    void OnEnable()
+    {
+        if (net == null) net = FindAnyObjectByType<NetManager>();
+        if (net != null)
+        {
+            net.ExtraMessage += OnMessage;
+            net.PlayerEliminated += OnEliminated;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (net != null)
+        {
+            net.ExtraMessage -= OnMessage;
+            net.PlayerEliminated -= OnEliminated;
+        }
+    }
+
+    // ---------- buttons ----------
+
+    public void HostGame(string playerName, string code)
+    {
+        net.playerName = NetManager.Clean(playerName);
+        net.roomCode = code;
+        net.eliminationMode = true;
+        net.combatEnabled = false;
+        net.acceptNewPlayers = true;
+        net.ResetPlayers();
+        net.StartHost();
+        ClearSignatures();
+        Message = "";
+        SetPhase(net.CurrentRole == NetManager.Role.Host ? Phase.Lobby : Phase.Menu);
+        if (CurrentPhase == Phase.Menu) Message = "Could not start the room. Is Wi-Fi or the hotspot on?";
+        RebuildHostRoster();
+    }
+
+    public void JoinGame(string playerName, string code)
+    {
+        net.playerName = NetManager.Clean(playerName);
+        net.roomCode = code;
+        net.StartJoin();
+        ClearSignatures();
+        roster.Clear();
+        Message = "";
+        SetPhase(net.CurrentRole == NetManager.Role.Client ? Phase.Lobby : Phase.Menu);
+    }
+
+    public void Leave()
+    {
+        net.Leave();
+        net.combatEnabled = true;       // plain phone-to-phone testing keeps working
+        net.eliminationMode = false;
+        net.acceptNewPlayers = true;
+        ClearSignatures();
+        roster.Clear();
+        WinnerId = -1;
+        SetPhase(Phase.Menu);
+    }
+
+    public bool CanStart(out string why)
+    {
+        why = "";
+        if (!IsHost || CurrentPhase != Phase.Lobby) { why = "Only the host can start"; return false; }
+        RebuildHostRoster();
+        if (roster.Count < 2) { why = "Waiting for at least 1 more player"; return false; }
+        if (roster.Count > maxPlayers) { why = "Too many players"; return false; }
+        if (roster.Count >= 3)
+        {
+            foreach (PlayerInfo p in roster)
+                if (!p.hasSig) { why = p.name + " must scan clothes first"; return false; }
+        }
+        return true;
+    }
+
+    public void StartGame()
+    {
+        if (!CanStart(out string _)) return;
+        net.ResetPlayers();
+        net.acceptNewPlayers = false;
+        net.combatEnabled = false;
+        TimeLeft = countdownSeconds;
+        WinnerId = -1;
+        SetPhase(Phase.Countdown);
+        Broadcast();
+    }
+
+    // Host: back to the lobby for another round.
+    public void PlayAgain()
+    {
+        if (!IsHost) return;
+        net.ResetPlayers();
+        net.acceptNewPlayers = true;
+        net.combatEnabled = false;
+        WinnerId = -1;
+        SetPhase(Phase.Lobby);
+        Broadcast();
+    }
+
+    // Called by ClothesScanner when the player has captured shirt and trousers.
+    public void SetMySignature(float[] sig)
+    {
+        Array.Copy(sig, mySig, 6);
+        HasMySignature = true;
+        if (IsHost) hostSigs[0] = (float[])sig.Clone();
+        else SendSignature();
+    }
+
+    public PlayerInfo GetPlayer(int id)
+    {
+        foreach (PlayerInfo p in roster) if (p.id == id) return p;
+        return null;
+    }
+
+    public PlayerInfo Me { get { return GetPlayer(net != null ? net.MyId : -1); } }
+
+    public bool IsMeAlive
+    {
+        get
+        {
+            PlayerInfo me = Me;
+            return me != null ? me.Alive : net != null && net.MyHp > 0;
+        }
+    }
+
+    public int AliveCount
+    {
+        get { int n = 0; foreach (PlayerInfo p in roster) if (p.Alive) n++; return n; }
+    }
+
+    // ---------- loop ----------
+
+    void Update()
+    {
+        if (net == null || CurrentPhase == Phase.Menu) return;
+
+        if (net.CurrentRole == NetManager.Role.None)
+        {
+            // The socket closed under us.
+            SetPhase(Phase.Menu);
+            return;
+        }
+
+        if (IsHost) HostTick();
+        else ClientTick();
+    }
+
+    void HostTick()
+    {
+        switch (CurrentPhase)
+        {
+            case Phase.Countdown:
+                TimeLeft -= Time.deltaTime;
+                if (TimeLeft <= 0f)
+                {
+                    TimeLeft = roundSeconds;
+                    net.combatEnabled = true;
+                    SetPhase(Phase.Playing);
+                }
+                break;
+            case Phase.Playing:
+                TimeLeft -= Time.deltaTime;
+                if (TimeLeft <= 0f) EndRound(BestByHp());
+                else
+                {
+                    RebuildHostRoster();
+                    if (roster.Count >= 2 && AliveCount <= 1) EndRound(LastAlive());
+                }
+                break;
+        }
+
+        broadcastTimer += Time.deltaTime;
+        if (broadcastTimer >= 0.25f)
+        {
+            broadcastTimer = 0f;
+            RebuildHostRoster();
+            Broadcast();
+        }
+    }
+
+    void ClientTick()
+    {
+        if (!net.Connected)
+        {
+            Message = "Searching for room " + net.roomCode + "...";
+            return;
+        }
+        Message = "";
+
+        sigResendTimer += Time.deltaTime;
+        if (sigResendTimer >= 1f && HasMySignature && CurrentPhase == Phase.Lobby)
+        {
+            sigResendTimer = 0f;
+            SendSignature();
+        }
+
+        // Local count-down between host messages so the numbers move smoothly.
+        if (CurrentPhase == Phase.Countdown || CurrentPhase == Phase.Playing)
+            TimeLeft = Mathf.Max(0f, TimeLeft - Time.deltaTime);
+    }
+
+    void OnEliminated(int shooterId, int victimId)
+    {
+        // Winner check happens in HostTick; this just makes the roster fresh.
+        if (IsHost) RebuildHostRoster();
+    }
+
+    void EndRound(int winner)
+    {
+        WinnerId = winner;
+        net.combatEnabled = false;
+        RebuildHostRoster();
+        ClearSignatures();             // clothes numbers are deleted when the game ends
+        RebuildHostRoster();
+        SetPhase(Phase.Over);
+        Broadcast();
+    }
+
+    int LastAlive()
+    {
+        foreach (PlayerInfo p in roster) if (p.Alive) return p.id;
+        return -1;
+    }
+
+    int BestByHp()
+    {
+        PlayerInfo best = null;
+        foreach (PlayerInfo p in roster)
+            if (best == null || p.hp > best.hp || (p.hp == best.hp && p.kills > best.kills)) best = p;
+        return best != null ? best.id : -1;
+    }
+
+    // ---------- roster (host builds it, clients receive it) ----------
+
+    void RebuildHostRoster()
+    {
+        if (!IsHost) return;
+
+        var ids = new List<int> { 0 };
+        ids.AddRange(net.ClientIds());
+        ids.Sort();
+
+        // keep PlayerInfo objects stable where possible
+        var old = new Dictionary<int, PlayerInfo>();
+        foreach (PlayerInfo p in roster) old[p.id] = p;
+        roster.Clear();
+        foreach (int id in ids)
+        {
+            PlayerInfo pi;
+            if (!old.TryGetValue(id, out pi)) pi = new PlayerInfo { id = id };
+            pi.name = net.GetName(id);
+            pi.hp = net.GetHp(id);
+            pi.kills = net.GetKills(id);
+            float[] s;
+            pi.hasSig = hostSigs.TryGetValue(id, out s);
+            if (pi.hasSig) Array.Copy(s, pi.sig, 6);
+            pi.alike = false;
+            roster.Add(pi);
+        }
+        for (int i = 0; i < roster.Count; i++)
+            for (int j = i + 1; j < roster.Count; j++)
+                if (roster[i].hasSig && roster[j].hasSig &&
+                    ColourMath.SigDistance(roster[i].sig, roster[j].sig) < alikeDistance)
+                    roster[i].alike = roster[j].alike = true;
+    }
+
+    void Broadcast()
+    {
+        var sb = new StringBuilder("GS|");
+        sb.Append((int)CurrentPhase).Append('|')
+          .Append(TimeLeft.ToString("F1", Inv)).Append('|')
+          .Append(WinnerId).Append('|');
+        for (int i = 0; i < roster.Count; i++)
+        {
+            PlayerInfo p = roster[i];
+            if (i > 0) sb.Append(';');
+            sb.Append(p.id).Append(',').Append(p.name).Append(',').Append(p.hp).Append(',')
+              .Append(p.kills).Append(',').Append(p.hasSig ? 1 : 0).Append(',').Append(p.alike ? 1 : 0);
+            for (int k = 0; k < 6; k++) sb.Append(',').Append(p.sig[k].ToString("F1", Inv));
+        }
+        net.BroadcastToClients(sb.ToString());
+    }
+
+    void SendSignature()
+    {
+        if (net.HostEndpoint == null) return;
+        var sb = new StringBuilder("SIG");
+        for (int k = 0; k < 6; k++) sb.Append('|').Append(mySig[k].ToString("F1", Inv));
+        net.SendMessage(sb.ToString(), net.HostEndpoint);
+    }
+
+    void OnMessage(string[] p, IPEndPoint from)
+    {
+        try
+        {
+            if (p[0] == "SIG" && IsHost && p.Length >= 7 && CurrentPhase == Phase.Lobby)
+            {
+                int id = net.IdOf(from);
+                if (id < 0) return;
+                var s = new float[6];
+                for (int k = 0; k < 6; k++) s[k] = float.Parse(p[1 + k], Inv);
+                hostSigs[id] = s;
+            }
+            else if (p[0] == "GS" && !IsHost && p.Length >= 5 && from.Equals(net.HostEndpoint))
+            {
+                ApplyState(p);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("LaserTag game message: " + e.Message);
+        }
+    }
+
+    void ApplyState(string[] p)
+    {
+        Phase newPhase = (Phase)int.Parse(p[1], Inv);
+        float timeLeft = float.Parse(p[2], Inv);
+        WinnerId = int.Parse(p[3], Inv);
+        lastGsTime = Time.time;
+
+        roster.Clear();
+        if (p[4].Length > 0)
+        {
+            foreach (string entry in p[4].Split(';'))
+            {
+                string[] f = entry.Split(',');
+                if (f.Length < 12) continue;
+                var pi = new PlayerInfo
+                {
+                    id = int.Parse(f[0], Inv),
+                    name = f[1],
+                    hp = int.Parse(f[2], Inv),
+                    kills = int.Parse(f[3], Inv),
+                    hasSig = f[4] == "1",
+                    alike = f[5] == "1"
+                };
+                for (int k = 0; k < 6; k++) pi.sig[k] = float.Parse(f[6 + k], Inv);
+                roster.Add(pi);
+            }
+        }
+
+        // Round over: delete my own colour numbers too.
+        if (newPhase == Phase.Over && CurrentPhase != Phase.Over) { HasMySignature = false; Array.Clear(mySig, 0, 6); }
+        if (newPhase == Phase.Lobby && CurrentPhase != Phase.Lobby) { HasMySignature = false; Array.Clear(mySig, 0, 6); }
+
+        // Time only jumps when it is clearly different, to avoid flicker.
+        if (Mathf.Abs(timeLeft - TimeLeft) > 0.6f || newPhase != CurrentPhase) TimeLeft = timeLeft;
+        if (newPhase != CurrentPhase) SetPhase(newPhase);
+    }
+
+    void ClearSignatures()
+    {
+        hostSigs.Clear();
+        Array.Clear(mySig, 0, 6);
+        HasMySignature = false;
+    }
+
+    void SetPhase(Phase p)
+    {
+        if (CurrentPhase == p) return;
+        CurrentPhase = p;
+        if (PhaseChanged != null) PhaseChanged(p);
+    }
+
+    public bool IsConnectionStale
+    {
+        get { return !IsHost && CurrentPhase != Phase.Menu && Time.time - lastGsTime > 4f; }
+    }
+}
