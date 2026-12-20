@@ -12,7 +12,9 @@ using UnityEngine.XR.ARFoundation;
 // One phone is the HOST (it keeps health and kills), the others JOIN.
 //
 // Messages (plain text over UDP, port 47777):
-//   DISC                          client -> broadcast: "is there a host?"
+//   DISC|code                     client -> broadcast: "is there a host with this room code?"
+//   GJOIN|name|code               client -> host:      "I am in the lobby" (sent about 2 times a second)
+//   GID|id                        host   -> client:    your player number
 //   HOST                          host   -> client:    "yes, I am here"
 //   POS|x|y|z|yaw                 client -> host:      my position
 //   SHOT|targetId                 client -> host:      my crosshair hit this player
@@ -37,10 +39,15 @@ public class NetManager : MonoBehaviour
     public float peerTimeout = 5f;      // seconds of silence before a player is dropped
     public float avatarYOffset = -0.4f; // capsule centre sits below the camera
     public bool showDebug = true;       // show shared x,z positions in the status line
+    public string roomCode = "";        // 4 digits; empty = anyone can join (old behaviour)
+    public string playerName = "Player";
 
     [Header("Rules")]
     public int damage = 20;             // per hit on another player
     public float shotCooldown = 0.2f;   // minimum seconds between one player's shots
+    public bool combatEnabled = true;   // GameManager turns this off outside a running game
+    public bool eliminationMode = false; // true: 0 HP = out for the round (no respawn)
+    public bool acceptNewPlayers = true; // GameManager closes the room when a game starts
 
     // Extra line for the status text, set by ImageCalibrator and PosterShare.
     public string extraStatus = "";
@@ -57,6 +64,52 @@ public class NetManager : MonoBehaviour
     public Role CurrentRole { get; private set; } = Role.None;
     public int MyHp { get { return myHp; } }
     public int MyKills { get { return myKills; } }
+    public int MyId { get { return CurrentRole == Role.Host ? 0 : myId; } }
+    public bool Connected { get { return CurrentRole == Role.Host || (CurrentRole == Role.Client && hostEp != null); } }
+
+    // Host: somebody was reduced to 0 HP. (shooterId, victimId)
+    public event Action<int, int> PlayerEliminated;
+    // This phone took damage / landed a hit (used for vibration and sound).
+    public event Action GotHit;
+    public event Action HitLanded;
+
+    // Host side helpers for GameManager.
+    public List<int> ClientIds()
+    {
+        return new List<int>(clientEps.Keys);
+    }
+    public string GetName(int id)
+    {
+        if (id == 0) return playerName;
+        return peers.TryGetValue(id, out Peer p) && !string.IsNullOrEmpty(p.name) ? p.name : "P" + id;
+    }
+    public int GetHp(int id)
+    {
+        if (id == 0) return myHp;
+        return peers.TryGetValue(id, out Peer p) ? p.hp : 0;
+    }
+    public int GetKills(int id)
+    {
+        if (id == 0) return myKills;
+        return peers.TryGetValue(id, out Peer p) ? p.kills : 0;
+    }
+    public int IdOf(IPEndPoint ep)
+    {
+        return ep != null && clientIds.TryGetValue(ep.ToString(), out int id) ? id : -1;
+    }
+    public void BroadcastToClients(string text)
+    {
+        if (udp == null) return;
+        foreach (var kv in clientEps) Send(text, kv.Value);
+    }
+    // Host: everyone back to full health and zero kills (new round).
+    public void ResetPlayers()
+    {
+        myHp = 100; myKills = 0;
+        foreach (var kv in peers) { kv.Value.hp = 100; kv.Value.kills = 0; }
+        lastShot.Clear();
+    }
+    public void Leave() { Disconnect(); }
 
     class Peer
     {
@@ -68,6 +121,8 @@ public class NetManager : MonoBehaviour
         public bool tracking = true;   // false while that phone's AR tracking is lost
         public int hp = 100;     // host side only
         public int kills;        // host side only
+        public string name = "";
+        public bool hasPos;      // false until the first POS message (lobby players have none)
         public GameObject avatar;
     }
 
@@ -87,10 +142,11 @@ public class NetManager : MonoBehaviour
     int nextId = 1;
 
     int myHp = 100;
+    int myId = -1;
     int myKills;
     float flash, hitTimer;
 
-    float sendTimer, discoverTimer, searchStart, lastStateTime;
+    float sendTimer, discoverTimer, searchStart, lastStateTime, joinTimer;
     bool calibrated;
     Vector3 originPos;
     float originYaw;
@@ -230,7 +286,7 @@ public class NetManager : MonoBehaviour
         if (discoverTimer < 1f) return;
         discoverTimer = 0f;
 
-        byte[] d = Encoding.UTF8.GetBytes("DISC");
+        byte[] d = Encoding.UTF8.GetBytes("DISC|" + roomCode);
         SendRaw(d, new IPEndPoint(IPAddress.Broadcast, port));
         // Common default address of an Android phone's hotspot.
         SendRaw(d, new IPEndPoint(IPAddress.Parse("192.168.43.1"), port));
@@ -240,7 +296,14 @@ public class NetManager : MonoBehaviour
     {
         if (CurrentRole == Role.Client)
         {
-            if (hostEp == null || !calibrated) return;
+            if (hostEp == null) return;
+            joinTimer += sendInterval;
+            if (joinTimer >= 0.5f)
+            {
+                joinTimer = 0f;
+                Send("GJOIN|" + Clean(playerName) + "|" + roomCode, hostEp);
+            }
+            if (!calibrated) return;
             GetMyShared(out Vector3 s, out float yaw);
             Send("POS|" + F(s.x) + "|" + F(s.y) + "|" + F(s.z) + "|" + F(yaw) + "|" + (IsTracking ? "1" : "0"), hostEp);
         }
@@ -263,7 +326,7 @@ public class NetManager : MonoBehaviour
         }
         foreach (var kv in peers)
         {
-            if (kv.Key == recipientId) continue;
+            if (kv.Key == recipientId || !kv.Value.hasPos) continue;
             sb.Append('|').Append(Entry(kv.Key, kv.Value.pos, kv.Value.yaw, kv.Value.tracking));
         }
         return sb.ToString();
@@ -291,7 +354,9 @@ public class NetManager : MonoBehaviour
         switch (p[0])
         {
             case "DISC":
-                if (CurrentRole == Role.Host) Send("HOST", from);
+                if (CurrentRole == Role.Host &&
+                    (roomCode.Length == 0 || (p.Length >= 2 && p[1] == roomCode)))
+                    Send("HOST", from);
                 break;
 
             case "HOST":
@@ -305,19 +370,33 @@ public class NetManager : MonoBehaviour
             case "POS":
                 if (CurrentRole == Role.Host && p.Length >= 5)
                 {
-                    string key = from.ToString();
-                    if (!clientIds.TryGetValue(key, out int id))
-                    {
-                        id = nextId++;
-                        clientIds[key] = id;
-                        clientEps[id] = from;
-                    }
+                    int id = RegisterClient(from);
+                    if (id < 0) break;
                     Peer peer = GetPeer(id);
+                    peer.hasPos = true;
                     peer.pos = new Vector3(P(p[1]), P(p[2]), P(p[3]));
                     peer.yaw = P(p[4]);
                     peer.tracking = p.Length < 6 || p[5] == "1";
                     peer.lastSeen = Time.time;
                 }
+                break;
+
+            case "GJOIN":
+                if (CurrentRole == Role.Host && p.Length >= 2 &&
+                    (roomCode.Length == 0 || (p.Length >= 3 && p[2] == roomCode)))
+                {
+                    int gid = RegisterClient(from);
+                    if (gid < 0) break;
+                    Peer gp = GetPeer(gid);
+                    gp.name = Clean(p[1]);
+                    gp.lastSeen = Time.time;
+                    Send("GID|" + gid, from);
+                }
+                break;
+
+            case "GID":
+                if (CurrentRole == Role.Client && p.Length >= 2 && from.Equals(hostEp))
+                    int.TryParse(p[1], out myId);
                 break;
 
             case "SHOT":
@@ -334,7 +413,7 @@ public class NetManager : MonoBehaviour
                     lastStateTime = Time.time;
 
                     int newHp = int.Parse(p[1], Inv);
-                    if (newHp < myHp) flash = 1f;
+                    if (newHp < myHp) { flash = 1f; if (GotHit != null) GotHit(); }
                     myHp = newHp;
                     myKills = int.Parse(p[2], Inv);
 
@@ -348,6 +427,7 @@ public class NetManager : MonoBehaviour
                         Peer peer = GetPeer(id);
                         peer.pos = new Vector3(P(e[1]), P(e[2]), P(e[3]));
                         peer.yaw = P(e[4]);
+                        peer.hasPos = true;
                         peer.tracking = e.Length < 6 || e[5] == "1";
                         peer.lastSeen = Time.time;
                     }
@@ -369,31 +449,62 @@ public class NetManager : MonoBehaviour
 
     void ApplyDamage(int shooterId, int targetId)
     {
-        if (targetId == shooterId) return;
+        if (!combatEnabled || targetId == shooterId) return;
+        if (GetHp(shooterId) <= 0 && eliminationMode) return;   // out players cannot shoot
+        if (GetHp(targetId) <= 0 && eliminationMode) return;    // and cannot be shot again
 
         float now = Time.time;
         if (lastShot.TryGetValue(shooterId, out float last) && now - last < shotCooldown) return;
-        lastShot[shooterId] = now;
 
         bool killed = false;
         if (targetId == 0)
         {
+            lastShot[shooterId] = now;
             myHp -= damage;
             flash = 1f;
-            if (myHp <= 0) { myHp = 100; killed = true; }   // respawn with full health
+            if (GotHit != null) GotHit();
+            if (myHp <= 0) { killed = true; myHp = eliminationMode ? 0 : 100; }
         }
         else if (peers.TryGetValue(targetId, out Peer target))
         {
+            lastShot[shooterId] = now;
             target.hp -= damage;
-            if (target.hp <= 0) { target.hp = 100; killed = true; }
+            if (target.hp <= 0) { killed = true; target.hp = eliminationMode ? 0 : 100; }
         }
         else return;
+
+        if (shooterId == 0 && HitLanded != null) HitLanded();
 
         if (killed)
         {
             if (shooterId == 0) myKills++;
             else if (peers.TryGetValue(shooterId, out Peer shooter)) shooter.kills++;
+            if (PlayerEliminated != null) PlayerEliminated(shooterId, targetId);
         }
+    }
+
+    // Adds a phone to the host's player list (first message from it).
+    int RegisterClient(IPEndPoint from)
+    {
+        string key = from.ToString();
+        if (clientIds.TryGetValue(key, out int id)) return id;
+        if (!acceptNewPlayers || clientIds.Count >= 9) return -1;   // room closed or full (host + 9 = 10)
+        id = nextId++;
+        clientIds[key] = id;
+        clientEps[id] = from;
+        return id;
+    }
+
+    // Names travel inside "|" , ";" separated messages, so keep them plain.
+    public static string Clean(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return "Player";
+        var sb = new StringBuilder();
+        foreach (char c in s)
+            if (char.IsLetterOrDigit(c) || c == ' ' || c == '-' || c == '_') sb.Append(c);
+        string r = sb.ToString().Trim();
+        if (r.Length > 12) r = r.Substring(0, 12);
+        return r.Length == 0 ? "Player" : r;
     }
 
     // ---------- players ----------
@@ -460,7 +571,7 @@ public class NetManager : MonoBehaviour
             Peer peer = kv.Value;
             if (peer.avatar == null) continue;
 
-            bool show = calibrated && peer.tracking;
+            bool show = calibrated && peer.tracking && peer.hasPos;
             peer.avatar.SetActive(show);
             if (!show) continue;
 
@@ -512,6 +623,7 @@ public class NetManager : MonoBehaviour
         nextId = 1;
         myHp = 100;
         myKills = 0;
+        myId = -1;
         CurrentRole = Role.None;
     }
 

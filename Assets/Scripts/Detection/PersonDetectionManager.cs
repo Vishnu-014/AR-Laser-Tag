@@ -638,6 +638,16 @@ public sealed class PersonDetectionManager : MonoBehaviour
 
     public float GetConfidenceThreshold() => confidenceThreshold;
 
+    /// <summary>Lets the game HUD hide the green debug boxes and the diagnostics panel.</summary>
+    public void SetDebugVisible(bool boxes, bool diagnostics)
+    {
+        showDetectionOverlay = boxes;
+        showDiagnostics = diagnostics;
+    }
+
+    /// <summary>Timestamp (Time.realtimeSinceStartup) when the latest detections were produced.</summary>
+    public float LastDetectionTime => lastInferenceCompletedAt;
+
     private void ReleaseRuntime()
     {
         modelReady = false;
