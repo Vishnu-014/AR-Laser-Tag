@@ -48,7 +48,9 @@ public sealed class GameHud : MonoBehaviour
     RectTransform hpFill;
     Image hpFillImage;
     Text hpText, timerText, aliveText, killsText, shotText, reasonText, tagText, outText;
-    Image reticle, flashImage;
+    Image reticle, flashImage, beam, muzzleFlash;
+    float beamTimer;
+    Color beamColor = Teal;
     RectTransform lockRoot;
     Image[] lockLines = new Image[4];
     Text countdownText;
@@ -363,7 +365,7 @@ public sealed class GameHud : MonoBehaviour
 
         // reticle: teal ring in the middle
         reticle = Img(hud.transform, "Reticle", Teal, ring, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-60, -60), new Vector2(60, 60));
-        Img(hud.transform, "Dot", Teal, circle, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-4, -4), new Vector2(4, 4));
+        BuildBlaster();
         reasonText = Label(hud.transform, "", 30, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.8f),
             new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-300, -140), new Vector2(300, -80));
 
@@ -383,6 +385,45 @@ public sealed class GameHud : MonoBehaviour
         // DBG toggle, small, bottom-left
         Btn(hud.transform, "DBG", new Color(0.2f, 0.2f, 0.2f, 0.7f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(150, 90),
             ToggleDebug);
+    }
+
+    // A cartoon sci-fi blaster at the bottom centre (clearly a toy, not a real gun shape)
+    // and the laser beam that flies from its tip up to the reticle when you fire.
+    void BuildBlaster()
+    {
+        const float tipY = 330f;   // height of the muzzle above the screen bottom
+        Vector2 b = new Vector2(0.5f, 0f);
+        Color dark = new Color(0.10f, 0.14f, 0.20f, 0.95f);
+        Color mid = new Color(0.18f, 0.25f, 0.34f, 0.95f);
+
+        beam = Img(hud.transform, "Beam", Teal, null, b, b, new Vector2(-7, tipY), new Vector2(7, tipY + 10));
+        beam.rectTransform.pivot = new Vector2(0.5f, 0f);
+        beam.gameObject.SetActive(false);
+
+        Img(hud.transform, "BlasterBarrel", mid, null, b, b, new Vector2(-28, 150), new Vector2(28, tipY));
+        Img(hud.transform, "BlasterTip", Teal, null, b, b, new Vector2(-34, tipY - 26), new Vector2(34, tipY));
+        Img(hud.transform, "BlasterBody", dark, null, b, b, new Vector2(-80, 40), new Vector2(80, 170));
+        Img(hud.transform, "BlasterStripe", Teal, null, b, b, new Vector2(-60, 96), new Vector2(60, 104));
+        Img(hud.transform, "BlasterCore", Teal, circle, b, b, new Vector2(-18, 60), new Vector2(18, 90));
+        Img(hud.transform, "BlasterGrip", dark, null, b, b, new Vector2(-34, -40), new Vector2(34, 50));
+
+        muzzleFlash = Img(hud.transform, "MuzzleFlash", new Color(1f, 1f, 0.8f, 0.9f), circle, b, b,
+            new Vector2(-60, tipY - 40), new Vector2(60, tipY + 80));
+        muzzleFlash.gameObject.SetActive(false);
+    }
+
+    void FireBeam(bool hit)
+    {
+        beamColor = hit ? Red : Teal;
+        beamTimer = 0.18f;
+        // The beam runs from the blaster tip straight up to the screen centre (the reticle).
+        float canvasH = canvas.GetComponent<RectTransform>().rect.height;
+        float length = Mathf.Max(50f, canvasH * 0.5f - 330f);
+        RectTransform rt = beam.rectTransform;
+        rt.offsetMin = new Vector2(-7, 330f);
+        rt.offsetMax = new Vector2(7, 330f + length);
+        beam.gameObject.SetActive(true);
+        muzzleFlash.gameObject.SetActive(true);
     }
 
     void BuildCountdown()
@@ -500,6 +541,7 @@ public sealed class GameHud : MonoBehaviour
         shotText.color = hit ? Color.yellow : new Color(1, 1, 1, 0.8f);
         shotTimer = 0.8f;
         Play(hit ? beepHit : beepFire);
+        if (game != null && game.CurrentPhase == GameManager.Phase.Playing && game.IsMeAlive) FireBeam(hit);
         if (hit) Handheld.Vibrate();
     }
 
@@ -617,6 +659,15 @@ public sealed class GameHud : MonoBehaviour
         // shot message
         if (shotTimer > 0f) shotTimer -= Time.deltaTime;
         shotText.gameObject.SetActive(shotTimer > 0f);
+
+        // laser beam fade
+        if (beamTimer > 0f)
+        {
+            beamTimer -= Time.deltaTime;
+            float k = Mathf.Clamp01(beamTimer / 0.18f);
+            beam.color = new Color(beamColor.r, beamColor.g, beamColor.b, k);
+            if (beamTimer <= 0f) { beam.gameObject.SetActive(false); muzzleFlash.gameObject.SetActive(false); }
+        }
 
         // lock-on
         PersonTargeting.LockInfo li = targeting != null ? targeting.Current : default(PersonTargeting.LockInfo);
