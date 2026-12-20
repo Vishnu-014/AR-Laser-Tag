@@ -579,7 +579,7 @@ public sealed class GameHud : MonoBehaviour
         }
         else info = "Waiting for the host to start";
         if (anyAlike) info += "\nSome players wear similar clothes. Change a shirt or hits may be missed.";
-        if (needScan && game.HasMySignature == false) info += "\nTap SCAN MY CLOTHES (3+ players)";
+        if (game.HasMySignature == false) info += needScan ? "\nTap SCAN MY CLOTHES (needed with 3+ players)" : "\nTip: both scan clothes so you cannot hit yourself";
         lobbyInfo.text = info;
 
         startButton.gameObject.SetActive(host);

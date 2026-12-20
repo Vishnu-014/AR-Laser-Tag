@@ -205,15 +205,20 @@ public sealed class PersonTargeting : MonoBehaviour
         id = -1; why = "";
         if (game == null || net == null) { why = "no game"; return false; }
 
-        int me = net.MyId;
+        int myId = net.MyId;
+        GameManager.PlayerInfo me = null;
         var others = new List<GameManager.PlayerInfo>();
         foreach (GameManager.PlayerInfo p in game.Roster)
-            if (p.id != me && p.Alive) others.Add(p);
-
+        {
+            if (p.id == myId) me = p;
+            else if (p.Alive) others.Add(p);
+        }
         if (others.Count == 0) { why = "nobody to shoot"; return false; }
 
-        // Two phones in the game: any person you see is the other player.
-        if (game.Roster.Count == 2)
+        bool iScanned = me != null && me.hasSig;
+
+        // Two phones and not everyone scanned: any person you see is the other player.
+        if (game.Roster.Count == 2 && !(iScanned && others[0].hasSig))
         {
             id = others[0].id;
             return true;
@@ -221,19 +226,33 @@ public sealed class PersonTargeting : MonoBehaviour
 
         if (!t.sigValid) { why = "cannot read clothes"; return false; }
 
-        int bestIdx = -1;
+        // Candidates: every other alive player with scanned clothes, and ME.
+        // If the person looks most like me, it is me: no hit.
+        int bestId = -1;
         float bestD = float.MaxValue, secondD = float.MaxValue;
+        float meD = float.MaxValue, otherBest = float.MaxValue;
+        if (iScanned)
+        {
+            meD = ColourMath.SigDistance(t.sig, me.sig);
+            bestD = meD; bestId = myId;
+        }
         for (int i = 0; i < others.Count; i++)
         {
             if (!others[i].hasSig) continue;
             float d = ColourMath.SigDistance(t.sig, others[i].sig);
-            if (d < bestD) { secondD = bestD; bestD = d; bestIdx = i; }
+            if (d < otherBest) otherBest = d;
+            if (d < bestD) { secondD = bestD; bestD = d; bestId = others[i].id; }
             else if (d < secondD) secondD = d;
         }
-        if (bestIdx < 0) { why = "no clothes data"; return false; }
-        if (bestD > matchThreshold) { why = "unknown person"; return false; }
-        if (secondD - bestD < matchMargin) { why = "not sure who"; return false; }
-        id = others[bestIdx].id;
+        if (bestId < 0) { why = "no clothes data"; return false; }
+
+        string nums = " (me " + Mathf.RoundToInt(meD >= 9999f ? 0f : meD) + " / them " +
+                      Mathf.RoundToInt(otherBest >= 9999f ? 0f : otherBest) + ")";
+        if (bestId == myId && secondD - bestD >= matchMargin) { why = "THAT IS YOU" + nums; return false; }
+        if (bestD > matchThreshold) { why = "unknown person" + nums; return false; }
+        if (secondD - bestD < matchMargin) { why = "not sure who" + nums; return false; }
+        if (bestId == myId) { why = "THAT IS YOU" + nums; return false; }
+        id = bestId;
         return true;
     }
 

@@ -299,6 +299,7 @@ Acceptance (all NOT RUN): host creates a room and a second phone joins with the 
 Known limits / honest notes:
 - Detection on CPU is ~2.3 FPS with ~360 ms latency; fast-moving targets can be missed. Levers: `preferGpu`, quantised model, smaller model.
 - A hit is decided on the shooter's phone from a detection that may be up to 0.9 s old; the host only checks cooldown, game state and that both players are alive (it cannot see the camera picture). A modified client could send fake `SHOT` messages (UDP is unauthenticated, see M7).
+- Self-hit fix (2026-12-20): `PersonTargeting.Identify` now includes the shooter's own scanned clothes as a candidate; a person that matches the shooter best is refused ("THAT IS YOU"). With 2 players, if both scanned, clothes are used; if either skipped the scan the old "any person = other player" shortcut stays. NOT RUN.
 - Clothes matching fails when two players dress alike, in strong light changes, or when the box does not cover the full body (then the shot is refused). A person partly outside the top/bottom of the screen cannot be identified in 3+ player games.
 - Capsule/avatar shots and calibration are no longer part of the camera game flow (old HOST/JOIN/CALIBRATE/FIRE buttons are hidden by `GameHud`). Radar / enemy position in other rooms is NOT built.
 - The old `HOST`/`JOIN` protocol still works for phones that send `POS` without a room code only when the host has an empty `roomCode`.
