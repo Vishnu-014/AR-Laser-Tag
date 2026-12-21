@@ -25,6 +25,9 @@ public sealed class GameHud : MonoBehaviour
     static readonly Color Green = new Color(0.1f, 0.6f, 0.35f, 1f);
     static readonly Color Grey = new Color(0.25f, 0.3f, 0.35f, 1f);
 
+    // Shown small at the bottom of the menu and lobby so you can tell which build a phone is running.
+    public const string BuildTag = "build G7 (modes, teams, reconnect)";
+
     Canvas canvas;
     Font font;
     Sprite circle, ring;
@@ -354,6 +357,7 @@ public sealed class GameHud : MonoBehaviour
         codeInput = MakeInput(card, "1234", "", new Vector2(0.07f, 0.25f), new Vector2(0.93f, 0.37f), Z, Z, 4, InputField.ContentType.IntegerNumber);
         Btn(card, "JOIN", Green, null, 50, new Vector2(0.07f, 0.05f), new Vector2(0.93f, 0.20f), Z, Z, OnJoinClicked);
 
+        Label(menu.transform, BuildTag, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
         menuMessage = Label(menu.transform, "", 36, TextAnchor.UpperCenter, new Color(1f, 0.8f, 0.3f),
             new Vector2(0.08f, 0.09f), new Vector2(0.92f, 0.16f), Z, Z);
         Label(menu.transform, "All phones on the same Wi-Fi, or the host's hotspot", 30, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.45f),
@@ -400,6 +404,7 @@ public sealed class GameHud : MonoBehaviour
             rows.Add(row);
         }
 
+        Label(lobby.transform, BuildTag, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
         lobbyInfo = Label(lobby.transform, "", 34, TextAnchor.UpperCenter, new Color(1f, 0.85f, 0.4f),
             new Vector2(0.06f, 0.225f), new Vector2(0.94f, 0.345f), Z, Z);
 
