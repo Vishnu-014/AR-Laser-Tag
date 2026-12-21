@@ -39,6 +39,8 @@ public sealed class PersonTargeting : MonoBehaviour
     public bool predictMovement = true;
     public float maxRange = 25f;
     public float personHeightMeters = 1.7f;
+    [Tooltip("Extra room around the head ellipse (fraction of the box) for a headshot.")]
+    public float headForgiveness = 0.02f;
     public float fireCooldown = 0.35f;
 
     [Header("Detection speed")]
@@ -73,6 +75,7 @@ public sealed class PersonTargeting : MonoBehaviour
         public float distance;
         public float age;          // seconds since the detection this is based on
         public bool isTeammate;
+        public bool isHead;        // the crosshair is on the head (double damage)
         public Rect box;           // viewport 0..1, origin top-left (moved forward for delay)
         public string reason;      // why not, when canHit is false
     }
@@ -397,6 +400,7 @@ public sealed class PersonTargeting : MonoBehaviour
         info.hasPerson = true;
         info.trackId = best.id;
         info.box = bestBox;
+        info.isHead = BodyShape.HeadContainsPoint(bestBox, centre, headForgiveness);
         info.distance = EstimateDistance(best.box);
         info.age = now - best.lastSeen;
 
@@ -447,6 +451,7 @@ public sealed class PersonTargeting : MonoBehaviour
     {
         if (game == null || net == null) return;
         if (game.CurrentPhase != GameManager.Phase.Playing) { Say(false, "Game not running"); return; }
+        if (game.ReadyPrepare) { Say(false, "Regrouping"); return; }
         if (!game.IsMeAlive) { Say(false, "You are out"); return; }
         if (Time.time - lastFire < fireCooldown) return;
         lastFire = Time.time;
@@ -456,8 +461,8 @@ public sealed class PersonTargeting : MonoBehaviour
         if (!info.hasPerson) { Say(false, "MISS"); return; }
         if (!info.canHit) { Say(false, info.reason.ToUpperInvariant()); return; }
 
-        net.ReportHit(info.targetId, info.distance, info.age);
-        Say(true, "HIT " + info.name);
+        net.ReportHit(info.targetId, info.distance, info.age, info.isHead);
+        Say(true, (info.isHead ? "HEADSHOT " : "HIT ") + info.name);
     }
 
     void Say(bool hit, string msg)

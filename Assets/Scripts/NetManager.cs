@@ -43,7 +43,9 @@ public class NetManager : MonoBehaviour
     public string playerName = "Player";
 
     [Header("Rules")]
+    public int maxHp = 200;             // health at the start (and after a respawn)
     public int damage = 20;             // per hit on another player
+    public float headshotMultiplier = 2f;   // damage multiplier when the crosshair was on the head
     public float shotCooldown = 0.3f;   // minimum seconds between one player's shots (client waits 0.35)
     public float respawnDelay = 0f;     // >0 and not elimination: a downed player comes back after this many seconds
     public float spawnProtectSeconds = 2f;   // nobody can hit a player who just respawned
@@ -186,8 +188,8 @@ public class NetManager : MonoBehaviour
     // Host: everyone back to full health and zero kills (new round).
     public void ResetPlayers()
     {
-        myHp = 100; myKills = 0;
-        foreach (var kv in peers) { kv.Value.hp = 100; kv.Value.kills = 0; }
+        myHp = maxHp; myKills = 0;
+        foreach (var kv in peers) { kv.Value.hp = maxHp; kv.Value.kills = 0; }
         lastShot.Clear();
         respawnAt.Clear(); protectUntil.Clear(); deaths.Clear(); hitTimes.Clear();
     }
@@ -219,7 +221,7 @@ public class NetManager : MonoBehaviour
         public float lastSeen;
         public bool placed;
         public bool tracking = true;   // false while that phone's AR tracking is lost
-        public int hp = 100;     // host side only
+        public int hp = 200;     // host side only (set to maxHp when the player joins)
         public int kills;        // host side only
         public string name = "";
         public string secret = "";   // issued by the host; must come back with every shot
@@ -244,7 +246,7 @@ public class NetManager : MonoBehaviour
     readonly Dictionary<int, float> lastShot = new Dictionary<int, float>();      // host side
     int nextId = 1;
 
-    int myHp = 100;
+    int myHp = 200;
     int myId = -1;
     string mySecret = "";
     string deviceToken = "";
@@ -351,18 +353,18 @@ public class NetManager : MonoBehaviour
     // Called by Shooter when the crosshair is on another player.
     // distance (metres) and age (seconds) of the detection are the shooter's
     // claim; the host rejects claims that are impossible.
-    public void ReportHit(int targetId, float distance = 0f, float ageSeconds = 0f)
+    public void ReportHit(int targetId, float distance = 0f, float ageSeconds = 0f, bool head = false)
     {
         hitTimer = 0.4f;
         if (CurrentRole == Role.Host)
         {
-            if (ClaimOk(distance, ageSeconds)) ApplyDamage(0, targetId);
+            if (ClaimOk(distance, ageSeconds)) ApplyDamage(0, targetId, head);
         }
         else if (CurrentRole == Role.Client && hostEp != null)
         {
             shotSeq++;
             Send("SHOT|" + targetId + "|" + shotSeq + "|" + F(distance) + "|" +
-                 Mathf.RoundToInt(ageSeconds * 1000f) + "|" + mySecret, hostEp);
+                 Mathf.RoundToInt(ageSeconds * 1000f) + "|" + mySecret + "|" + (head ? "1" : "0"), hostEp);
         }
     }
 
@@ -480,7 +482,7 @@ public class NetManager : MonoBehaviour
 
     string BuildState(int recipientId)
     {
-        int hp = 100, kills = 0;
+        int hp = maxHp, kills = 0;
         if (peers.TryGetValue(recipientId, out Peer rp)) { hp = rp.hp; kills = rp.kills; }
 
         var sb = new StringBuilder("ST|" + hp + "|" + kills);
@@ -597,7 +599,7 @@ public class NetManager : MonoBehaviour
                     { Reject("repeated shot number"); break; }
                     lastSeq[shooterId] = seq;
                     if (!ClaimOk(P(p[3]), int.Parse(p[4], Inv) / 1000f)) break;
-                    ApplyDamage(shooterId, int.Parse(p[1], Inv));
+                    ApplyDamage(shooterId, int.Parse(p[1], Inv), p.Length >= 7 && p[6] == "1");
                 }
                 break;
 
@@ -641,7 +643,7 @@ public class NetManager : MonoBehaviour
 
     // ---------- rules (host only) ----------
 
-    void ApplyDamage(int shooterId, int targetId)
+    void ApplyDamage(int shooterId, int targetId, bool head = false)
     {
         if (!combatEnabled || targetId == shooterId) return;
         float now = Time.time;
@@ -665,17 +667,18 @@ public class NetManager : MonoBehaviour
         lastShot[shooterId] = now;
         q.Enqueue(now);
 
+        int dmg = head ? Mathf.RoundToInt(damage * headshotMultiplier) : damage;
         bool killed = false;
         if (targetId == 0)
         {
-            myHp -= damage;
+            myHp -= dmg;
             flash = 1f;
             if (GotHit != null) GotHit();
             if (myHp <= 0) { killed = true; myHp = 0; }
         }
         else
         {
-            targetPeer.hp -= damage;
+            targetPeer.hp -= dmg;
             if (targetPeer.hp <= 0) { killed = true; targetPeer.hp = 0; }
         }
 
@@ -690,7 +693,7 @@ public class NetManager : MonoBehaviour
             if (!eliminationMode)
             {
                 if (respawnDelay > 0f) respawnAt[targetId] = now + respawnDelay;   // comes back later
-                else SetHp(targetId, 100);                                         // instant (old behaviour)
+                else SetHp(targetId, maxHp);                                         // instant (old behaviour)
             }
             if (PlayerEliminated != null) PlayerEliminated(shooterId, targetId);
         }
@@ -713,7 +716,7 @@ public class NetManager : MonoBehaviour
         foreach (int id in ready)
         {
             respawnAt.Remove(id);
-            SetHp(id, 100);
+            SetHp(id, maxHp);
             protectUntil[id] = Time.time + spawnProtectSeconds;
         }
     }
@@ -764,7 +767,7 @@ public class NetManager : MonoBehaviour
     {
         if (peers.TryGetValue(id, out Peer peer)) return peer;
 
-        peer = new Peer { id = id, lastSeen = Time.time };
+        peer = new Peer { id = id, lastSeen = Time.time, hp = maxHp };
         if (avatarPrefab != null)
         {
             peer.avatar = Instantiate(avatarPrefab);
@@ -878,7 +881,7 @@ public class NetManager : MonoBehaviour
         readySeq = 0; lastReadySeq = 0; readyResendUntil = 0f; calibrated = false;
         hostEp = null;
         nextId = 1;
-        myHp = 100;
+        myHp = maxHp;
         myKills = 0;
         myId = -1;
         CurrentRole = Role.None;

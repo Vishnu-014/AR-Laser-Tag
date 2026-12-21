@@ -36,8 +36,13 @@ public sealed class GameHud : MonoBehaviour
     GameObject safety, menu, lobby, scanPanel, readyPanel, hud, countdownGo, over;
 
     // start point (READY)
-    Text readyStatus;
+    Text readyStatus, readyTitle;
     Button readyNow, readyButton;
+    RectTransform radarRoot;
+    readonly List<Image> radarDots = new List<Image>();
+    [Tooltip("Radar edge distance in metres.")] public float radarRangeM = 20f;
+    Button regroupButton;
+    float regroupAsk = -99f;
     bool readyOpen, prepSeen, readyMsgBad;
     string readyMsg;
     float readyMsgTime;
@@ -455,8 +460,8 @@ public sealed class GameHud : MonoBehaviour
     {
         readyPanel = MakeScreen("StartPoint", true);
         RectTransform card = Card(readyPanel.transform, "ReadyCard", new Vector2(0.04f, 0.28f), new Vector2(0.96f, 0.96f));
-        Text title = Label(card, "SET THE START POINT", 54, TextAnchor.MiddleCenter, Teal, new Vector2(0f, 0.90f), new Vector2(1f, 1f), Z, Z);
-        title.fontStyle = FontStyle.Bold;
+        readyTitle = Label(card, "SET THE START POINT", 54, TextAnchor.MiddleCenter, Teal, new Vector2(0f, 0.90f), new Vector2(1f, 1f), Z, Z);
+        readyTitle.fontStyle = FontStyle.Bold;
         Label(card,
             "1. Stand in a row, side by side, close together.\n" +
             "2. Hold your phone UP, camera facing the same wall as everyone else. Do not lay it flat.\n" +
@@ -509,6 +514,7 @@ public sealed class GameHud : MonoBehaviour
     {
         bool host = game.IsHost;
         readyNow.gameObject.SetActive(host);
+        readyTitle.text = game.CurrentPhase == GameManager.Phase.Playing ? "REGROUP - GAME PAUSED" : "SET THE START POINT";
         var sb = new System.Text.StringBuilder();
         const string ok = "<color=#33e0a0>", warn = "<color=#ffcc44>", bad = "<color=#ff5566>", end = "</color>";
         if (readyMsg != null && Time.time - readyMsgTime < 5f)
@@ -561,7 +567,7 @@ public sealed class GameHud : MonoBehaviour
         hpFillImage = Img(hud.transform, "HpFill", Teal, smallPill, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -118), new Vector2(502, -66));
         hpFillImage.type = Image.Type.Sliced;
         hpFill = hpFillImage.GetComponent<RectTransform>();
-        hpText = Label(hud.transform, "HP 100", 42, TextAnchor.MiddleLeft, Color.white, new Vector2(0, 1), new Vector2(0, 1), new Vector2(34, -176), new Vector2(504, -128));
+        hpText = Label(hud.transform, "HP 200", 42, TextAnchor.MiddleLeft, Color.white, new Vector2(0, 1), new Vector2(0, 1), new Vector2(34, -176), new Vector2(504, -128));
         hpText.fontStyle = FontStyle.Bold;
         Glow(hpText, new Color(0, 0, 0, 0.7f), 2f);
         killsText = Label(hud.transform, "KILLS 0", 34, TextAnchor.MiddleLeft, new Color(1, 1, 1, 0.85f), new Vector2(0, 1), new Vector2(0, 1), new Vector2(34, -220), new Vector2(504, -178));
@@ -572,6 +578,24 @@ public sealed class GameHud : MonoBehaviour
         timerText = Label(hud.transform, "5:00", 62, TextAnchor.MiddleCenter, Color.white, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -132), new Vector2(-24, -56));
         timerText.fontStyle = FontStyle.Bold;
         aliveText = Label(hud.transform, "ALIVE 0/0", 34, TextAnchor.MiddleCenter, Teal, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -184), new Vector2(-24, -134));
+
+        // radar: round map under the timer. Up = where you look. Needs the START POINT.
+        var rr = new GameObject("Radar", typeof(RectTransform));
+        rr.transform.SetParent(hud.transform, false);
+        radarRoot = rr.GetComponent<RectTransform>();
+        Place(radarRoot, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -470), new Vector2(-24, -194));
+        Img(radarRoot, "RadarBack", new Color(0.02f, 0.06f, 0.1f, 0.6f), circle, Z, O, Z, Z);
+        Img(radarRoot, "RadarRing", new Color(0.1f, 0.95f, 0.85f, 0.55f), ring, Z, O, Z, Z);
+        Img(radarRoot, "RadarMe", Color.white, circle, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-9, -9), new Vector2(9, 9));
+        Img(radarRoot, "RadarFwd", new Color(1, 1, 1, 0.5f), null, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-2, 9), new Vector2(2, 44));
+        Text rl = Label(radarRoot, "RADAR ~" + (int)radarRangeM + " m", 22, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.6f), Z, new Vector2(1, 0), new Vector2(0, -26), new Vector2(0, -2));
+        rl.horizontalOverflow = HorizontalWrapMode.Overflow;
+        for (int i = 0; i < 10; i++)
+        {
+            Image d = Img(radarRoot, "Dot" + i, Red, circle, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-11, -11), new Vector2(11, 11));
+            d.gameObject.SetActive(false);
+            radarDots.Add(d);
+        }
 
         // lock-on box (4 lines) and its tag
         var lr = new GameObject("Lock", typeof(RectTransform));
@@ -634,6 +658,14 @@ public sealed class GameHud : MonoBehaviour
         // DBG toggle, small, bottom-left
         Btn(hud.transform, "EXIT", new Color(0.35f, 0.12f, 0.15f, 0.8f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(164, 24), new Vector2(290, 90),
             () => { if (game != null) game.Leave(); UiSfx.Play(UiSfx.Back); });
+        regroupButton = Btn(hud.transform, "REGROUP", new Color(0.12f, 0.3f, 0.4f, 0.85f), null, 26, new Vector2(0, 0), new Vector2(0, 0), new Vector2(314, 24), new Vector2(490, 90),
+            () =>
+            {
+                if (game == null || !game.IsHost) return;
+                if (Time.time - regroupAsk > 3f) { regroupAsk = Time.time; UiSfx.Play(UiSfx.Click); return; }   // first tap asks, second tap confirms
+                regroupAsk = -99f;
+                readyOpen = true; game.SetReadyPrepare(true); UiSfx.Play(UiSfx.Confirm);
+            });
         Btn(hud.transform, "DBG", new Color(0.2f, 0.2f, 0.25f, 0.75f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(150, 90),
             ToggleDebug);
     }
@@ -830,7 +862,7 @@ public sealed class GameHud : MonoBehaviour
         safety.SetActive(phase == GameManager.Phase.Menu && !safetyOk);
         menu.SetActive(phase == GameManager.Phase.Menu && safetyOk);
         // START POINT screen: clients open it by themselves when the host does.
-        if (phase != GameManager.Phase.Lobby) { readyOpen = false; prepSeen = false; }
+        if (phase != GameManager.Phase.Lobby && phase != GameManager.Phase.Playing) { readyOpen = false; prepSeen = false; }
         else if (!game.IsHost)
         {
             bool prep = game.ReadyPrepare;
@@ -838,12 +870,17 @@ public sealed class GameHud : MonoBehaviour
             if (!prep && prepSeen) readyOpen = false;
             prepSeen = prep;
         }
-        bool showReady = phase == GameManager.Phase.Lobby && !scanning && readyOpen;
+        bool showReady = (phase == GameManager.Phase.Lobby || phase == GameManager.Phase.Playing) && !scanning && readyOpen;
 
         lobby.SetActive(phase == GameManager.Phase.Lobby && !scanning && !showReady);
         readyPanel.SetActive(showReady);
         scanPanel.SetActive(phase == GameManager.Phase.Lobby && scanning);
-        hud.SetActive(phase == GameManager.Phase.Countdown || phase == GameManager.Phase.Playing);
+        hud.SetActive((phase == GameManager.Phase.Countdown || phase == GameManager.Phase.Playing) && !showReady);
+        if (regroupButton != null)
+        {
+            regroupButton.gameObject.SetActive(game.IsHost && phase == GameManager.Phase.Playing);
+            regroupButton.GetComponentInChildren<Text>().text = Time.time - regroupAsk < 3f ? "TAP AGAIN" : "REGROUP";
+        }
         countdownGo.SetActive(phase == GameManager.Phase.Countdown);
         over.SetActive(phase == GameManager.Phase.Over);
 
@@ -921,14 +958,48 @@ public sealed class GameHud : MonoBehaviour
         readyButton.GetComponentInChildren<Text>().text = net.Calibrated && net.ReadyNumber != 0 ? "START POINT: SET" : "START POINT";
     }
 
+    // Other players as dots, from the shared start point. Positions drift and come
+    // only from phones that used START POINT, so this is a rough guide (hidden otherwise).
+    void UpdateRadar()
+    {
+        bool ok = net != null && net.PositionsShared;
+        radarRoot.gameObject.SetActive(ok);
+        if (!ok) return;
+        for (int i = 0; i < radarDots.Count; i++) radarDots[i].gameObject.SetActive(false);
+
+        Vector3 mp; float myYaw;
+        if (!net.TryGetSharedPose(net.MyId, out mp, out myYaw)) return;
+        GameManager.PlayerInfo me = game.Me;
+        float half = 138f - 14f;
+        int n = 0;
+        foreach (GameManager.PlayerInfo p in game.Roster)
+        {
+            if (p.id == net.MyId || !p.Alive || n >= radarDots.Count) continue;
+            Vector3 cp; float cy;
+            if (!net.TryGetSharedPose(p.id, out cp, out cy)) continue;
+            float dx = cp.x - mp.x, dz = cp.z - mp.z;
+            float dist = Mathf.Sqrt(dx * dx + dz * dz);
+            float ang = (Mathf.Atan2(dx, dz) * Mathf.Rad2Deg - myYaw) * Mathf.Deg2Rad;   // + = to my right
+            float r = Mathf.Min(dist / radarRangeM, 1f) * half;
+            Image d = radarDots[n++];
+            d.rectTransform.anchoredPosition = new Vector2(Mathf.Sin(ang) * r, Mathf.Cos(ang) * r);
+            bool mate = game.TeamsEnabled && me != null && me.team != 0 && p.team == me.team;
+            Color c = mate ? new Color(0.3f, 0.6f, 1f) : Red;
+            c.a = dist > radarRangeM ? 0.45f : 1f;
+            d.color = c;
+            d.gameObject.SetActive(true);
+        }
+    }
+
     void UpdateHud(GameManager.Phase phase)
     {
         GameManager.PlayerInfo me = game.Me;
         int hp = me != null ? me.hp : net.MyHp;
         int kills = me != null ? me.kills : net.MyKills;
-        hp = Mathf.Clamp(hp, 0, 100);
+        int maxHp = Mathf.Max(1, net.maxHp);
+        hp = Mathf.Clamp(hp, 0, maxHp);
 
-        float f = hp / 100f;
+        float f = hp / (float)maxHp;
         hpFill.anchorMax = hpFill.anchorMin;   // keep the fill anchored at the top-left corner
         hpFill.offsetMax = new Vector2(28 + 472 * f, -68);
         hpFillImage.color = f > 0.6f ? Teal : f > 0.3f ? new Color(1f, 0.8f, 0.2f) : Red;
@@ -938,6 +1009,7 @@ public sealed class GameHud : MonoBehaviour
         int secs = Mathf.CeilToInt(game.TimeLeft);
         timerText.text = phase == GameManager.Phase.Playing ? (secs / 60) + ":" + (secs % 60).ToString("00") : "--:--";
         aliveText.text = ScoreLine();
+        UpdateRadar();
         connText.text = (!net.Connected || game.IsConnectionStale) && !game.IsHost ? game.Message : "";
 
         bool out_ = phase == GameManager.Phase.Playing && !game.IsMeAlive;
