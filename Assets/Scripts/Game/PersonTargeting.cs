@@ -5,15 +5,20 @@ using UnityEngine;
 // Turns "FIRE" into a hit on a real person.
 //
 // 1. The person detector gives boxes around every person the camera sees.
-// 2. The box under the crosshair is the person you are aiming at. If any
-//    part of that person is visible to the camera, they can be hit (people
-//    hidden behind cover are not in the camera picture, so they are safe).
-// 3. Who is that person?
-//      - 2 players in the game: the other player. Nothing else to check.
-//      - 3 to 10 players: compare the colours of the shirt and trousers with
-//        the numbers each player scanned in the lobby. If the match is not
-//        clear, nobody is hit ("not sure = no hit").
-// 4. The player number goes to the host (NetManager.ReportHit), which takes
+// 2. PersonTracker gives each person a stable track number, averages their
+//    clothes colours over several detections and estimates their movement.
+// 3. The track under the crosshair is the person you aim at. "Under the
+//    crosshair" means inside the approximate body outline (BodyShape), with
+//    the box moved forward to cover the detector's delay. If any part of the
+//    person is visible they can be hit; people hidden behind cover are not in
+//    the camera picture, so they are safe.
+// 4. Who is it?
+//      - 2 players and not both scanned: the other player.
+//      - otherwise: compare clothes colours with every scanned player
+//        INCLUDING YOURSELF; unclear or "you" means no hit.
+//    An identity only changes after two detections agree, and one player can
+//    never be assigned to two people on screen at the same time.
+// 5. The player number goes to the host (NetManager.ReportHit), which takes
 //    the HP off. Clients never change HP themselves.
 [DisallowMultipleComponent]
 public sealed class PersonTargeting : MonoBehaviour
@@ -26,10 +31,12 @@ public sealed class PersonTargeting : MonoBehaviour
     public Camera arCamera;
 
     [Header("Aiming")]
-    [Tooltip("Detections older than this many seconds are ignored.")]
+    [Tooltip("Tracks last seen longer ago than this many seconds cannot be shot.")]
     public float maxDetectionAge = 0.9f;
-    [Tooltip("1 = the detector box as is. Below 1 shrinks it a little so a shot must be on the body, not the box edge.")]
-    [Range(0.5f, 1.2f)] public float hitBoxScale = 0.9f;
+    [Tooltip("Grows the body outline a little (fraction of the box) to forgive aiming and detector delay.")]
+    [Range(0f, 0.2f)] public float bodyForgiveness = 0.05f;
+    [Tooltip("Move boxes forward along the person's speed to cover the detector delay.")]
+    public bool predictMovement = true;
     public float maxRange = 25f;
     public float personHeightMeters = 1.7f;
     public float fireCooldown = 0.35f;
@@ -38,7 +45,7 @@ public sealed class PersonTargeting : MonoBehaviour
     [Tooltip("How many camera pictures per second are offered to the detector. The detector itself decides how many it can finish (about 2 to 3 per second on CPU).")]
     public float captureFps = 4f;
 
-    [Header("Clothes matching (3 or more players)")]
+    [Header("Clothes matching (3 or more players, or 2 players who both scanned)")]
     [Tooltip("Best match must be closer than this (shirt + trousers).")]
     public float matchThreshold = 45f;
     [Tooltip("Best match must beat the second best by at least this much.")]
@@ -46,29 +53,26 @@ public sealed class PersonTargeting : MonoBehaviour
 
     public struct LockInfo
     {
-        public bool hasPerson;     // a person box is under the crosshair
+        public bool hasPerson;     // a person is under the crosshair
         public bool canHit;        // identity is clear and in range
+        public int trackId;
         public int targetId;
         public string name;
         public int hp;
         public float distance;
-        public Rect box;           // viewport 0..1, origin top-left
+        public float age;          // seconds since the detection this is based on
+        public bool isTeammate;
+        public Rect box;           // viewport 0..1, origin top-left (moved forward for delay)
         public string reason;      // why not, when canHit is false
     }
 
-    struct Tracked
-    {
-        public Rect box;
-        public bool sigValid;
-        public float[] sig;
-    }
-
-    readonly List<Tracked> tracked = new List<Tracked>();
+    readonly PersonTracker tracker = new PersonTracker();
     float detectionTime = -999f;
     float lastFire = -999f;
 
     public LockInfo Current { get; private set; }
     public string LastShotMessage { get; private set; } = "";
+    public PersonTracker Tracker { get { return tracker; } }
 
     // (hit, message)
     public event Action<bool, string> ShotFired;
@@ -93,6 +97,7 @@ public sealed class PersonTargeting : MonoBehaviour
     void OnDisable()
     {
         if (detection != null) detection.DetectionsUpdated -= OnDetections;
+        tracker.Clear();
     }
 
     void Update()
@@ -104,8 +109,8 @@ public sealed class PersonTargeting : MonoBehaviour
 
     void OnDetections(IReadOnlyList<PersonDetectionManager.PersonDetection> list)
     {
-        tracked.Clear();
-        detectionTime = Time.realtimeSinceStartup;
+        float now = Time.realtimeSinceStartup;
+        detectionTime = now;
         if (list == null) return;
 
         float[] chw = null;
@@ -117,12 +122,18 @@ public sealed class PersonTargeting : MonoBehaviour
             haveFrame = frameRing.TryGet(list[0].FrameNumber, out chw, out visible, out age);
         }
 
+        var boxes = new List<Rect>(list.Count);
+        var sigs = new List<float[]>(list.Count);
         for (int i = 0; i < list.Count; i++)
         {
-            Tracked t = new Tracked { box = list[i].NormalizedBox, sigValid = false, sig = new float[6] };
-            if (haveFrame) t.sigValid = SampleClothes(chw, visible, t.box, t.sig);
-            tracked.Add(t);
+            Rect box = list[i].NormalizedBox;
+            boxes.Add(box);
+            float[] sig = new float[6];
+            sigs.Add(haveFrame && SampleClothes(chw, visible, box, sig) ? sig : null);
         }
+
+        tracker.Update(boxes, sigs, now);
+        ResolveIdentities(now);
     }
 
     // Shirt = upper chest, trousers = upper legs, in the middle of the box.
@@ -145,65 +156,71 @@ public sealed class PersonTargeting : MonoBehaviour
         return true;
     }
 
-    // ---------- aiming ----------
+    // ---------- identity ----------
 
-    LockInfo Evaluate()
+    void ResolveIdentities(float now)
     {
-        var info = new LockInfo { targetId = -1, name = "", reason = "" };
+        if (game == null || net == null) return;
 
-        if (Time.realtimeSinceStartup - detectionTime > maxDetectionAge)
+        foreach (PersonTracker.Track t in tracker.Tracks)
         {
-            info.reason = "no fresh detection";
-            return info;
+            if (t.lastSeen != now) continue;     // only tracks detected this round
+
+            int id; float dist; string why;
+            bool ok = Identify(t, out id, out dist, out why);
+
+            if (ok)
+            {
+                t.unknownCount = 0;
+                if (t.identityId == id) { t.pendingId = -1; t.pendingCount = 0; t.identityDistance = dist; }
+                else if (t.identityId < 0)
+                {
+                    t.identityId = id; t.identityDistance = dist;       // first assignment
+                    t.pendingId = -1; t.pendingCount = 0;
+                }
+                else
+                {
+                    // a different answer: change only after two detections agree
+                    if (t.pendingId == id) t.pendingCount++;
+                    else { t.pendingId = id; t.pendingCount = 1; }
+                    if (t.pendingCount >= 2)
+                    {
+                        t.identityId = id; t.identityDistance = dist;
+                        t.pendingId = -1; t.pendingCount = 0;
+                    }
+                }
+                t.reason = why;      // keeps "THAT IS YOU (me x / them y)" for the screen
+            }
+            else
+            {
+                t.reason = why;
+                t.unknownCount++;
+                // two "not sure" answers in a row: forget who it was
+                if (t.unknownCount >= 2) { t.identityId = -1; t.identityDistance = float.MaxValue; }
+            }
         }
 
-        // Person box that contains the crosshair (screen centre). Smallest wins.
-        int best = -1;
-        float bestArea = float.MaxValue;
-        for (int i = 0; i < tracked.Count; i++)
+        // One player cannot be two people: the closer colour match keeps the identity.
+        foreach (PersonTracker.Track a in tracker.Tracks)
         {
-            Rect b = Shrink(tracked[i].box, hitBoxScale);
-            if (!b.Contains(new Vector2(0.5f, 0.5f))) continue;
-            float area = b.width * b.height;
-            if (area < bestArea) { bestArea = area; best = i; }
+            if (a.identityId < 0) continue;
+            foreach (PersonTracker.Track b in tracker.Tracks)
+            {
+                if (b == a || b.identityId != a.identityId) continue;
+                if (b.identityDistance < a.identityDistance ||
+                    (b.identityDistance == a.identityDistance && b.id < a.id))
+                {
+                    a.identityId = -1; a.reason = "someone else looks closer";
+                    break;
+                }
+            }
         }
-        if (best < 0)
-        {
-            info.reason = "no person under crosshair";
-            return info;
-        }
-
-        Tracked t = tracked[best];
-        info.hasPerson = true;
-        info.box = t.box;
-        info.distance = EstimateDistance(t.box);
-
-        if (info.distance > maxRange)
-        {
-            info.reason = "too far";
-            return info;
-        }
-
-        int id;
-        string why;
-        if (Identify(t, out id, out why))
-        {
-            info.canHit = true;
-            info.targetId = id;
-            GameManager.PlayerInfo p = game != null ? game.GetPlayer(id) : null;
-            if (p != null) { info.name = p.name; info.hp = p.hp; }
-        }
-        else
-        {
-            info.reason = why;
-        }
-        return info;
     }
 
-    bool Identify(Tracked t, out int id, out string why)
+    // Decide who a track is, from the averaged clothes colours.
+    bool Identify(PersonTracker.Track t, out int id, out float dist, out string why)
     {
-        id = -1; why = "";
-        if (game == null || net == null) { why = "no game"; return false; }
+        id = -1; dist = float.MaxValue; why = "";
 
         int myId = net.MyId;
         GameManager.PlayerInfo me = null;
@@ -220,14 +237,13 @@ public sealed class PersonTargeting : MonoBehaviour
         // Two phones and not everyone scanned: any person you see is the other player.
         if (game.Roster.Count == 2 && !(iScanned && others[0].hasSig))
         {
-            id = others[0].id;
+            id = others[0].id; dist = 0f;
             return true;
         }
 
-        if (!t.sigValid) { why = "cannot read clothes"; return false; }
+        if (t.sigCount == 0) { why = "cannot read clothes"; return false; }
 
         // Candidates: every other alive player with scanned clothes, and ME.
-        // If the person looks most like me, it is me: no hit.
         int bestId = -1;
         float bestD = float.MaxValue, secondD = float.MaxValue;
         float meD = float.MaxValue, otherBest = float.MaxValue;
@@ -248,12 +264,86 @@ public sealed class PersonTargeting : MonoBehaviour
 
         string nums = " (me " + Mathf.RoundToInt(meD >= 9999f ? 0f : meD) + " / them " +
                       Mathf.RoundToInt(otherBest >= 9999f ? 0f : otherBest) + ")";
-        if (bestId == myId && secondD - bestD >= matchMargin) { why = "THAT IS YOU" + nums; return false; }
+        if (bestId == myId && secondD - bestD >= matchMargin) { id = myId; dist = bestD; why = "THAT IS YOU" + nums; return true; }
         if (bestD > matchThreshold) { why = "unknown person" + nums; return false; }
         if (secondD - bestD < matchMargin) { why = "not sure who" + nums; return false; }
-        if (bestId == myId) { why = "THAT IS YOU" + nums; return false; }
-        id = bestId;
+        id = bestId; dist = bestD;
+        if (bestId == myId) why = "THAT IS YOU" + nums;
         return true;
+    }
+
+    // ---------- aiming ----------
+
+    LockInfo Evaluate()
+    {
+        var info = new LockInfo { targetId = -1, name = "", reason = "" };
+        float now = Time.realtimeSinceStartup;
+
+        if (now - detectionTime > maxDetectionAge)
+        {
+            info.reason = "no fresh detection";
+            return info;
+        }
+
+        // Track whose body outline contains the crosshair (screen centre).
+        // Smallest box wins (nearest person is usually the larger one, but a
+        // person standing in front of another covers the one behind).
+        PersonTracker.Track best = null;
+        Rect bestBox = default(Rect);
+        float bestArea = float.MaxValue;
+        Vector2 centre = new Vector2(0.5f, 0.5f);
+        foreach (PersonTracker.Track t in tracker.Tracks)
+        {
+            if (now - t.lastSeen > maxDetectionAge) continue;
+            Rect box = predictMovement ? PersonTracker.Predict(t, now) : t.box;
+            if (!BodyShape.ContainsPoint(box, centre, bodyForgiveness)) continue;
+            float area = box.width * box.height;
+            if (area < bestArea) { bestArea = area; best = t; bestBox = box; }
+        }
+        if (best == null)
+        {
+            info.reason = "no person under crosshair";
+            return info;
+        }
+
+        info.hasPerson = true;
+        info.trackId = best.id;
+        info.box = bestBox;
+        info.distance = EstimateDistance(best.box);
+        info.age = now - best.lastSeen;
+
+        if (info.distance > maxRange)
+        {
+            info.reason = "too far";
+            return info;
+        }
+
+        if (best.identityId < 0)
+        {
+            info.reason = best.reason.Length > 0 ? best.reason : "not sure who";
+            return info;
+        }
+        if (best.identityId == net.MyId)
+        {
+            info.reason = best.reason.Length > 0 ? best.reason : "THAT IS YOU";
+            return info;
+        }
+
+        info.canHit = true;
+        info.targetId = best.identityId;
+        GameManager.PlayerInfo p = game != null ? game.GetPlayer(best.identityId) : null;
+        if (p != null)
+        {
+            if (!p.Alive) { info.canHit = false; info.reason = "already out"; }
+            info.name = p.name; info.hp = p.hp;
+            GameManager.PlayerInfo me = game.Me;
+            if (game.TeamsEnabled && me != null && me.team != 0 && p.team == me.team)
+            {
+                info.isTeammate = true; info.canHit = false; info.reason = "TEAMMATE";
+            }
+            else if (!p.online) { info.canHit = false; info.reason = "offline"; }
+        }
+        return info;
     }
 
     float EstimateDistance(Rect box)
@@ -261,13 +351,6 @@ public sealed class PersonTargeting : MonoBehaviour
         float tanHalf = 1f / Mathf.Max(0.1f, arCamera != null ? arCamera.projectionMatrix[1, 1] : 1.6f);
         float heightFraction = Mathf.Max(0.02f, box.height);
         return personHeightMeters / (2f * tanHalf * heightFraction);
-    }
-
-    static Rect Shrink(Rect r, float scale)
-    {
-        Vector2 c = r.center;
-        float w = r.width * scale, h = r.height * scale;
-        return new Rect(c.x - w * 0.5f, c.y - h * 0.5f, w, h);
     }
 
     // ---------- fire ----------
@@ -285,7 +368,7 @@ public sealed class PersonTargeting : MonoBehaviour
         if (!info.hasPerson) { Say(false, "MISS"); return; }
         if (!info.canHit) { Say(false, info.reason.ToUpperInvariant()); return; }
 
-        net.ReportHit(info.targetId);
+        net.ReportHit(info.targetId, info.distance, info.age);
         Say(true, "HIT " + info.name);
     }
 

@@ -44,7 +44,16 @@ public class NetManager : MonoBehaviour
 
     [Header("Rules")]
     public int damage = 20;             // per hit on another player
-    public float shotCooldown = 0.2f;   // minimum seconds between one player's shots
+    public float shotCooldown = 0.3f;   // minimum seconds between one player's shots (client waits 0.35)
+    public float respawnDelay = 0f;     // >0 and not elimination: a downed player comes back after this many seconds
+    public float spawnProtectSeconds = 2f;   // nobody can hit a player who just respawned
+
+    [Header("Host checks (anti-cheat) and reconnect")]
+    public float reconnectGraceSeconds = 45f;   // a player who drops during a game keeps their place this long
+    public bool keepDisconnectedPlayers;        // GameManager turns this on while a game is running
+    public float maxShotRange = 30f;            // reject hits claimed from further away (metres)
+    public float maxClaimAge = 1.5f;            // reject hits claimed from detections older than this (seconds)
+    public int maxHitsPer5s = 8;                // more accepted hits than this in 5 s are ignored
     public bool combatEnabled = true;   // GameManager turns this off outside a running game
     public bool eliminationMode = false; // true: 0 HP = out for the round (no respawn)
     public bool acceptNewPlayers = true; // GameManager closes the room when a game starts
@@ -70,6 +79,11 @@ public class NetManager : MonoBehaviour
     // Host: somebody was reduced to 0 HP. (shooterId, victimId)
     public event Action<int, int> PlayerEliminated;
     // This phone took damage / landed a hit (used for vibration and sound).
+    // Host: GameManager decides who may hurt whom (teams, no friendly fire).
+    public Func<int, int, bool> DamageAllowed;
+    public int RejectedShots { get; private set; }
+    public string LastReject { get; private set; } = "";
+    public string DeviceToken { get { return deviceToken; } }
     public event Action GotHit;
     public event Action HitLanded;
 
@@ -108,8 +122,27 @@ public class NetManager : MonoBehaviour
         myHp = 100; myKills = 0;
         foreach (var kv in peers) { kv.Value.hp = 100; kv.Value.kills = 0; }
         lastShot.Clear();
+        respawnAt.Clear(); protectUntil.Clear(); deaths.Clear(); hitTimes.Clear();
     }
     public void Leave() { Disconnect(); }
+
+    public int GetDeaths(int id)
+    {
+        return deaths.TryGetValue(id, out int d) ? d : 0;
+    }
+    // False while a phone has dropped off (Wi-Fi lost, app in background).
+    public bool IsOnline(int id)
+    {
+        if (id == 0) return true;
+        return peers.TryGetValue(id, out Peer p) && Time.time - p.lastSeen <= peerTimeout;
+    }
+    // Host: is this message really from the phone that was given that secret?
+    public bool VerifySecret(IPEndPoint ep, string secret)
+    {
+        int id = IdOf(ep);
+        return id >= 0 && peers.TryGetValue(id, out Peer p) && p.secret.Length > 0 && p.secret == secret;
+    }
+    public string MySecret { get { return mySecret; } }
 
     class Peer
     {
@@ -122,6 +155,8 @@ public class NetManager : MonoBehaviour
         public int hp = 100;     // host side only
         public int kills;        // host side only
         public string name = "";
+        public string secret = "";   // issued by the host; must come back with every shot
+        public string token = "";    // phone's own id, lets it return after a dropped connection
         public bool hasPos;      // false until the first POS message (lobby players have none)
         public GameObject avatar;
     }
@@ -143,6 +178,16 @@ public class NetManager : MonoBehaviour
 
     int myHp = 100;
     int myId = -1;
+    string mySecret = "";
+    string deviceToken = "";
+    int shotSeq;                                          // client: counts shots
+    float lastSocketReset;
+    readonly Dictionary<string, int> tokenToId = new Dictionary<string, int>();   // host side
+    readonly Dictionary<int, int> lastSeq = new Dictionary<int, int>();           // host: last shot number per shooter
+    readonly Dictionary<int, float> respawnAt = new Dictionary<int, float>();
+    readonly Dictionary<int, float> protectUntil = new Dictionary<int, float>();
+    readonly Dictionary<int, int> deaths = new Dictionary<int, int>();
+    readonly Dictionary<int, Queue<float>> hitTimes = new Dictionary<int, Queue<float>>();
     int myKills;
     float flash, hitTimer;
 
@@ -154,6 +199,13 @@ public class NetManager : MonoBehaviour
 
     void Start()
     {
+        deviceToken = PlayerPrefs.GetString("ltToken", "");
+        if (deviceToken.Length == 0)
+        {
+            deviceToken = Guid.NewGuid().ToString("N").Substring(0, 12);
+            PlayerPrefs.SetString("ltToken", deviceToken);
+            PlayerPrefs.Save();
+        }
         if (statusText != null) statusText.verticalOverflow = VerticalWrapMode.Overflow;
     }
 
@@ -227,11 +279,35 @@ public class NetManager : MonoBehaviour
     }
 
     // Called by Shooter when the crosshair is on another player.
-    public void ReportHit(int targetId)
+    // distance (metres) and age (seconds) of the detection are the shooter's
+    // claim; the host rejects claims that are impossible.
+    public void ReportHit(int targetId, float distance = 0f, float ageSeconds = 0f)
     {
         hitTimer = 0.4f;
-        if (CurrentRole == Role.Host) ApplyDamage(0, targetId);
-        else if (CurrentRole == Role.Client && hostEp != null) Send("SHOT|" + targetId, hostEp);
+        if (CurrentRole == Role.Host)
+        {
+            if (ClaimOk(distance, ageSeconds)) ApplyDamage(0, targetId);
+        }
+        else if (CurrentRole == Role.Client && hostEp != null)
+        {
+            shotSeq++;
+            Send("SHOT|" + targetId + "|" + shotSeq + "|" + F(distance) + "|" +
+                 Mathf.RoundToInt(ageSeconds * 1000f) + "|" + mySecret, hostEp);
+        }
+    }
+
+    bool ClaimOk(float distance, float ageSeconds)
+    {
+        if (distance > maxShotRange) { Reject("too far (" + F(distance) + " m)"); return false; }
+        if (ageSeconds > maxClaimAge) { Reject("old detection"); return false; }
+        return true;
+    }
+
+    void Reject(string why)
+    {
+        RejectedShots++;
+        LastReject = why;
+        Debug.Log("LaserTag host rejected a shot: " + why);
     }
 
     // ---------- main loop ----------
@@ -256,6 +332,7 @@ public class NetManager : MonoBehaviour
         try { ReceiveAll(); }
         catch (Exception e) { Debug.LogWarning("LaserTag receive: " + e.Message); }
 
+        if (CurrentRole == Role.Host) RespawnTick();
         if (CurrentRole == Role.Client && hostEp == null) DiscoverTick();
 
         sendTimer += Time.deltaTime;
@@ -280,11 +357,28 @@ public class NetManager : MonoBehaviour
         }
     }
 
+    // After a Wi-Fi drop the old socket can stay dead. If the host is still not
+    // found after a few seconds, open a fresh one.
+    void ResetClientSocket()
+    {
+        lastSocketReset = Time.time;
+        try
+        {
+            if (udp != null) udp.Close();
+            udp = new UdpClient(0);
+            udp.EnableBroadcast = true;
+        }
+        catch (Exception e) { Debug.LogWarning("LaserTag socket reset: " + e.Message); }
+    }
+
     void DiscoverTick()
     {
         discoverTimer += Time.deltaTime;
         if (discoverTimer < 1f) return;
         discoverTimer = 0f;
+
+        if (Time.time - searchStart > 6f && Time.time - lastSocketReset > 6f) ResetClientSocket();
+        if (udp == null) return;
 
         byte[] d = Encoding.UTF8.GetBytes("DISC|" + roomCode);
         SendRaw(d, new IPEndPoint(IPAddress.Broadcast, port));
@@ -301,7 +395,7 @@ public class NetManager : MonoBehaviour
             if (joinTimer >= 0.5f)
             {
                 joinTimer = 0f;
-                Send("GJOIN|" + Clean(playerName) + "|" + roomCode, hostEp);
+                Send("GJOIN|" + Clean(playerName) + "|" + roomCode + "|" + deviceToken, hostEp);
             }
             if (!calibrated) return;
             GetMyShared(out Vector3 s, out float yaw);
@@ -370,8 +464,8 @@ public class NetManager : MonoBehaviour
             case "POS":
                 if (CurrentRole == Role.Host && p.Length >= 5)
                 {
-                    int id = RegisterClient(from);
-                    if (id < 0) break;
+                    int id = IdOf(from);
+                    if (id < 0) break;     // not registered (GJOIN comes first)
                     Peer peer = GetPeer(id);
                     peer.hasPos = true;
                     peer.pos = new Vector3(P(p[1]), P(p[2]), P(p[3]));
@@ -385,24 +479,35 @@ public class NetManager : MonoBehaviour
                 if (CurrentRole == Role.Host && p.Length >= 2 &&
                     (roomCode.Length == 0 || (p.Length >= 3 && p[2] == roomCode)))
                 {
-                    int gid = RegisterClient(from);
+                    string tok = p.Length >= 4 ? p[3] : "";
+                    int gid = RegisterClient(from, tok);
                     if (gid < 0) break;
                     Peer gp = GetPeer(gid);
                     gp.name = Clean(p[1]);
                     gp.lastSeen = Time.time;
-                    Send("GID|" + gid, from);
+                    if (gp.secret.Length == 0) gp.secret = Guid.NewGuid().ToString("N").Substring(0, 10);
+                    Send("GID|" + gid + "|" + gp.secret, from);
                 }
                 break;
 
             case "GID":
                 if (CurrentRole == Role.Client && p.Length >= 2 && from.Equals(hostEp))
+                {
                     int.TryParse(p[1], out myId);
+                    if (p.Length >= 3) mySecret = p[2];
+                }
                 break;
 
             case "SHOT":
-                if (CurrentRole == Role.Host && p.Length >= 2 &&
+                if (CurrentRole == Role.Host && p.Length >= 6 &&
                     clientIds.TryGetValue(from.ToString(), out int shooterId))
                 {
+                    if (!VerifySecret(from, p[5])) { Reject("wrong secret"); break; }
+                    int seq = int.Parse(p[2], Inv);
+                    if (lastSeq.TryGetValue(shooterId, out int prevSeq) && seq <= prevSeq)
+                    { Reject("repeated shot number"); break; }
+                    lastSeq[shooterId] = seq;
+                    if (!ClaimOk(P(p[3]), int.Parse(p[4], Inv) / 1000f)) break;
                     ApplyDamage(shooterId, int.Parse(p[1], Inv));
                 }
                 break;
@@ -450,48 +555,105 @@ public class NetManager : MonoBehaviour
     void ApplyDamage(int shooterId, int targetId)
     {
         if (!combatEnabled || targetId == shooterId) return;
-        if (GetHp(shooterId) <= 0 && eliminationMode) return;   // out players cannot shoot
-        if (GetHp(targetId) <= 0 && eliminationMode) return;    // and cannot be shot again
-
         float now = Time.time;
-        if (lastShot.TryGetValue(shooterId, out float last) && now - last < shotCooldown) return;
+
+        if (GetHp(shooterId) <= 0) { Reject("shooter is down"); return; }
+        if (GetHp(targetId) <= 0) return;                                  // already down
+        if (targetId != 0 && !IsOnline(targetId)) { Reject("target is offline"); return; }
+        if (protectUntil.TryGetValue(targetId, out float until) && now < until) return;   // just respawned
+        if (DamageAllowed != null && !DamageAllowed(shooterId, targetId)) { Reject("same team"); return; }
+
+        if (lastShot.TryGetValue(shooterId, out float last) && now - last < shotCooldown) { Reject("too fast"); return; }
+
+        // Too many accepted hits in a short time.
+        if (!hitTimes.TryGetValue(shooterId, out Queue<float> q)) hitTimes[shooterId] = q = new Queue<float>();
+        while (q.Count > 0 && now - q.Peek() > 5f) q.Dequeue();
+        if (q.Count >= maxHitsPer5s) { Reject("too many hits"); return; }
+
+        Peer targetPeer = null;
+        if (targetId != 0 && !peers.TryGetValue(targetId, out targetPeer)) return;
+
+        lastShot[shooterId] = now;
+        q.Enqueue(now);
 
         bool killed = false;
         if (targetId == 0)
         {
-            lastShot[shooterId] = now;
             myHp -= damage;
             flash = 1f;
             if (GotHit != null) GotHit();
-            if (myHp <= 0) { killed = true; myHp = eliminationMode ? 0 : 100; }
+            if (myHp <= 0) { killed = true; myHp = 0; }
         }
-        else if (peers.TryGetValue(targetId, out Peer target))
+        else
         {
-            lastShot[shooterId] = now;
-            target.hp -= damage;
-            if (target.hp <= 0) { killed = true; target.hp = eliminationMode ? 0 : 100; }
+            targetPeer.hp -= damage;
+            if (targetPeer.hp <= 0) { killed = true; targetPeer.hp = 0; }
         }
-        else return;
 
         if (shooterId == 0 && HitLanded != null) HitLanded();
 
         if (killed)
         {
+            deaths[targetId] = GetDeaths(targetId) + 1;
             if (shooterId == 0) myKills++;
             else if (peers.TryGetValue(shooterId, out Peer shooter)) shooter.kills++;
+
+            if (!eliminationMode)
+            {
+                if (respawnDelay > 0f) respawnAt[targetId] = now + respawnDelay;   // comes back later
+                else SetHp(targetId, 100);                                         // instant (old behaviour)
+            }
             if (PlayerEliminated != null) PlayerEliminated(shooterId, targetId);
         }
     }
 
+    void SetHp(int id, int value)
+    {
+        if (id == 0) myHp = value;
+        else if (peers.TryGetValue(id, out Peer p)) p.hp = value;
+    }
+
+    // Host: bring downed players back when their wait is over.
+    void RespawnTick()
+    {
+        if (respawnAt.Count == 0) return;
+        List<int> ready = null;
+        foreach (var kv in respawnAt)
+            if (Time.time >= kv.Value) { if (ready == null) ready = new List<int>(); ready.Add(kv.Key); }
+        if (ready == null) return;
+        foreach (int id in ready)
+        {
+            respawnAt.Remove(id);
+            SetHp(id, 100);
+            protectUntil[id] = Time.time + spawnProtectSeconds;
+        }
+    }
+
     // Adds a phone to the host's player list (first message from it).
-    int RegisterClient(IPEndPoint from)
+    int RegisterClient(IPEndPoint from, string token = "")
     {
         string key = from.ToString();
         if (clientIds.TryGetValue(key, out int id)) return id;
+
+        // A phone coming back after a dropped connection (new address or port):
+        // same token = same player, with the same HP and kills.
+        if (token.Length > 0 && tokenToId.TryGetValue(token, out id) && peers.ContainsKey(id))
+        {
+            string oldKey = null;
+            foreach (var kv in clientIds) if (kv.Value == id) oldKey = kv.Key;
+            if (oldKey != null) clientIds.Remove(oldKey);
+            clientIds[key] = id;
+            clientEps[id] = from;
+            peers[id].lastSeen = Time.time;
+            Debug.Log("LaserTag: player " + id + " is back");
+            return id;
+        }
+
         if (!acceptNewPlayers || clientIds.Count >= 9) return -1;   // room closed or full (host + 9 = 10)
         id = nextId++;
         clientIds[key] = id;
         clientEps[id] = from;
+        if (token.Length > 0) { tokenToId[token] = id; GetPeer(id).token = token; }
         return id;
     }
 
@@ -544,7 +706,7 @@ public class NetManager : MonoBehaviour
         {
             var stale = new List<int>();
             foreach (var kv in peers)
-                if (Time.time - kv.Value.lastSeen > peerTimeout) stale.Add(kv.Key);
+                if (Time.time - kv.Value.lastSeen > (keepDisconnectedPlayers ? reconnectGraceSeconds : peerTimeout)) stale.Add(kv.Key);
             foreach (int id in stale)
             {
                 RemovePeer(id);
@@ -552,6 +714,9 @@ public class NetManager : MonoBehaviour
                 string key = null;
                 foreach (var kv in clientIds) if (kv.Value == id) key = kv.Key;
                 if (key != null) clientIds.Remove(key);
+                string tk = null;
+                foreach (var kv in tokenToId) if (kv.Value == id) tk = kv.Key;
+                if (tk != null) tokenToId.Remove(tk);
             }
         }
         else if (CurrentRole == Role.Client && hostEp != null &&
@@ -619,6 +784,8 @@ public class NetManager : MonoBehaviour
         clientIds.Clear();
         clientEps.Clear();
         lastShot.Clear();
+        tokenToId.Clear(); lastSeq.Clear(); respawnAt.Clear(); protectUntil.Clear(); deaths.Clear(); hitTimes.Clear();
+        mySecret = ""; shotSeq = 0;
         hostEp = null;
         nextId = 1;
         myHp = 100;

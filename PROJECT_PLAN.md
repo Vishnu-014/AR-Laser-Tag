@@ -180,11 +180,11 @@ Acceptance:
 ### M3 — Body / instance segmentation
 
 Tasks:
-- [ ] M3-001 Select segmentation model; prefer one instance-segmentation model if practical.
-- [ ] M3-002 Implement mask output and association to each detection.
-- [ ] M3-003 Render debug masks with adjustable opacity.
-- [ ] M3-004 Handle overlapping people and partial visibility.
-- [ ] M3-005 Benchmark combined detection + segmentation on Android.
+- [ ] M3-001 Select segmentation model; prefer one instance-segmentation model if practical. DEFERRED 2026-12-20: no permissively licensed (Apache/MIT/BSD) instance-segmentation ONNX with a known Sentis-compatible output layout could be verified here (the common YOLOv8/YOLO11-seg models are AGPL-3.0), and CPU detection already runs at ~2.3 FPS, so a second model would slow it further. Owner decision needed on model + licence.
+- [~] M3-002 Implement mask output and association to each detection. PARTIAL (IMPLEMENTED, NOT RUN): `BodyShape` (in `PersonTracker.cs`) is a FIXED head/torso/legs outline inside each person box, not a measured mask. A shot at the empty corner of a box is now a miss.
+- [ ] M3-003 Render debug masks with adjustable opacity. DEFERRED with M3-001 (nothing measured to draw).
+- [~] M3-004 Handle overlapping people and partial visibility. PARTIAL (IMPLEMENTED, NOT RUN): smallest outline under the crosshair wins, one player cannot be two people on screen, partly visible people are still shootable, boxes touching the top/bottom screen edge give no clothes reading (3+ players: no hit).
+- [ ] M3-005 Benchmark combined detection + segmentation on Android. DEFERRED with M3-001.
 
 Acceptance:
 - Masks distinguish visible person pixels from background.
@@ -195,13 +195,13 @@ Acceptance:
 ### M4 — Temporal tracking and player markers
 
 Tasks:
-- [ ] M4-001 Implement stable local person tracks across frames.
-- [ ] M4-002 Evaluate AprilTag/ArUco detector and choose one implementation.
-- [ ] M4-003 Define printable player marker IDs and marker physical size.
-- [ ] M4-004 Detect markers and estimate marker pose/quality.
-- [ ] M4-005 Associate marker to the correct person detection/mask.
-- [ ] M4-006 Implement registration, duplicate-marker rejection and Unknown identity state.
-- [ ] M4-007 Handle temporary marker occlusion and re-identification.
+- [x] M4-001 Implement stable local person tracks across frames. IMPLEMENTED (NOT RUN): `PersonTracker` (greedy IoU matching >= 0.25, stable track numbers, velocity, 1.2 s survival without a detection).
+- [ ] M4-002 Evaluate AprilTag/ArUco detector and choose one implementation. SUPERSEDED 2026-12-20: owner chose clothes-colour identity (no printed markers) for the game.
+- [ ] M4-003 Define printable player marker IDs and marker physical size. SUPERSEDED (see M4-002).
+- [ ] M4-004 Detect markers and estimate marker pose/quality. SUPERSEDED (see M4-002).
+- [x] M4-005 Associate identity to the correct person detection. IMPLEMENTED (NOT RUN): clothes colours averaged per track and matched to scanned players (including the shooter), instead of markers.
+- [x] M4-006 Implement registration, duplicate-identity rejection and Unknown identity state. IMPLEMENTED (NOT RUN): lobby scan = registration; closer colour match keeps an identity when two people resolve to the same player; unclear = Unknown = no hit; identity changes only after 2 agreeing detections; 2 'not sure' results in a row clear it.
+- [x] M4-007 Handle temporary occlusion and re-identification. IMPLEMENTED (NOT RUN): a track survives 1.2 s without a detection and keeps its identity; after that the person is a new track and is re-identified from clothes.
 
 Acceptance:
 - Marker IDs map to the correct visible body.
@@ -299,6 +299,7 @@ Acceptance (all NOT RUN): host creates a room and a second phone joins with the 
 Known limits / honest notes:
 - Detection on CPU is ~2.3 FPS with ~360 ms latency; fast-moving targets can be missed. Levers: `preferGpu`, quantised model, smaller model.
 - A hit is decided on the shooter's phone from a detection that may be up to 0.9 s old; the host only checks cooldown, game state and that both players are alive (it cannot see the camera picture). A modified client could send fake `SHOT` messages (UDP is unauthenticated, see M7).
+- M3/M4 (2026-12-20): hit area is a fixed body outline, not a real mask (arms out to the side, crouching and cover edges are not modelled). Movement prediction assumes straight-line motion for up to 0.35 screen widths and can overshoot a person who stops or turns. Tracks can swap numbers when two people cross; the identity rules then refuse the shot rather than guess. Tunables: `bodyForgiveness` 0.05, `maxDetectionAge` 0.9 s, `predictMovement` on, tracker `matchIoU` 0.25 and `maxMissingSeconds` 1.2.
 - Self-hit fix (2026-12-20): `PersonTargeting.Identify` now includes the shooter's own scanned clothes as a candidate; a person that matches the shooter best is refused ("THAT IS YOU"). With 2 players, if both scanned, clothes are used; if either skipped the scan the old "any person = other player" shortcut stays. NOT RUN.
 - Clothes matching fails when two players dress alike, in strong light changes, or when the box does not cover the full body (then the shot is refused). A person partly outside the top/bottom of the screen cannot be identified in 3+ player games.
 - Premium UI pass (2026-12-20, NOT RUN): new `UiKit.cs` (rounded glossy sprites, glow, vignette, synthesised sound effects, animation components), new `BlasterArt.cs` (sleek original sci-fi laser blaster drawn in code with glowing energy cell, shoulder rails and emitter; deliberately not a real weapon shape, per the safety rule). Screens now have animated gradient background with drifting light streaks, glass cards, glossy rounded buttons with press spring + click sound + pop-in, screen fade-in, pulsing title. In game: gun sway and recoil kick, laser beam with halo and muzzle flash, hit marker, red damage vignette, laser pew / hit / hurt / countdown / win / lose sounds, quiet looping ambient pad. All art and audio are generated at start-up (no files to import). `GameHud.cs` build section rewritten; game logic unchanged.
@@ -309,6 +310,18 @@ Known limits / honest notes:
 Files: `Assets/Scripts/NetManager.cs` (room code, `GJOIN`/`GID`, names, elimination, events, host helpers), `Assets/Scripts/Detection/PersonDetectionManager.cs` (`SetDebugVisible`, `LastDetectionTime`), new `Assets/Scripts/Game/{GameManager,PersonTargeting,ClothesScanner,CameraFrameRing,ColourMath,GameHud}.cs`, new `Assets/Editor/LaserTagGameSetup.cs`.
 
 Checks done outside Unity: brace balance of all C# files; Lab <-> RGB round trip and distance sanity in Python (red vs blue 175, red vs darker red 30). Unity compile, Android run, networking and all acceptance items NOT RUN.
+
+### G7 — Reconnect, host checks, respawn mode, teams (2026-12-20, branch `feature/m3-m4-tracking-identity`)
+
+Status: IMPLEMENTED — Unity compile and device test NOT RUN.
+
+- **Reconnect after a Wi-Fi drop (M7-006 partly):** each phone has a stored device token (`ltToken`) sent in `GJOIN`. While a game runs (`keepDisconnectedPlayers`), the host keeps a silent player for 45 s (`reconnectGraceSeconds`) instead of 5 s. A phone that returns with the same token (even from a new IP/port) gets its old player number, HP, kills and secret back. Clients that lose the host search again and open a fresh UDP socket after 6 s. HUD shows a "Connection lost. Reconnecting..." banner, lobby/scoreboard show OFFLINE, an EXIT button was added to the game screen. A client removed by the host cannot rejoin a running game (it is told after 20 s). Limit: if the HOST phone loses its own network, clients reconnect when it returns, but a host app that is killed ends the game.
+- **Host-side hit checks (M6-003/004, M7-004 partly):** the host issues each player a random secret at join; every `SHOT` (and `SIG`) must carry it. `SHOT|target|seq|distance|ageMs|secret`: host rejects a wrong secret, a repeated or older shot number (replay), a claimed distance over 30 m, a detection older than 1.5 s, shooter or target down or offline, a just-respawned target (2 s), same team, a shot sooner than 0.3 s after the shooter's last, and more than 8 accepted hits in 5 s. Rejections are counted (`RejectedShots`, `LastReject`) and logged. Positions are NOT checked (phones are not calibrated together), and the host cannot see the camera picture. Honest limit: UDP is plain text; someone who can read the Wi-Fi traffic or runs a modified app that sends valid-looking claims can still cheat. A real server is the only full fix.
+- **Respawn mode:** host picks MODE in the lobby. Elimination = 0 HP is out (last alive wins, timer winner = most HP). Respawn = a downed player returns with full HP after 5 s, 2 s protected; round is timed; winner = most kills (fewer deaths breaks a tie). Deaths are tracked and shown.
+- **Teams:** host toggles TEAMS in the lobby; players alternate RED/BLUE by join order and the teams are fixed when the game starts. Friendly fire is blocked on the host and the reticle says TEAMMATE. Team win: last team alive (elimination) or most team kills (respawn), shown as "RED TEAM WINS" etc.
+- Message format additions: `GJOIN|name|code|token`, `GID|id|secret`, `GS|...|mode|teams|winnerTeam` with roster entries extended by `online,team,deaths`. Old builds are not compatible with new ones: every phone must install the same build.
+- Not built: radar (needs a shared map), team choice by the player, host-migration.
+- Test plan (all NOT RUN): 2 phones, turn Wi-Fi off on one for 10 s mid-game and on again: it returns with the same HP/kills; airplane mode for 60 s: host drops it; hold FIRE-spam: rejects appear and damage is limited; respawn mode: 5 hits, 5 s wait, comes back protected; 4 phones with TEAMS on: teammates show TEAMMATE and take no damage.
 
 ---
 
@@ -422,6 +435,8 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2026-12-19 | Claude | M5 prototype (shared reference from an ordinary room poster) | IMPLEMENTED — Unity compile and device test NOT RUN | `agent/claude/merge-phase3-into-m2` | Menu `LaserTag/5` now uses `Assets/Markers/RoomPoster_<width>cm.jpg\|png` if present (real width read from the file name; no width = size unknown, less accurate), else the printed `LaserTagMarker.png` (20 cm). `ImageCalibrator` unchanged in behaviour (works for wall posters: uses the image normal flattened to the floor plane). One reference picture gives one shared origin; multiple posters in different rooms would need known relative positions and are NOT implemented. Radar/enemy-in-other-room display is not built. | Source change only. Unity compile, ARCore image scoring (`arcoreimg`) and two-phone test NOT RUN. |
 | 2026-12-20 | Claude | M5 prototype (poster chosen at game start and shared over Wi-Fi) | IMPLEMENTED — Unity compile and device test NOT RUN | `agent/claude/merge-phase3-into-m2` | New `Assets/Scripts/Poster/PosterCapture.cs` (still photo of the AR camera, rotated/cropped with `DisplayFrameMapper` maths, square on screen centre) and `PosterShare.cs` (host: SET POSTER -> photo -> ARCore validation via `MutableRuntimeReferenceImageLibrary.ScheduleAddImageWithValidationJob` -> served as JPEG chunks; clients pull it). `ImageCalibrator.AddPoster` swaps in a new runtime library on success. `NetManager` gains `ExtraMessage` event, `HostEndpoint` and `SendMessage` only; existing messages unchanged. New UDP messages `PREQ`, `PHDR`, `PNEED`, `PCH`, `PDONE` (clients pull, so a phone needs no registration before receiving the poster). Menu 5 adds SET POSTER / WIDTH / SCAN PICTURE buttons (bottom-left) and a square framing guide. Privacy: photo is held in memory only, sent only to phones on the local network that request it, never written to storage. Known limits: photo resolution is the ARCore CPU image (often 640x480, so the square is only a few hundred pixels); a width other than AUTO is only right if the poster's edges touch the square; one poster = one shared origin; UDP is unauthenticated (see M7). | Outside Unity: rotation index formulas checked against numpy clockwise rotation (4/4 match); chunk round trip of 83,417 bytes = 127 packets, max 899 chars, rebuilt byte-identical under 30% simulated packet loss. API signatures (`CreateRuntimeLibrary`, `ScheduleAddImageWithValidationJob`, `AddReferenceImageJobStatus`) checked against Unity AR Foundation 6.x docs. Unity compile, ARCore validation result and two-phone transfer NOT RUN. |
 | 2026-12-20 | Claude | G1-G4 (game loop, camera combat, clothes scan, HUD) | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/game-loop-person-combat` | Room code lobby, countdown, elimination, scoreboard; person-under-crosshair shots with 2-player direct identity and 3-10 player clothes-colour matching; HUD/menus built in code; editor menu 6; detection capture rate raised to 4/s. Section 5 > G has rules, limits and acceptance. | Brace balance of all C# files and Lab conversion maths checked outside Unity. Unity compile, UDP lobby, detection timing and all hit tests NOT RUN. |
+| 2026-12-20 | Claude | M3 (partial), M4-001/005/006/007 | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/m3-m4-tracking-identity` (from `main` after PR #4) | New `PersonTracker` (stable tracks, smoothed clothes colours, velocity, short occlusion tolerance) and `BodyShape` (fixed body outline instead of a full box). `PersonTargeting` now aims at the track whose outline holds the crosshair, moves boxes forward by the person's speed to cover detector delay, hysteresis on identity, one-player-one-person rule. Real segmentation (M3-001/003/005) deferred: no verified permissive model, CPU budget. Marker tasks M4-002..004 superseded by clothes colours. | Brace balance only. Tracking, aiming, identity tests NOT RUN. |
+| 2026-12-20 | Claude | G7 (reconnect, host checks, respawn, teams) | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/m3-m4-tracking-identity` | Device token + grace period reconnect, per-player secret and sequence numbers on shots, host-side range/age/rate/burst/team/protection checks, respawn mode, RED/BLUE teams, lobby toggles, connection banner, EXIT button. Details in section 5 > G7. | Brace balance only. All tests NOT RUN. Protocol changed: all phones need the same build. |
 
 ---
 
