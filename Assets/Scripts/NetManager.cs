@@ -87,6 +87,71 @@ public class NetManager : MonoBehaviour
     public event Action GotHit;
     public event Action HitLanded;
 
+    // ---------- shared start point (READY) ----------
+    // Everybody holds the phone up at the same spot, facing the same way. The
+    // host taps READY: every phone makes its own position (0,0) and its own
+    // facing "forward". After that the shared coordinates of all phones line up
+    // (to about 1 m, and they drift while people walk).
+
+    [Tooltip("Show the old capsule stand-ins for other players (test mode). The game turns this off.")]
+    public bool showAvatars = true;
+
+    public bool Calibrated { get { return calibrated; } }
+    public bool MyTracking { get { return IsTracking; } }
+    // Number of the latest READY this phone has used (0 = none yet).
+    public int ReadyNumber { get { return CurrentRole == Role.Host ? readySeq : lastReadySeq; } }
+    // True once a READY has been used in this room, so shared positions can be trusted a little.
+    public bool PositionsShared { get { return calibrated && ReadyNumber != 0; } }
+    public float LastReadyTime { get; private set; } = -999f;
+    public event Action ReadySet;      // this phone just used a READY
+
+    // Host: set the start point on every phone, including this one.
+    public void HostReady()
+    {
+        if (CurrentRole != Role.Host || arCamera == null) return;
+        Calibrate();
+        readySeq = (readySeq == 0 ? UnityEngine.Random.Range(1, 90000) : readySeq) + 1;
+        readyResendUntil = Time.time + 0.7f;     // UDP can lose a message: send it several times
+        LastReadyTime = Time.time;
+        BroadcastToClients("RDY|" + readySeq);
+        if (ReadySet != null) ReadySet();
+    }
+
+    // Host: did this phone confirm the newest READY? (needs tracking too)
+    public bool IsPlayerReady(int id)
+    {
+        if (readySeq == 0) return false;
+        if (id == 0) return calibrated;
+        return peers.TryGetValue(id, out Peer p) && p.readyAck == readySeq && Time.time - p.lastSeen <= 2f;
+    }
+
+    // Host: does ARCore know where this phone is right now? (sent with GJOIN/POS)
+    public bool IsPlayerTracking(int id)
+    {
+        if (id == 0) return IsTracking;
+        return peers.TryGetValue(id, out Peer p) && p.tracking && Time.time - p.lastSeen <= 2f;
+    }
+
+    // Position and facing of a player in the shared frame. False when this
+    // phone has no shared start point, the player did not confirm it, or the
+    // last position is old.
+    public bool TryGetSharedPose(int id, out Vector3 pos, out float yaw)
+    {
+        pos = Vector3.zero; yaw = 0f;
+        if (!PositionsShared) return false;
+        if (id == MyId)
+        {
+            if (!IsTracking) return false;
+            GetMyShared(out pos, out yaw);
+            return true;
+        }
+        if (!peers.TryGetValue(id, out Peer p)) return false;
+        if (!p.hasPos || !p.tracking || Time.time - p.lastSeen > 1.5f) return false;
+        if (CurrentRole == Role.Host && p.readyAck != readySeq) return false;   // that phone did not use the newest READY
+        pos = p.pos; yaw = p.yaw;
+        return true;
+    }
+
     // Host side helpers for GameManager.
     public List<int> ClientIds()
     {
@@ -158,6 +223,7 @@ public class NetManager : MonoBehaviour
         public string secret = "";   // issued by the host; must come back with every shot
         public string token = "";    // phone's own id, lets it return after a dropped connection
         public bool hasPos;      // false until the first POS message (lobby players have none)
+        public int readyAck;     // host side: newest READY number this phone says it used
         public GameObject avatar;
     }
 
@@ -192,6 +258,8 @@ public class NetManager : MonoBehaviour
     float flash, hitTimer;
 
     float sendTimer, discoverTimer, searchStart, lastStateTime, joinTimer;
+    int readySeq, lastReadySeq;          // host: number of its READY; client: last READY it used
+    float readyResendUntil;
     bool calibrated;
     Vector3 originPos;
     float originYaw;
@@ -395,14 +463,15 @@ public class NetManager : MonoBehaviour
             if (joinTimer >= 0.5f)
             {
                 joinTimer = 0f;
-                Send("GJOIN|" + Clean(playerName) + "|" + roomCode + "|" + deviceToken, hostEp);
+                Send("GJOIN|" + Clean(playerName) + "|" + roomCode + "|" + deviceToken + "|" + (IsTracking ? "1" : "0"), hostEp);
             }
             if (!calibrated) return;
             GetMyShared(out Vector3 s, out float yaw);
-            Send("POS|" + F(s.x) + "|" + F(s.y) + "|" + F(s.z) + "|" + F(yaw) + "|" + (IsTracking ? "1" : "0"), hostEp);
+            Send("POS|" + F(s.x) + "|" + F(s.y) + "|" + F(s.z) + "|" + F(yaw) + "|" + (IsTracking ? "1" : "0") + "|" + lastReadySeq, hostEp);
         }
         else if (CurrentRole == Role.Host)
         {
+            if (Time.time < readyResendUntil) BroadcastToClients("RDY|" + readySeq);
             foreach (var kv in clientEps) Send(BuildState(kv.Key), kv.Value);
         }
     }
@@ -421,6 +490,8 @@ public class NetManager : MonoBehaviour
         foreach (var kv in peers)
         {
             if (kv.Key == recipientId || !kv.Value.hasPos) continue;
+            // After a READY, only phones that used it are in the same frame.
+            if (readySeq != 0 && kv.Value.readyAck != readySeq) continue;
             sb.Append('|').Append(Entry(kv.Key, kv.Value.pos, kv.Value.yaw, kv.Value.tracking));
         }
         return sb.ToString();
@@ -471,7 +542,21 @@ public class NetManager : MonoBehaviour
                     peer.pos = new Vector3(P(p[1]), P(p[2]), P(p[3]));
                     peer.yaw = P(p[4]);
                     peer.tracking = p.Length < 6 || p[5] == "1";
+                    int ack; peer.readyAck = p.Length >= 7 && int.TryParse(p[6], out ack) ? ack : 0;
                     peer.lastSeen = Time.time;
+                }
+                break;
+
+            case "RDY":
+                // Host says "set the start point now". The number stops a repeated
+                // copy of the same message from resetting the point twice.
+                if (CurrentRole == Role.Client && p.Length >= 2 && from.Equals(hostEp) &&
+                    int.TryParse(p[1], out int rn) && rn != lastReadySeq && arCamera != null)
+                {
+                    lastReadySeq = rn;
+                    Calibrate();
+                    LastReadyTime = Time.time;
+                    if (ReadySet != null) ReadySet();
                 }
                 break;
 
@@ -484,6 +569,7 @@ public class NetManager : MonoBehaviour
                     if (gid < 0) break;
                     Peer gp = GetPeer(gid);
                     gp.name = Clean(p[1]);
+                    if (p.Length >= 5) gp.tracking = p[4] == "1";     // lobby: is ARCore tracking on that phone?
                     gp.lastSeen = Time.time;
                     if (gp.secret.Length == 0) gp.secret = Guid.NewGuid().ToString("N").Substring(0, 10);
                     Send("GID|" + gid + "|" + gp.secret, from);
@@ -736,7 +822,7 @@ public class NetManager : MonoBehaviour
             Peer peer = kv.Value;
             if (peer.avatar == null) continue;
 
-            bool show = calibrated && peer.tracking && peer.hasPos;
+            bool show = showAvatars && calibrated && peer.tracking && peer.hasPos;
             peer.avatar.SetActive(show);
             if (!show) continue;
 
@@ -786,6 +872,7 @@ public class NetManager : MonoBehaviour
         lastShot.Clear();
         tokenToId.Clear(); lastSeq.Clear(); respawnAt.Clear(); protectUntil.Clear(); deaths.Clear(); hitTimes.Clear();
         mySecret = ""; shotSeq = 0;
+        readySeq = 0; lastReadySeq = 0; readyResendUntil = 0f; calibrated = false;
         hostEp = null;
         nextId = 1;
         myHp = 100;

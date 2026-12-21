@@ -26,14 +26,19 @@ public sealed class GameHud : MonoBehaviour
     static readonly Color Grey = new Color(0.25f, 0.3f, 0.35f, 1f);
 
     // Shown small at the bottom of the menu and lobby so you can tell which build a phone is running.
-    public const string BuildTag = "build G7 (modes, teams, reconnect)";
+    public const string BuildTag = "build G8 (start point, position+colour)";
 
     Canvas canvas;
     Font font;
     Sprite circle, ring;
 
     // screens
-    GameObject safety, menu, lobby, scanPanel, hud, countdownGo, over;
+    GameObject safety, menu, lobby, scanPanel, readyPanel, hud, countdownGo, over;
+
+    // start point (READY)
+    Text readyStatus;
+    Button readyNow, readyButton;
+    bool readyOpen, prepSeen;
 
     // menu
     InputField nameInput, codeInput;
@@ -105,6 +110,7 @@ public sealed class GameHud : MonoBehaviour
         BuildMenu();
         BuildLobby();
         BuildScan();
+        BuildReady();
         BuildHud();
         BuildCountdown();
         BuildOver();
@@ -409,8 +415,10 @@ public sealed class GameHud : MonoBehaviour
             new Vector2(0.06f, 0.225f), new Vector2(0.94f, 0.345f), Z, Z);
 
         popDelay = 0.1f;
-        scanButton = Btn(lobby.transform, "SCAN MY CLOTHES", Blue, null, 42, new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.215f), Z, Z,
+        scanButton = Btn(lobby.transform, "SCAN CLOTHES", Blue, null, 32, new Vector2(0.06f, 0.13f), new Vector2(0.49f, 0.215f), Z, Z,
             () => { if (scanner != null) scanner.Begin(); });
+        readyButton = Btn(lobby.transform, "START POINT", Blue, null, 32, new Vector2(0.51f, 0.13f), new Vector2(0.94f, 0.215f), Z, Z,
+            () => { readyOpen = true; if (game != null) game.SetReadyPrepare(true); });
         startButton = Btn(lobby.transform, "START GAME", Green, null, 48, new Vector2(0.06f, 0.035f), new Vector2(0.62f, 0.12f), Z, Z,
             () => { if (game != null) game.StartGame(); UiSfx.Play(UiSfx.Confirm); });
         Btn(lobby.transform, "LEAVE", Grey, null, 40, new Vector2(0.66f, 0.035f), new Vector2(0.94f, 0.12f), Z, Z,
@@ -436,6 +444,71 @@ public sealed class GameHud : MonoBehaviour
             () => { if (scanner != null) scanner.Capture(); UiSfx.Play(UiSfx.Confirm); });
         Btn(scanPanel.transform, "BACK", Grey, null, 40, new Vector2(0.66f, 0.11f), new Vector2(0.92f, 0.22f), Z, Z,
             () => { if (scanner != null) scanner.Cancel(); UiSfx.Play(UiSfx.Back); });
+    }
+
+    // START POINT screen: a step-by-step guide that every player sees. The host
+    // taps READY NOW when everyone is tracking, and every phone sets (0,0) and
+    // "forward" at that moment.
+    void BuildReady()
+    {
+        readyPanel = MakeScreen("StartPoint", true);
+        RectTransform card = Card(readyPanel.transform, "ReadyCard", new Vector2(0.04f, 0.28f), new Vector2(0.96f, 0.96f));
+        Text title = Label(card, "SET THE START POINT", 54, TextAnchor.MiddleCenter, Teal, new Vector2(0f, 0.90f), new Vector2(1f, 1f), Z, Z);
+        title.fontStyle = FontStyle.Bold;
+        Label(card,
+            "1. Stand in a row, side by side, close together.\n" +
+            "2. Hold your phone UP, camera facing the same wall as everyone else. Do not lay it flat.\n" +
+            "3. Move it slowly left and right until it says TRACKING OK.\n" +
+            "4. Keep it steady. The host taps READY NOW.\n" +
+            "5. When it says START POINT SET, walk away and spread out.",
+            32, TextAnchor.UpperLeft, Color.white, new Vector2(0.05f, 0.48f), new Vector2(0.95f, 0.90f), Z, Z);
+        readyStatus = Label(card, "", 34, TextAnchor.UpperLeft, Color.white, new Vector2(0.05f, 0.02f), new Vector2(0.95f, 0.47f), Z, Z);
+        readyStatus.supportRichText = true;
+
+        popDelay = 0f;
+        readyNow = Btn(readyPanel.transform, "READY NOW", Green, null, 46, new Vector2(0.06f, 0.13f), new Vector2(0.62f, 0.24f), Z, Z,
+            () => { if (net != null) net.HostReady(); UiSfx.Play(UiSfx.Confirm); });
+        Btn(readyPanel.transform, "BACK", Grey, null, 40, new Vector2(0.66f, 0.13f), new Vector2(0.94f, 0.24f), Z, Z,
+            () => { readyOpen = false; if (game != null) game.SetReadyPrepare(false); UiSfx.Play(UiSfx.Back); });
+        Label(readyPanel.transform, BuildTag, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
+    }
+
+    void UpdateReady()
+    {
+        bool host = game.IsHost;
+        readyNow.gameObject.SetActive(host);
+        var sb = new System.Text.StringBuilder();
+        const string ok = "<color=#33e0a0>", warn = "<color=#ffcc44>", bad = "<color=#ff5566>", end = "</color>";
+
+        if (host)
+        {
+            bool allTracking = true;
+            int set = 0, total = 0;
+            foreach (GameManager.PlayerInfo p in game.Roster)
+            {
+                bool trk = net.IsPlayerTracking(p.id), isSet = net.IsPlayerReady(p.id);
+                total++;
+                if (isSet) set++;
+                if (p.online && !trk) allTracking = false;
+                string state = !p.online ? bad + "OFFLINE" + end
+                    : isSet ? ok + "START POINT SET" + end
+                    : trk ? ok + "TRACKING OK" + end
+                    : warn + "MOVE PHONE SLOWLY" + end;
+                sb.Append(p.name).Append(p.id == net.MyId ? " (you)" : "").Append("   ").Append(state).Append('\n');
+            }
+            sb.Append("\nSet: ").Append(set).Append(" / ").Append(total);
+            if (!allTracking) sb.Append("\n").Append(warn).Append("Wait until every phone says TRACKING OK").Append(end);
+            else if (set < total) sb.Append("\nTap READY NOW");
+            readyNow.interactable = allTracking && total >= 2;
+        }
+        else
+        {
+            bool trk = net.MyTracking;
+            bool isSet = net.Calibrated && net.ReadyNumber != 0;
+            sb.Append("Your phone: ").Append(trk ? ok + "TRACKING OK" + end : warn + "MOVE PHONE SLOWLY, SHOW THE ROOM" + end).Append('\n');
+            sb.Append(isSet ? ok + "START POINT SET. You can walk away." + end : "Waiting for the host to tap READY NOW...");
+        }
+        readyStatus.text = sb.ToString();
     }
 
     void BuildHud()
@@ -720,7 +793,19 @@ public sealed class GameHud : MonoBehaviour
 
         safety.SetActive(phase == GameManager.Phase.Menu && !safetyOk);
         menu.SetActive(phase == GameManager.Phase.Menu && safetyOk);
-        lobby.SetActive(phase == GameManager.Phase.Lobby && !scanning);
+        // START POINT screen: clients open it by themselves when the host does.
+        if (phase != GameManager.Phase.Lobby) { readyOpen = false; prepSeen = false; }
+        else if (!game.IsHost)
+        {
+            bool prep = game.ReadyPrepare;
+            if (prep && !prepSeen) readyOpen = true;
+            if (!prep && prepSeen) readyOpen = false;
+            prepSeen = prep;
+        }
+        bool showReady = phase == GameManager.Phase.Lobby && !scanning && readyOpen;
+
+        lobby.SetActive(phase == GameManager.Phase.Lobby && !scanning && !showReady);
+        readyPanel.SetActive(showReady);
         scanPanel.SetActive(phase == GameManager.Phase.Lobby && scanning);
         hud.SetActive(phase == GameManager.Phase.Countdown || phase == GameManager.Phase.Playing);
         countdownGo.SetActive(phase == GameManager.Phase.Countdown);
@@ -730,6 +815,7 @@ public sealed class GameHud : MonoBehaviour
             menuMessage.text = game.Message;
 
         if (lobby.activeSelf) UpdateLobby();
+        if (readyPanel.activeSelf) UpdateReady();
         if (scanPanel.activeSelf) scanTitle.text = scanner.Message;
         if (hud.activeSelf) UpdateHud(phase);
         if (countdownGo.activeSelf) UpdateCountdown();
@@ -786,13 +872,17 @@ public sealed class GameHud : MonoBehaviour
         else info = "Waiting for the host to start";
         if (anyAlike) info += "\nSome players wear similar clothes. Change a shirt or hits may be missed.";
         if (game.HasMySignature == false) info += needScan ? "\nTap SCAN MY CLOTHES (needed with 3+ players)" : "\nTip: both scan clothes so you cannot hit yourself";
+        if (net.Connected && game.Roster.Count >= 3 && !(net.Calibrated && net.ReadyNumber != 0))
+            info += "\nTip: tap START POINT (everyone together) so hits also use position.";
         lobbyInfo.text = info;
 
         startButton.gameObject.SetActive(host);
         string w;
         startButton.interactable = host && game.CanStart(out w);
         scanButton.interactable = net.Connected;
-        scanButton.GetComponentInChildren<Text>().text = game.HasMySignature ? "SCAN AGAIN" : "SCAN MY CLOTHES";
+        scanButton.GetComponentInChildren<Text>().text = game.HasMySignature ? "SCAN AGAIN" : "SCAN CLOTHES";
+        readyButton.interactable = net.Connected;
+        readyButton.GetComponentInChildren<Text>().text = net.Calibrated && net.ReadyNumber != 0 ? "START POINT: SET" : "START POINT";
     }
 
     void UpdateHud(GameManager.Phase phase)

@@ -60,6 +60,15 @@ public sealed class GameManager : MonoBehaviour
     public List<PlayerInfo> Roster { get { return roster; } }
     public bool IsHost { get { return net != null && net.CurrentRole == NetManager.Role.Host; } }
 
+    // Host: the START POINT screen is open (clients open it too, so everyone follows the steps).
+    public bool ReadyPrepare { get; private set; }
+    public void SetReadyPrepare(bool on)
+    {
+        if (!IsHost) return;
+        ReadyPrepare = on;
+        Broadcast();
+    }
+
     public event Action<Phase> PhaseChanged;
 
     readonly List<PlayerInfo> roster = new List<PlayerInfo>();
@@ -82,6 +91,7 @@ public sealed class GameManager : MonoBehaviour
             net.ExtraMessage += OnMessage;
             net.PlayerEliminated += OnEliminated;
             net.DamageAllowed = DamageAllowed;
+            net.showAvatars = false;     // real people are shot, not capsule stand-ins
         }
     }
 
@@ -163,6 +173,7 @@ public sealed class GameManager : MonoBehaviour
     public void StartGame()
     {
         if (!CanStart(out string _)) return;
+        ReadyPrepare = false;
         net.ResetPlayers();
         net.acceptNewPlayers = false;
         net.combatEnabled = false;
@@ -453,7 +464,8 @@ public sealed class GameManager : MonoBehaviour
             for (int k = 0; k < 6; k++) sb.Append(',').Append(p.sig[k].ToString("F1", Inv));
             sb.Append(',').Append(p.online ? 1 : 0).Append(',').Append(p.team).Append(',').Append(p.deaths);
         }
-        sb.Append('|').Append((int)CurrentMode).Append('|').Append(TeamsEnabled ? 1 : 0).Append('|').Append(WinnerTeam);
+        sb.Append('|').Append((int)CurrentMode).Append('|').Append(TeamsEnabled ? 1 : 0).Append('|').Append(WinnerTeam)
+          .Append('|').Append(ReadyPrepare && CurrentPhase == Phase.Lobby ? 1 : 0);
         net.BroadcastToClients(sb.ToString());
     }
 
@@ -500,6 +512,7 @@ public sealed class GameManager : MonoBehaviour
             TeamsEnabled = p[6] == "1";
             WinnerTeam = int.Parse(p[7], Inv);
         }
+        ReadyPrepare = p.Length >= 9 && p[8] == "1";
         lastGsTime = Time.time;
 
         roster.Clear();
