@@ -14,7 +14,7 @@ using UnityEngine;
 //   GS|phase|timeLeft|winner|roster|mode|teams|winnerTeam   host -> everyone, 4 times a second
 //      roster entry: id,name,hp,kills,hasSig,alike,l1,a1,b1,l2,a2,b2,online,team,deaths
 //
-// Rules: 100 HP, 20 damage, 5 hits = out. Last player alive wins. If the
+// Rules: 200 HP, 20 damage (40 for a headshot), 10 body hits = out. Last player alive wins. If the
 // timer runs out the player with the most HP wins (kills break a tie).
 public sealed class GameManager : MonoBehaviour
 {
@@ -25,7 +25,7 @@ public sealed class GameManager : MonoBehaviour
     {
         public int id;
         public string name = "";
-        public int hp = 100;
+        public int hp = 200;
         public int kills;
         public bool hasSig;
         public bool alike;                 // looks too much like another player
@@ -65,6 +65,7 @@ public sealed class GameManager : MonoBehaviour
     public void SetReadyPrepare(bool on)
     {
         if (!IsHost) return;
+        if (CurrentPhase != Phase.Lobby && CurrentPhase != Phase.Playing) return;
         ReadyPrepare = on;
         Broadcast();
     }
@@ -242,6 +243,7 @@ public sealed class GameManager : MonoBehaviour
     // Used by the host: friends cannot hurt each other when teams are on.
     bool DamageAllowed(int shooterId, int targetId)
     {
+        if (ReadyPrepare && CurrentPhase == Phase.Playing) return false;   // regrouping: nobody can be hit
         if (!TeamsEnabled) return true;
         PlayerInfo a = GetPlayer(shooterId), b = GetPlayer(targetId);
         if (a == null || b == null) return true;
@@ -310,7 +312,7 @@ public sealed class GameManager : MonoBehaviour
                 }
                 break;
             case Phase.Playing:
-                TimeLeft -= Time.deltaTime;
+                if (!ReadyPrepare) TimeLeft -= Time.deltaTime;    // paused while everyone regroups
                 RebuildHostRoster();
                 if (TimeLeft <= 0f) EndOnTimer();
                 else if (CurrentMode == Mode.Elimination && roster.Count >= 2) CheckElimination();
@@ -348,7 +350,7 @@ public sealed class GameManager : MonoBehaviour
         }
 
         // Local count-down between host messages so the numbers move smoothly.
-        if (CurrentPhase == Phase.Countdown || CurrentPhase == Phase.Playing)
+        if (CurrentPhase == Phase.Countdown || (CurrentPhase == Phase.Playing && !ReadyPrepare))
             TimeLeft = Mathf.Max(0f, TimeLeft - Time.deltaTime);
     }
 
@@ -362,6 +364,7 @@ public sealed class GameManager : MonoBehaviour
     {
         WinnerId = winnerId;
         WinnerTeam = winnerTeam;
+        ReadyPrepare = false;
         net.combatEnabled = false;
         RebuildHostRoster();
         ClearSignatures();             // clothes numbers are deleted when the game ends
@@ -465,7 +468,7 @@ public sealed class GameManager : MonoBehaviour
             sb.Append(',').Append(p.online ? 1 : 0).Append(',').Append(p.team).Append(',').Append(p.deaths);
         }
         sb.Append('|').Append((int)CurrentMode).Append('|').Append(TeamsEnabled ? 1 : 0).Append('|').Append(WinnerTeam)
-          .Append('|').Append(ReadyPrepare && CurrentPhase == Phase.Lobby ? 1 : 0);
+          .Append('|').Append(ReadyPrepare && (CurrentPhase == Phase.Lobby || CurrentPhase == Phase.Playing) ? 1 : 0);
         net.BroadcastToClients(sb.ToString());
     }
 

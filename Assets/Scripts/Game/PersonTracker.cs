@@ -153,6 +153,16 @@ public static class BodyShape
         return dx <= 0.30f + forgiveness;                     // legs
     }
 
+    // Is the point on the head? Same head ellipse as the body outline.
+    public static bool HeadContainsPoint(Rect box, Vector2 point, float forgiveness)
+    {
+        if (box.width <= 0f || box.height <= 0f) return false;
+        float u = (point.x - box.xMin) / box.width, v = (point.y - box.yMin) / box.height;
+        float ex = Mathf.Abs(u - 0.5f) / (0.20f + forgiveness);
+        float ey = (v - 0.09f) / (0.09f + forgiveness);
+        return ex * ex + ey * ey <= 1f;
+    }
+
     public static bool ContainsPoint(Rect box, Vector2 point, float forgiveness)
     {
         if (box.width <= 0f || box.height <= 0f) return false;
