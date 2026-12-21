@@ -50,6 +50,17 @@ public sealed class PersonTargeting : MonoBehaviour
     public float matchThreshold = 45f;
     [Tooltip("Best match must beat the second best by at least this much.")]
     public float matchMargin = 12f;
+    [Tooltip("0 = off, 1 = full white balance (cancels yellow or blue light). Same value as ClothesScanner.")]
+    [Range(0f, 1f)] public float whiteBalance = 0.7f;
+
+    [Header("Position check (needs the host's READY start point)")]
+    public bool usePosition = true;
+    [Tooltip("How far (metres) a phone's position may be off because of drift and a loose READY.")]
+    public float positionDrift = 1.5f;
+    [Tooltip("Colour-distance points added per 'tolerance' of position mismatch.")]
+    public float positionWeight = 15f;
+    [Tooltip("When position clearly picks one player, the colour limit is raised by this factor.")]
+    public float positionBoost = 1.4f;
 
     public struct LockInfo
     {
@@ -122,6 +133,7 @@ public sealed class PersonTargeting : MonoBehaviour
             haveFrame = frameRing.TryGet(list[0].FrameNumber, out chw, out visible, out age);
         }
 
+        Vector3 gain = haveFrame ? ColourMath.FrameGains(chw, frameRing.Size, whiteBalance) : Vector3.one;
         var boxes = new List<Rect>(list.Count);
         var sigs = new List<float[]>(list.Count);
         for (int i = 0; i < list.Count; i++)
@@ -129,7 +141,7 @@ public sealed class PersonTargeting : MonoBehaviour
             Rect box = list[i].NormalizedBox;
             boxes.Add(box);
             float[] sig = new float[6];
-            sigs.Add(haveFrame && SampleClothes(chw, visible, box, sig) ? sig : null);
+            sigs.Add(haveFrame && SampleClothes(chw, visible, box, gain, sig) ? sig : null);
         }
 
         tracker.Update(boxes, sigs, now);
@@ -139,7 +151,7 @@ public sealed class PersonTargeting : MonoBehaviour
     // Shirt = upper chest, trousers = upper legs, in the middle of the box.
     // If the person touches the top or bottom of the screen the box does not
     // cover the whole body, so the patches would be wrong: say "unknown".
-    bool SampleClothes(float[] chw, Rect visible, Rect box, float[] sig)
+    bool SampleClothes(float[] chw, Rect visible, Rect box, Vector3 gain, float[] sig)
     {
         if (box.yMin < 0.01f || box.yMax > 0.99f) return false;
         if (box.height < 0.12f) return false;   // too small to read colours
@@ -149,8 +161,8 @@ public sealed class PersonTargeting : MonoBehaviour
         Rect pantsV = new Rect(box.x + 0.30f * box.width, box.y + 0.60f * box.height,
                                0.40f * box.width, 0.25f * box.height);
         Vector3 shirt, pants;
-        if (!ColourMath.MedianLab(chw, frameRing.Size, CameraFrameRing.ViewportToImage(shirtV, visible), out shirt)) return false;
-        if (!ColourMath.MedianLab(chw, frameRing.Size, CameraFrameRing.ViewportToImage(pantsV, visible), out pants)) return false;
+        if (!ColourMath.MedianLab(chw, frameRing.Size, CameraFrameRing.ViewportToImage(shirtV, visible), gain, out shirt)) return false;
+        if (!ColourMath.MedianLab(chw, frameRing.Size, CameraFrameRing.ViewportToImage(pantsV, visible), gain, out pants)) return false;
         sig[0] = shirt.x; sig[1] = shirt.y; sig[2] = shirt.z;
         sig[3] = pants.x; sig[4] = pants.y; sig[5] = pants.z;
         return true;
@@ -244,32 +256,108 @@ public sealed class PersonTargeting : MonoBehaviour
         if (t.sigCount == 0) { why = "cannot read clothes"; return false; }
 
         // Candidates: every other alive player with scanned clothes, and ME.
-        int bestId = -1;
-        float bestD = float.MaxValue, secondD = float.MaxValue;
+        // Each gets a colour distance and, when the shared start point (READY)
+        // is in use, a position mismatch: where the host says that player is,
+        // compared with where this person appears on screen (direction and distance).
+        var candId = new List<int>();
+        var candCol = new List<float>();
+        var candMis = new List<float>();     // -1 = no usable position
+        var candAng = new List<float>();
         float meD = float.MaxValue, otherBest = float.MaxValue;
         if (iScanned)
         {
             meD = ColourMath.SigDistance(t.sig, me.sig);
-            bestD = meD; bestId = myId;
+            candId.Add(myId); candCol.Add(meD); candMis.Add(-1f); candAng.Add(0f);
         }
+        bool anyPos = false;
         for (int i = 0; i < others.Count; i++)
         {
             if (!others[i].hasSig) continue;
             float d = ColourMath.SigDistance(t.sig, others[i].sig);
             if (d < otherBest) otherBest = d;
-            if (d < bestD) { secondD = bestD; bestD = d; bestId = others[i].id; }
-            else if (d < secondD) secondD = d;
+            float ang;
+            float m = PositionMismatch(others[i].id, t.box, out ang);
+            if (m >= 0f) anyPos = true;
+            candId.Add(others[i].id); candCol.Add(d); candMis.Add(m); candAng.Add(ang);
         }
-        if (bestId < 0) { why = "no clothes data"; return false; }
+        if (candId.Count == 0) { why = "no clothes data"; return false; }
 
+        // Combined score = colour distance + position penalty. A player with no
+        // usable position gets a middle penalty; "me" gets none (so that someone
+        // who looks like you is never shot as somebody else).
+        int bestIdx = -1, secondIdx = -1;
+        var score = new float[candId.Count];
+        for (int i = 0; i < candId.Count; i++)
+        {
+            float pen = 0f;
+            if (anyPos && candId[i] != myId)
+                pen = positionWeight * (candMis[i] < 0f ? 1f : Mathf.Min(candMis[i], 3f));
+            score[i] = candCol[i] + pen;
+            if (bestIdx < 0 || score[i] < score[bestIdx]) { secondIdx = bestIdx; bestIdx = i; }
+            else if (secondIdx < 0 || score[i] < score[secondIdx]) secondIdx = i;
+        }
+        int bestId = candId[bestIdx];
+        float bestD = score[bestIdx];
+        float secondD = secondIdx >= 0 ? score[secondIdx] : float.MaxValue;
+        float bestColour = candCol[bestIdx];
+
+        string posTxt = "";
+        if (anyPos && candId[bestIdx] != myId)
+            posTxt = candMis[bestIdx] < 0f ? " / pos ?" : " / pos " + Mathf.RoundToInt(candAng[bestIdx]) + "deg";
         string nums = " (me " + Mathf.RoundToInt(meD >= 9999f ? 0f : meD) + " / them " +
-                      Mathf.RoundToInt(otherBest >= 9999f ? 0f : otherBest) + ")";
+                      Mathf.RoundToInt(otherBest >= 9999f ? 0f : otherBest) + posTxt + ")";
+
         if (bestId == myId && secondD - bestD >= matchMargin) { id = myId; dist = bestD; why = "THAT IS YOU" + nums; return true; }
-        if (bestD > matchThreshold) { why = "unknown person" + nums; return false; }
-        if (secondD - bestD < matchMargin) { why = "not sure who" + nums; return false; }
+
+        // Position confirms one player and clearly rules out all the others:
+        // then colour only has to be roughly right.
+        bool confirmed = false;
+        if (anyPos && bestId != myId && candMis[bestIdx] >= 0f && candMis[bestIdx] <= 0.6f &&
+            (meD >= 9999f || meD > bestColour + 5f))
+        {
+            confirmed = true;
+            for (int i = 0; i < candId.Count; i++)
+            {
+                if (i == bestIdx || candId[i] == myId) continue;
+                if (candMis[i] < 1.2f) { confirmed = false; break; }   // unknown position counts as "not ruled out"
+            }
+        }
+
+        float limit = confirmed ? Mathf.Min(matchThreshold * positionBoost, 80f) : matchThreshold;
+        if (bestColour > limit) { why = "unknown person" + nums; return false; }
+        if (!confirmed && secondD - bestD < matchMargin) { why = "not sure who" + nums; return false; }
         id = bestId; dist = bestD;
         if (bestId == myId) why = "THAT IS YOU" + nums;
+        else if (confirmed) why = "position match" + nums;
         return true;
+    }
+
+    // How far this player's expected place is from where this person appears:
+    // 1.0 = right at the allowed error, 0 = perfect. Returns -1 when there is
+    // no shared start point, or either phone's position is missing or old.
+    float PositionMismatch(int playerId, Rect box, out float angleErrorDeg)
+    {
+        angleErrorDeg = 0f;
+        if (!usePosition || net == null || !net.PositionsShared) return -1f;
+        Vector3 mp, cp; float myYaw, cYaw;
+        if (!net.TryGetSharedPose(net.MyId, out mp, out myYaw)) return -1f;
+        if (!net.TryGetSharedPose(playerId, out cp, out cYaw)) return -1f;
+
+        float dx = cp.x - mp.x, dz = cp.z - mp.z;
+        float expectedDist = Mathf.Sqrt(dx * dx + dz * dz);
+        float expectedBearing = Mathf.Atan2(dx, dz) * Mathf.Rad2Deg;       // same sense as yaw: right = bigger
+        float relative = Mathf.DeltaAngle(myYaw, expectedBearing);         // + = to the right of where I look
+
+        float tanHalfH = 1f / Mathf.Max(0.1f, arCamera != null ? arCamera.projectionMatrix[0, 0] : 1.0f);
+        float seenBearing = Mathf.Atan((box.center.x - 0.5f) * 2f * tanHalfH) * Mathf.Rad2Deg;
+        float seenDist = EstimateDistance(box);
+
+        angleErrorDeg = Mathf.Abs(Mathf.DeltaAngle(relative, seenBearing));
+        // Allowed error: the position drift seen from this far away, plus a
+        // few degrees for compass/FOV error. Close people allow a lot, far ones little.
+        float angTol = Mathf.Atan(positionDrift / Mathf.Max(1f, seenDist)) * Mathf.Rad2Deg + 8f;
+        float distTol = positionDrift + 0.35f * seenDist;                  // box height is only a rough distance
+        return Mathf.Max(angleErrorDeg / angTol, Mathf.Abs(expectedDist - seenDist) / distTol);
     }
 
     // ---------- aiming ----------

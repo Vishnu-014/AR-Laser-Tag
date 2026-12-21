@@ -70,6 +70,42 @@ public static class ColourMath
     // rectangle is empty.
     public static bool MedianLab(float[] chw, int size, Rect rect, out Vector3 lab)
     {
+        return MedianLab(chw, size, rect, Vector3.one, out lab);
+    }
+
+    // "Grey world" white balance: scale red, green and blue so the whole
+    // picture averages out to grey. This cancels most of a yellow room light or
+    // a blue shade, which differs from phone to phone and place to place.
+    // strength 0 = off, 1 = full. Gains are limited so a scene that really is
+    // mostly green (a field) is not pushed too far.
+    public static Vector3 FrameGains(float[] chw, int size, float strength)
+    {
+        if (chw == null || strength <= 0f) return Vector3.one;
+        const int grid = 24;
+        int plane = size * size;
+        double r = 0, g = 0, b = 0;
+        for (int gy = 0; gy < grid; gy++)
+        {
+            int y = Mathf.Clamp((int)((gy + 0.5f) * size / grid), 0, size - 1);
+            for (int gx = 0; gx < grid; gx++)
+            {
+                int x = Mathf.Clamp((int)((gx + 0.5f) * size / grid), 0, size - 1);
+                int i = y * size + x;
+                r += chw[i]; g += chw[plane + i]; b += chw[2 * plane + i];
+            }
+        }
+        float n = grid * grid;
+        float mr = Mathf.Max(0.02f, (float)(r / n)), mg = Mathf.Max(0.02f, (float)(g / n)), mb = Mathf.Max(0.02f, (float)(b / n));
+        float grey = (mr + mg + mb) / 3f;
+        Vector3 gain = new Vector3(grey / mr, grey / mg, grey / mb);
+        gain.x = Mathf.Clamp(Mathf.Lerp(1f, gain.x, strength), 0.75f, 1.33f);
+        gain.y = Mathf.Clamp(Mathf.Lerp(1f, gain.y, strength), 0.75f, 1.33f);
+        gain.z = Mathf.Clamp(Mathf.Lerp(1f, gain.z, strength), 0.75f, 1.33f);
+        return gain;
+    }
+
+    public static bool MedianLab(float[] chw, int size, Rect rect, Vector3 gain, out Vector3 lab)
+    {
         lab = Vector3.zero;
         int x0 = Mathf.Clamp(Mathf.RoundToInt(rect.xMin * size), 0, size - 1);
         int x1 = Mathf.Clamp(Mathf.RoundToInt(rect.xMax * size), 0, size - 1);
@@ -95,7 +131,7 @@ public static class ColourMath
             }
         }
         Array.Sort(rs); Array.Sort(gs); Array.Sort(bs);
-        lab = RgbToLab(rs[n / 2], gs[n / 2], bs[n / 2]);
+        lab = RgbToLab(Mathf.Clamp01(rs[n / 2] * gain.x), Mathf.Clamp01(gs[n / 2] * gain.y), Mathf.Clamp01(bs[n / 2] * gain.z));
         return true;
     }
 }

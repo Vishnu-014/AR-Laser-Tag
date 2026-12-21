@@ -15,6 +15,9 @@ public sealed class ClothesScanner : MonoBehaviour
     // Square in the middle of the screen (viewport, origin top-left).
     public Rect scanArea = new Rect(0.44f, 0.46f, 0.12f, 0.08f);
 
+    [Tooltip("0 = off, 1 = full. Must match PersonTargeting.whiteBalance so scan and live colours are corrected the same way.")]
+    [Range(0f, 1f)] public float whiteBalance = 0.7f;
+
     public Step CurrentStep { get; private set; } = Step.Idle;
     public string Message { get; private set; } = "";
 
@@ -51,8 +54,9 @@ public sealed class ClothesScanner : MonoBehaviour
         }
 
         Vector3 lab;
+        Vector3 gain = ColourMath.FrameGains(chw, frameRing.Size, whiteBalance);
         if (!ColourMath.MedianLab(chw, frameRing.Size,
-                CameraFrameRing.ViewportToImage(scanArea, visible), out lab))
+                CameraFrameRing.ViewportToImage(scanArea, visible), gain, out lab))
         {
             Message = "Could not read the colour. Try again.";
             return;
