@@ -461,8 +461,10 @@ public sealed class GameHud : MonoBehaviour
             "1. Stand in a row, side by side, close together.\n" +
             "2. Hold your phone UP, camera facing the same wall as everyone else. Do not lay it flat.\n" +
             "3. Move it slowly left and right until it says TRACKING OK.\n" +
-            "4. Keep it steady. The host taps READY NOW.\n" +
-            "5. When it says START POINT SET, walk away and spread out.",
+            "4. Keep it steady. Only the HOST taps READY NOW (green button).\n" +
+            "5. Wait until every name below says START POINT SET.\n" +
+            "6. The host taps BACK. READY NOW only sets the start point, it does not start the game.\n" +
+            "7. The host taps START GAME in the lobby. After the countdown, walk apart and play.",
             32, TextAnchor.UpperLeft, Color.white, new Vector2(0.05f, 0.48f), new Vector2(0.95f, 0.90f), Z, Z);
         readyStatus = Label(card, "", 34, TextAnchor.UpperLeft, Color.white, new Vector2(0.05f, 0.02f), new Vector2(0.95f, 0.47f), Z, Z);
         readyStatus.supportRichText = true;
@@ -531,6 +533,8 @@ public sealed class GameHud : MonoBehaviour
             sb.Append("\nSet: ").Append(set).Append(" / ").Append(total);
             if (!allTracking) sb.Append("\n").Append(warn).Append("Wait until every phone says TRACKING OK").Append(end);
             else if (set < total) sb.Append("\nTap READY NOW");
+            if (set == total && total >= 2)
+                sb.Append("\n").Append(ok).Append("All set. Now tap BACK, then START GAME.").Append(end);
             readyNow.interactable = true;
         }
         else
@@ -538,7 +542,7 @@ public sealed class GameHud : MonoBehaviour
             bool trk = net.MyTracking;
             bool isSet = net.Calibrated && net.ReadyNumber != 0;
             sb.Append("Your phone: ").Append(trk ? ok + "TRACKING OK" + end : warn + "MOVE PHONE SLOWLY, SHOW THE ROOM" + end).Append('\n');
-            sb.Append(isSet ? ok + "START POINT SET. You can walk away." + end : "Waiting for the host to tap READY NOW...");
+            sb.Append(isSet ? ok + "START POINT SET. Stay where you are. The host will tap START GAME." + end : "Waiting for the host to tap READY NOW...");
         }
         readyStatus.text = sb.ToString();
     }
