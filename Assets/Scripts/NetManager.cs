@@ -108,7 +108,9 @@ public class NetManager : MonoBehaviour
     // Host: set the start point on every phone, including this one.
     public void HostReady()
     {
-        if (CurrentRole != Role.Host || arCamera == null) return;
+        if (CurrentRole != Role.Host) return;
+        if (arCamera == null) arCamera = Camera.main;      // safety: the scene field was left empty
+        if (arCamera == null) return;
         Calibrate();
         readySeq = (readySeq == 0 ? UnityEngine.Random.Range(1, 90000) : readySeq) + 1;
         readyResendUntil = Time.time + 0.7f;     // UDP can lose a message: send it several times
@@ -550,6 +552,7 @@ public class NetManager : MonoBehaviour
             case "RDY":
                 // Host says "set the start point now". The number stops a repeated
                 // copy of the same message from resetting the point twice.
+                if (arCamera == null) arCamera = Camera.main;
                 if (CurrentRole == Role.Client && p.Length >= 2 && from.Equals(hostEp) &&
                     int.TryParse(p[1], out int rn) && rn != lastReadySeq && arCamera != null)
                 {
