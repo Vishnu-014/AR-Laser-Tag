@@ -26,7 +26,7 @@ public sealed class GameHud : MonoBehaviour
     static readonly Color Grey = new Color(0.25f, 0.3f, 0.35f, 1f);
 
     // Shown small at the bottom of the menu and lobby so you can tell which build a phone is running.
-    public const string BuildTag = "build G8 (start point, position+colour)";
+    public const string BuildTag = "build G8b (start point feedback)";
 
     Canvas canvas;
     Font font;
@@ -38,7 +38,9 @@ public sealed class GameHud : MonoBehaviour
     // start point (READY)
     Text readyStatus;
     Button readyNow, readyButton;
-    bool readyOpen, prepSeen;
+    bool readyOpen, prepSeen, readyMsgBad;
+    string readyMsg;
+    float readyMsgTime;
 
     // menu
     InputField nameInput, codeInput;
@@ -459,18 +461,48 @@ public sealed class GameHud : MonoBehaviour
             "1. Stand in a row, side by side, close together.\n" +
             "2. Hold your phone UP, camera facing the same wall as everyone else. Do not lay it flat.\n" +
             "3. Move it slowly left and right until it says TRACKING OK.\n" +
-            "4. Keep it steady. The host taps READY NOW.\n" +
-            "5. When it says START POINT SET, walk away and spread out.",
+            "4. Keep it steady. Only the HOST taps READY NOW (green button).\n" +
+            "5. Wait until every name below says START POINT SET.\n" +
+            "6. The host taps BACK. READY NOW only sets the start point, it does not start the game.\n" +
+            "7. The host taps START GAME in the lobby. After the countdown, walk apart and play.",
             32, TextAnchor.UpperLeft, Color.white, new Vector2(0.05f, 0.48f), new Vector2(0.95f, 0.90f), Z, Z);
         readyStatus = Label(card, "", 34, TextAnchor.UpperLeft, Color.white, new Vector2(0.05f, 0.02f), new Vector2(0.95f, 0.47f), Z, Z);
         readyStatus.supportRichText = true;
 
         popDelay = 0f;
         readyNow = Btn(readyPanel.transform, "READY NOW", Green, null, 46, new Vector2(0.06f, 0.13f), new Vector2(0.62f, 0.24f), Z, Z,
-            () => { if (net != null) net.HostReady(); UiSfx.Play(UiSfx.Confirm); });
+            () =>
+            {
+                string reason = ReadyBlockReason();
+                if (reason != null) { readyMsg = reason; readyMsgBad = true; }
+                else
+                {
+                    net.HostReady();
+                    readyMsg = net.Calibrated ? "START POINT SENT to all phones" : "Could not set the start point (no AR camera)";
+                    readyMsgBad = !net.Calibrated;
+                }
+                readyMsgTime = Time.time;
+                UiSfx.Play(UiSfx.Confirm);
+            });
         Btn(readyPanel.transform, "BACK", Grey, null, 40, new Vector2(0.66f, 0.13f), new Vector2(0.94f, 0.24f), Z, Z,
             () => { readyOpen = false; if (game != null) game.SetReadyPrepare(false); UiSfx.Play(UiSfx.Back); });
         Label(readyPanel.transform, BuildTag, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
+    }
+
+    // Why READY NOW cannot work yet, or null when it can. The button stays tappable
+    // so the host always gets an answer instead of a silent grey button.
+    string ReadyBlockReason()
+    {
+        if (!game.IsHost) return "Only the host can tap READY NOW";
+        int total = 0;
+        foreach (GameManager.PlayerInfo p in game.Roster)
+        {
+            total++;
+            if (p.online && !net.IsPlayerTracking(p.id))
+                return (p.id == net.MyId ? "Your phone" : p.name) + " is not tracking yet. Move the phone slowly and show the room.";
+        }
+        if (total < 2) return "Wait for at least one more player to join";
+        return null;
     }
 
     void UpdateReady()
@@ -479,6 +511,8 @@ public sealed class GameHud : MonoBehaviour
         readyNow.gameObject.SetActive(host);
         var sb = new System.Text.StringBuilder();
         const string ok = "<color=#33e0a0>", warn = "<color=#ffcc44>", bad = "<color=#ff5566>", end = "</color>";
+        if (readyMsg != null && Time.time - readyMsgTime < 5f)
+            sb.Append(readyMsgBad ? bad : ok).Append(readyMsg).Append(end).Append("\n\n");
 
         if (host)
         {
@@ -499,14 +533,16 @@ public sealed class GameHud : MonoBehaviour
             sb.Append("\nSet: ").Append(set).Append(" / ").Append(total);
             if (!allTracking) sb.Append("\n").Append(warn).Append("Wait until every phone says TRACKING OK").Append(end);
             else if (set < total) sb.Append("\nTap READY NOW");
-            readyNow.interactable = allTracking && total >= 2;
+            if (set == total && total >= 2)
+                sb.Append("\n").Append(ok).Append("All set. Now tap BACK, then START GAME.").Append(end);
+            readyNow.interactable = true;
         }
         else
         {
             bool trk = net.MyTracking;
             bool isSet = net.Calibrated && net.ReadyNumber != 0;
             sb.Append("Your phone: ").Append(trk ? ok + "TRACKING OK" + end : warn + "MOVE PHONE SLOWLY, SHOW THE ROOM" + end).Append('\n');
-            sb.Append(isSet ? ok + "START POINT SET. You can walk away." + end : "Waiting for the host to tap READY NOW...");
+            sb.Append(isSet ? ok + "START POINT SET. Stay where you are. The host will tap START GAME." + end : "Waiting for the host to tap READY NOW...");
         }
         readyStatus.text = sb.ToString();
     }
