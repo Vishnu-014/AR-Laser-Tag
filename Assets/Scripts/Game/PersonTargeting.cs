@@ -26,6 +26,10 @@ public sealed class PersonTargeting : MonoBehaviour
     [Header("References")]
     public PersonDetectionManager detection;
     public CameraFrameRing frameRing;
+    [Tooltip("Optional real body mask. Idle when no model file is installed.")]
+    public PersonMaskSegmenter maskSegmenter;
+    [Tooltip("Use the body mask (when a model is installed) to decide if the crosshair is on the body.")]
+    public bool useMask = true;
     public GameManager game;
     public NetManager net;
     public Camera arCamera;
@@ -76,6 +80,7 @@ public sealed class PersonTargeting : MonoBehaviour
         public float age;          // seconds since the detection this is based on
         public bool isTeammate;
         public bool isHead;        // the crosshair is on the head (double damage)
+        public bool maskUsed;      // the answer came from the body mask, not only the outline
         public Rect box;           // viewport 0..1, origin top-left (moved forward for delay)
         public string reason;      // why not, when canHit is false
     }
@@ -98,6 +103,8 @@ public sealed class PersonTargeting : MonoBehaviour
         if (game == null) game = FindAnyObjectByType<GameManager>();
         if (net == null) net = FindAnyObjectByType<NetManager>();
         if (arCamera == null) arCamera = Camera.main;
+        if (maskSegmenter == null) maskSegmenter = GetComponent<PersonMaskSegmenter>();
+        if (maskSegmenter == null) maskSegmenter = gameObject.AddComponent<PersonMaskSegmenter>();   // idle until a model file is present
         CameraFrameProvider provider = FindAnyObjectByType<CameraFrameProvider>();
         if (provider != null) provider.SetTargetCaptureFps(captureFps);
     }
@@ -365,7 +372,8 @@ public sealed class PersonTargeting : MonoBehaviour
 
     // ---------- aiming ----------
 
-    LockInfo Evaluate()
+    // useMask: also cut the person out with the segmentation model (only done when FIRE is pressed).
+    LockInfo Evaluate(bool useMaskNow = false)
     {
         var info = new LockInfo { targetId = -1, name = "", reason = "" };
         float now = Time.realtimeSinceStartup;
@@ -403,6 +411,25 @@ public sealed class PersonTargeting : MonoBehaviour
         info.isHead = BodyShape.HeadContainsPoint(bestBox, centre, headForgiveness);
         info.distance = EstimateDistance(best.box);
         info.age = now - best.lastSeen;
+
+        // Real body mask: the outline above is generous; the mask says whether the
+        // crosshair is really on the person (and whether it is on the head).
+        if (useMaskNow && useMask && maskSegmenter != null && maskSegmenter.Ready && frameRing != null)
+        {
+            float[] mchw; Rect mvis; float mage;
+            if (frameRing.TryGet(-1, out mchw, out mvis, out mage) && mage < 0.6f &&
+                maskSegmenter.Segment(mchw, frameRing.Size, CameraFrameRing.ViewportToImage(bestBox, mvis)) && maskSegmenter.HasBody)
+            {
+                Vector2 imgPoint = new Vector2(mvis.x + 0.5f * mvis.width, mvis.y + 0.5f * mvis.height);
+                info.maskUsed = true;
+                if (!maskSegmenter.Contains(imgPoint))
+                {
+                    info.reason = "not on the body";
+                    return info;
+                }
+                info.isHead = maskSegmenter.IsHead(imgPoint);
+            }
+        }
 
         if (info.distance > maxRange)
         {
@@ -456,13 +483,13 @@ public sealed class PersonTargeting : MonoBehaviour
         if (Time.time - lastFire < fireCooldown) return;
         lastFire = Time.time;
 
-        LockInfo info = Evaluate();
+        LockInfo info = Evaluate(true);
         Current = info;
         if (!info.hasPerson) { Say(false, "MISS"); return; }
         if (!info.canHit) { Say(false, info.reason.ToUpperInvariant()); return; }
 
         net.ReportHit(info.targetId, info.distance, info.age, info.isHead);
-        Say(true, (info.isHead ? "HEADSHOT " : "HIT ") + info.name);
+        Say(true, (info.isHead ? "HEADSHOT " : "HIT ") + info.name + (info.maskUsed ? " (mask)" : ""));
     }
 
     void Say(bool hit, string msg)
