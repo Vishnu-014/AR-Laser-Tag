@@ -104,6 +104,14 @@ public static class ColourMath
         return gain;
     }
 
+    // Median colour of n ready-made RGB samples (0..1), with white-balance gains.
+    // Sorts the first n entries of the three arrays.
+    public static Vector3 MedianLabOfSamples(float[] rs, float[] gs, float[] bs, int n, Vector3 gain)
+    {
+        Array.Sort(rs, 0, n); Array.Sort(gs, 0, n); Array.Sort(bs, 0, n);
+        return RgbToLab(Mathf.Clamp01(rs[n / 2] * gain.x), Mathf.Clamp01(gs[n / 2] * gain.y), Mathf.Clamp01(bs[n / 2] * gain.z));
+    }
+
     public static bool MedianLab(float[] chw, int size, Rect rect, Vector3 gain, out Vector3 lab)
     {
         lab = Vector3.zero;

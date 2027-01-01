@@ -358,6 +358,16 @@ Status: IMPLEMENTED (code only) — NO MODEL FILE ADDED, Unity compile and devic
 - Limits: selfie models are trained on close, large people; far or partly hidden people may get poor masks (then shots can be refused as "not on the body" — switch `useMask` off if so). Unity supports most ONNX models with opset 7-15. Mask time per shot is unmeasured. The mask is not used for the lock-on box, only when firing.
 - Test plan (NOT RUN): install the model, check Console "Mask model ready"; shoot at the corner of a person's box (empty space) and see "NOT ON THE BODY"; shoot at the body and see "HIT ... (mask)"; shoot at the head for "HEADSHOT"; shoot at someone 10 m away; note ms per shot.
 
+### G11 — Better headshot and identity at fire time (2027-01-01, branch `fix/head-and-identity`, built on G10)
+
+Status: IMPLEMENTED (code only) — Unity compile and device test NOT RUN. Owner report from the first phone test: HEADSHOT counted on the body, and the wrong player was hit when clothes looked alike.
+
+- **Headshot:** `PersonMaskSegmenter.FindHead` looks for the neck in the mask (width dips between a wider head and clearly wider shoulders, searched 6%-30% of body height from the top). Only the part above the neck line and not sideways beside the head (tolerance `headDilatePixels` 3 of 256) is the head. If no neck is found the fallback is the top `headFraction` (now 0.13, was 0.17) of the body. Shot text shows `(mask, neck)` or `(mask, fallback)` so the owner can report which rule fired.
+- **Identity:** at FIRE, `MaskedSignature` reads shirt and trouser colours from body pixels only (middle half of each mask row, edge pixels removed; same regions and white balance as before) and `PersonTargeting.Identify` is run again with those numbers (`sigOverride`). If the result disagrees with the tracked identity the shot is refused ("not sure who (body colours disagree)"); if it is unclear the shot is refused while `strictMaskIdentity` is on (default). Switches: `PersonTargeting.maskColourCheck`, `strictMaskIdentity`.
+- Needs the body mask model (G10). Without it nothing changes.
+- Limits: a raised hand or hat can still confuse the neck search (fallback then applies); far people have a small mask and the colour check is skipped when fewer than 15 body pixels are found per region; strict mode can refuse more shots than before — switch it off if shots are refused too often. No number has been measured.
+- Test plan (NOT RUN): aim at the chest, shoulder and head from 2, 5 and 10 m and note HEADSHOT vs HIT and `(neck)` vs `(fallback)`; with 3+ players in similar clothes shoot each and note wrong hits and "not sure who" refusals.
+
 ---
 
 ## 6. Current task details
@@ -476,6 +486,7 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2026-12-21 | Claude | G8b (READY NOW feedback) | IMPLEMENTED — Unity compile and device test NOT RUN | `fix/ready-now-feedback` | Owner reported "nothing happens" on READY NOW. Button was greyed until 2+ players and all phones tracking, with no message. Now always tappable: shows the reason when blocked or "START POINT SENT"; camera falls back to `Camera.main` if the NetManager field is empty. | Brace balance only; NOT RUN. |
 | 2026-12-21 | Claude | G9 (HP 200, headshot, regroup, radar) | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/g9-hp-headshot-radar` | `maxHp` 200, head hit x2 via `SHOT|...|secret|head`, host REGROUP pause screen, radar from shared start point. Speed and colour zones not changed (see G9). | Brace balance only; NOT RUN. |
 | 2026-12-21 | Claude | G10 (optional body mask, M3) | IMPLEMENTED (code only, no model) — Unity compile and device test NOT RUN | `feature/body-mask-segmentation` | `PersonMaskSegmenter` + use in `PersonTargeting.Fire`; model folder README. Idle until an ONNX model is installed. | Brace balance only; NOT RUN. |
+| 2027-01-01 | Claude | G11 (head by neck, body-colour identity at fire) | IMPLEMENTED — Unity compile and device test NOT RUN | `fix/head-and-identity` | Neck-based head area in `PersonMaskSegmenter`; fire-time colour check from body pixels in `PersonTargeting`. | Brace balance only; NOT RUN. |
 
 ---
 

@@ -32,8 +32,10 @@ public sealed class PersonMaskSegmenter : MonoBehaviour
     [Range(0f, 0.5f)] [SerializeField] private float cropMargin = 0.08f;
     [Tooltip("The crosshair may be this many mask pixels (of 256) outside the body and still count. Absorbs detector delay.")]
     [SerializeField] private int dilatePixels = 6;
-    [Tooltip("The top part of the mask (fraction of its height) counts as the head.")]
-    [Range(0.05f, 0.4f)] [SerializeField] private float headFraction = 0.17f;
+    [Tooltip("Used only when the neck cannot be found in the mask: the top part of the mask (fraction of its height) counts as the head.")]
+    [Range(0.05f, 0.4f)] [SerializeField] private float headFraction = 0.13f;
+    [Tooltip("The crosshair may be this many mask pixels (of 256) outside the head and still count as a headshot. Smaller than the body margin.")]
+    [SerializeField] private int headDilatePixels = 3;
     [SerializeField] private float startDelaySeconds = 3f;
 
     public bool Ready { get; private set; }
@@ -42,6 +44,8 @@ public sealed class PersonMaskSegmenter : MonoBehaviour
     public int Uses { get; private set; }
     // True when the last run found a person-shaped mask (not an empty or broken result).
     public bool HasBody { get { return topRow >= 0f && bottomRow > topRow; } }
+    // How the head area of the last mask was found: "neck" (the mask narrows between head and shoulders) or "fallback" (top part of the body).
+    public string HeadMethod { get { return neckFound ? "neck" : "fallback"; } }
 
     Model model;
     Worker worker;
@@ -55,6 +59,8 @@ public sealed class PersonMaskSegmenter : MonoBehaviour
     int maskSide;
     float cropLeft, cropTop, cropSide, imageSize;   // crop square in image pixels
     float topRow, bottomRow;
+    float headBottomRow, headMinX, headMaxX;   // head area of the last mask (mask grid units)
+    bool neckFound;
 
     void Start()
     {
@@ -236,6 +242,117 @@ public sealed class PersonMaskSegmenter : MonoBehaviour
                 bottomRow = y;
             }
         }
+
+        FindHead(side);
+    }
+
+    // Find where the head ends. A standing person's mask is narrow at the neck:
+    // wider head above, clearly wider shoulders below. Only the part above the
+    // neck counts as the head. If no neck dip is found (hat, hand over the head,
+    // person cut off by the screen edge) fall back to the top part of the body.
+    void FindHead(int side)
+    {
+        neckFound = false;
+        headBottomRow = -1f; headMinX = 0f; headMaxX = side;
+        if (topRow < 0f || bottomRow <= topRow) return;
+
+        int top = (int)topRow, bot = (int)bottomRow;
+        float h = bottomRow - topRow;
+
+        var ws = new float[side];
+        var raw = new float[side];
+        for (int y = 0; y < side; y++)
+        {
+            int c = 0;
+            for (int x = 0; x < side; x++) c += mask[y * side + x];
+            raw[y] = c;
+        }
+        for (int y = 0; y < side; y++)
+            ws[y] = (raw[Mathf.Max(0, y - 1)] + raw[y] + raw[Mathf.Min(side - 1, y + 1)]) / 3f;
+
+        int from = top + Mathf.RoundToInt(0.06f * h);
+        int to = Mathf.Min(bot, top + Mathf.RoundToInt(0.30f * h));
+        int neck = -1;
+        float neckW = float.MaxValue;
+        for (int y = from; y <= to; y++)
+            if (ws[y] < neckW - 0.01f) { neckW = ws[y]; neck = y; }
+
+        if (neck > top && neckW > 0f)
+        {
+            float headMax = 0f, shoulderMax = 0f;
+            for (int y = top; y <= neck; y++) headMax = Mathf.Max(headMax, ws[y]);
+            int shTo = Mathf.Min(bot, neck + Mathf.RoundToInt(0.15f * h));
+            for (int y = neck; y <= shTo; y++) shoulderMax = Mathf.Max(shoulderMax, ws[y]);
+            if (headMax >= 1.12f * neckW && shoulderMax >= 1.35f * neckW)
+            {
+                neckFound = true;
+                headBottomRow = neck;
+            }
+        }
+        if (!neckFound) headBottomRow = topRow + headFraction * h;
+
+        // sideways extent of the head, so a shot beside the head does not count
+        int hb = Mathf.Min(side - 1, Mathf.CeilToInt(headBottomRow));
+        float minX = side, maxX = -1f;
+        for (int y = top; y <= hb; y++)
+            for (int x = 0; x < side; x++)
+                if (mask[y * side + x] != 0) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+        if (maxX >= minX) { headMinX = minX; headMaxX = maxX; }
+    }
+
+    // Shirt and trouser colours of the person cut out by the last mask, from
+    // body pixels only (no wall, floor or other people). Same signature layout as
+    // PersonTracker / ClothesScanner: 3 numbers shirt Lab + 3 numbers trousers Lab.
+    // chw/size = the picture the last Segment() call used. Returns false when the
+    // person is too small or too few body pixels were found.
+    public bool MaskedSignature(float[] chw, int size, Vector3 gain, float[] sig)
+    {
+        if (!HasBody || chw == null || sig == null || sig.Length < 6) return false;
+        float h = bottomRow - topRow;
+        if (h < 40f * maskSide / 256f) return false;
+        Vector3 shirt, pants;
+        if (!RegionLab(chw, size, gain, topRow + 0.25f * h, topRow + 0.45f * h, out shirt)) return false;
+        if (!RegionLab(chw, size, gain, topRow + 0.60f * h, topRow + 0.85f * h, out pants)) return false;
+        sig[0] = shirt.x; sig[1] = shirt.y; sig[2] = shirt.z;
+        sig[3] = pants.x; sig[4] = pants.y; sig[5] = pants.z;
+        return true;
+    }
+
+    // Median colour of the body pixels between two mask rows. Only the middle half
+    // of each row is used, so arms and hands (skin) hanging at the sides stay out.
+    bool RegionLab(float[] chw, int size, Vector3 gain, float yFrom, float yTo, out Vector3 lab)
+    {
+        lab = Vector3.zero;
+        const int maxSamples = 400;
+        var rs = new float[maxSamples];
+        var gs = new float[maxSamples];
+        var bs = new float[maxSamples];
+        int n = 0, plane = size * size;
+        int y0 = Mathf.Max(1, Mathf.CeilToInt(yFrom)), y1 = Mathf.Min(maskSide - 2, Mathf.FloorToInt(yTo));
+        for (int y = y0; y <= y1 && n < maxSamples; y++)
+        {
+            int minX = maskSide, maxX = -1;
+            for (int x = 0; x < maskSide; x++)
+                if (mask[y * maskSide + x] != 0) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+            int w = maxX - minX;
+            if (maxX < 0 || w < 6) continue;
+            int xa = minX + w / 4, xb = maxX - w / 4;
+            for (int x = Mathf.Max(1, xa); x <= Mathf.Min(maskSide - 2, xb) && n < maxSamples; x += 2)
+            {
+                int i0 = y * maskSide + x;
+                // a solid body pixel: it and its 4 neighbours are all person (keeps the edge out)
+                if (mask[i0] == 0 || mask[i0 - 1] == 0 || mask[i0 + 1] == 0 || mask[i0 - maskSide] == 0 || mask[i0 + maskSide] == 0) continue;
+                int ix = Mathf.FloorToInt(cropLeft + (x + 0.5f) * cropSide / maskSide);
+                int iy = Mathf.FloorToInt(cropTop + (y + 0.5f) * cropSide / maskSide);
+                if (ix < 0 || ix >= size || iy < 0 || iy >= size) continue;
+                int p = iy * size + ix;
+                rs[n] = chw[p]; gs[n] = chw[plane + p]; bs[n] = chw[2 * plane + p];
+                n++;
+            }
+        }
+        if (n < 15) return false;
+        lab = ColourMath.MedianLabOfSamples(rs, gs, bs, n, gain);
+        return true;
     }
 
     // Is this picture point (0..1 picture coordinates) on the body?
@@ -245,14 +362,14 @@ public sealed class PersonMaskSegmenter : MonoBehaviour
         return ToMask(imagePoint, out mx, out my) && AnyNear(mx, my);
     }
 
-    // On the head: on the body and within the top part of the person.
+    // On the head: on the body, above the neck line and not beside the head.
     public bool IsHead(Vector2 imagePoint)
     {
         float mx, my;
-        if (!ToMask(imagePoint, out mx, out my) || topRow < 0f || bottomRow <= topRow) return false;
+        if (!ToMask(imagePoint, out mx, out my) || !HasBody || headBottomRow < 0f) return false;
         if (!AnyNear(mx, my)) return false;
-        float limit = topRow + headFraction * (bottomRow - topRow);
-        return my <= limit + dilatePixels * maskSide / 256f;
+        float tol = headDilatePixels * maskSide / 256f;
+        return my <= headBottomRow + tol && mx >= headMinX - tol && mx <= headMaxX + 1f + tol;
     }
 
     bool ToMask(Vector2 imagePoint, out float mx, out float my)
