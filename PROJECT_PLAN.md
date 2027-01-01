@@ -368,6 +368,22 @@ Status: IMPLEMENTED (code only) — Unity compile and device test NOT RUN. Owner
 - Limits: a raised hand or hat can still confuse the neck search (fallback then applies); far people have a small mask and the colour check is skipped when fewer than 15 body pixels are found per region; strict mode can refuse more shots than before — switch it off if shots are refused too often. No number has been measured.
 - Test plan (NOT RUN): aim at the chest, shoulder and head from 2, 5 and 10 m and note HEADSHOT vs HIT and `(neck)` vs `(fallback)`; with 3+ players in similar clothes shoot each and note wrong hits and "not sure who" refusals.
 
+### G12 — Production release candidate and guide animations (2027-01-01, branch `release/production-v1`)
+
+Status: IMPLEMENTED (code and documents only) — Unity compile, device test and any Play Store upload NOT RUN. Owner asked: make `main` production code, add a guide animation, merge, so the game can go to the Play Store.
+
+- **Guide animations** (`GameHud.Guide.cs`, new `UiTick`): six animated pages drawn with code (host/join, scan clothes, start point, aim and fire, headshot, radar and regroup). Opens once on first launch after the safety notice (`PlayerPrefs ltGuideSeen`), from menu "HOW TO PLAY", and from "SHOW ME" on the START POINT screen (page 3).
+- **Production behaviour:** `Debug.isDebugBuild` gates every debug tool: DBG button, build tag (release shows only `v<version>`), detector boxes/diagnostics/preview and the AR camera diagnostics box. Development builds keep them.
+- **Game creates itself:** `GameBootstrap` creates and wires `GameSystems` at start-up when the scene has none, so a build no longer needs editor menu 6 first (menu 6 still works; the bootstrap skips when a `GameManager` exists).
+- **Crash-safe start** (`GameHud.Health.cs`): camera permission request and a "camera is off" message with OPEN SETTINGS; ARCore unsupported / installing messages; tracking-lost message after 3 s during play with the reason in plain words. Skipped in the editor.
+- **Release tooling** (`Assets/Editor/LaserTagReleaseSetup.cs`): menu 7 sets release Player Settings (IL2CPP, ARM64, min API 26, target = highest installed, App Bundle, development off, version 1.0.0, name "AR Laser Tag", app icon `Assets/Icons/AppIcon.png`) and lists what is missing; menu 8 builds `Builds/ARLaserTag-<version>-<code>.aab` only when the package name is not `com.example*`/`com.unity*` and a release keystore is set; menu 9 bumps the version code. `.gitignore` now blocks `*.keystore`, `*.jks`, `/Builds/`.
+- **Store files:** `docs/privacy-policy.html` (needs the owner's email), `docs/STORE_LISTING.md`, `docs/RELEASE_CHECKLIST.md`, icon 512 and feature graphic in `docs/store/`.
+- **Mask model not in git:** `Assets/Resources/PersonMask/selfie_segmentation.onnx` must be added and committed by the owner (this workspace cannot reach Hugging Face). Without it the G10/G11 mask features are idle. Record the file's licence here when added.
+- **Owner decisions still open:** package name (permanent after first upload; currently `com.example.lasertag`, which Google Play refuses), signing keystore, contact email, screenshots.
+- **External requirements found (checked 2027-01-01, Google Play Console Help):** new apps must target Android 16 (API 36) since 31 Aug 2026; personal developer accounts created after 13 Nov 2023 need a closed test with 12+ opted-in testers for 14 continuous days before production access; one-time registration fee. Not changed by this task.
+- **Not done / limits:** none of G8-G12 has been run on a phone (see each section); the privacy policy and Data safety answers are drafts, not legal advice; the unity analytics built-in module is present in the manifest but no Unity Services package is installed (owner should confirm the Data safety form against the merged Android manifest after the first build); the app uses plain UDP on the local network (unencrypted) and says so in the Data safety suggestions.
+- Test plan (NOT RUN): see `docs/RELEASE_CHECKLIST.md` section 1.
+
 ---
 
 ## 6. Current task details
@@ -487,6 +503,7 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2026-12-21 | Claude | G9 (HP 200, headshot, regroup, radar) | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/g9-hp-headshot-radar` | `maxHp` 200, head hit x2 via `SHOT|...|secret|head`, host REGROUP pause screen, radar from shared start point. Speed and colour zones not changed (see G9). | Brace balance only; NOT RUN. |
 | 2026-12-21 | Claude | G10 (optional body mask, M3) | IMPLEMENTED (code only, no model) — Unity compile and device test NOT RUN | `feature/body-mask-segmentation` | `PersonMaskSegmenter` + use in `PersonTargeting.Fire`; model folder README. Idle until an ONNX model is installed. | Brace balance only; NOT RUN. |
 | 2027-01-01 | Claude | G11 (head by neck, body-colour identity at fire) | IMPLEMENTED — Unity compile and device test NOT RUN | `fix/head-and-identity` | Neck-based head area in `PersonMaskSegmenter`; fire-time colour check from body pixels in `PersonTargeting`. | Brace balance only; NOT RUN. |
+| 2027-01-01 | Claude | G12 (production candidate, guide animations, release tooling) | IMPLEMENTED — Unity compile, device test and Play upload NOT RUN | `release/production-v1` | Debug tools hidden in release, game bootstraps itself, permission/AR messages, 6-page animated guide, release menus 7-9, store docs and icon. Owner decisions open: package name, keystore, email. | Brace balance only; NOT RUN. |
 
 ---
 

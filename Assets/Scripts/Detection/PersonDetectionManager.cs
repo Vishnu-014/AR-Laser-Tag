@@ -114,6 +114,8 @@ public sealed class PersonDetectionManager : MonoBehaviour
 
     private void Awake()
     {
+        // Release builds (Development Build off) never draw debug boxes or panels.
+        if (!Debug.isDebugBuild) { showDetectionOverlay = false; showDiagnostics = false; showInputPreview = false; }
         if (arCamera == null)
             arCamera = GetComponent<Camera>();
 

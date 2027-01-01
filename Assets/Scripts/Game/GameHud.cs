@@ -9,7 +9,7 @@ using UnityEngine.UI;
 //
 // Look: dark glass panels, teal reticle, round red FIRE button.
 [DisallowMultipleComponent]
-public sealed class GameHud : MonoBehaviour
+public sealed partial class GameHud : MonoBehaviour
 {
     [Header("References")]
     public GameManager game;
@@ -26,7 +26,9 @@ public sealed class GameHud : MonoBehaviour
     static readonly Color Grey = new Color(0.25f, 0.3f, 0.35f, 1f);
 
     // Shown small at the bottom of the menu and lobby so you can tell which build a phone is running.
-    public const string BuildTag = "build G8b (start point feedback)";
+    // Development builds show the build name; release builds only show the version number.
+    public const string BuildTag = "build P1 (production candidate)";
+    static string TagText { get { return Debug.isDebugBuild ? BuildTag + "  v" + Application.version : "v" + Application.version; } }
 
     Canvas canvas;
     Font font;
@@ -122,6 +124,8 @@ public sealed class GameHud : MonoBehaviour
         BuildCountdown();
         BuildOver();
         BuildAudio();
+        BuildGuide();
+        BuildHealth();
 
         HideLegacyControls();
         if (detection != null) detection.SetDebugVisible(false, false);
@@ -352,6 +356,9 @@ public sealed class GameHud : MonoBehaviour
         title.fontStyle = FontStyle.Bold;
         Glow(title, new Color(0.1f, 0.95f, 0.85f, 0.55f), 5f);
         title.gameObject.AddComponent<UiPulse>().amount = 0.025f;
+        popDelay = 0f;
+        Btn(menu.transform, "HOW TO PLAY", Blue, null, 28, new Vector2(0.60f, 0.935f), new Vector2(0.95f, 0.985f), Z, Z,
+            () => OpenGuide(0));
         Label(menu.transform, "REAL PLAYERS  •  REAL WORLD", 34, TextAnchor.MiddleCenter, Teal,
             new Vector2(0, 0.765f), new Vector2(1, 0.805f), Z, Z);
 
@@ -370,7 +377,7 @@ public sealed class GameHud : MonoBehaviour
         codeInput = MakeInput(card, "1234", "", new Vector2(0.07f, 0.25f), new Vector2(0.93f, 0.37f), Z, Z, 4, InputField.ContentType.IntegerNumber);
         Btn(card, "JOIN", Green, null, 50, new Vector2(0.07f, 0.05f), new Vector2(0.93f, 0.20f), Z, Z, OnJoinClicked);
 
-        Label(menu.transform, BuildTag, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
+        Label(menu.transform, TagText, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
         menuMessage = Label(menu.transform, "", 36, TextAnchor.UpperCenter, new Color(1f, 0.8f, 0.3f),
             new Vector2(0.08f, 0.09f), new Vector2(0.92f, 0.16f), Z, Z);
         Label(menu.transform, "All phones on the same Wi-Fi, or the host's hotspot", 30, TextAnchor.MiddleCenter, new Color(1, 1, 1, 0.45f),
@@ -417,7 +424,7 @@ public sealed class GameHud : MonoBehaviour
             rows.Add(row);
         }
 
-        Label(lobby.transform, BuildTag, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
+        Label(lobby.transform, TagText, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
         lobbyInfo = Label(lobby.transform, "", 34, TextAnchor.UpperCenter, new Color(1f, 0.85f, 0.4f),
             new Vector2(0.06f, 0.225f), new Vector2(0.94f, 0.345f), Z, Z);
 
@@ -460,8 +467,10 @@ public sealed class GameHud : MonoBehaviour
     {
         readyPanel = MakeScreen("StartPoint", true);
         RectTransform card = Card(readyPanel.transform, "ReadyCard", new Vector2(0.04f, 0.28f), new Vector2(0.96f, 0.96f));
-        readyTitle = Label(card, "SET THE START POINT", 54, TextAnchor.MiddleCenter, Teal, new Vector2(0f, 0.90f), new Vector2(1f, 1f), Z, Z);
+        readyTitle = Label(card, "SET THE START POINT", 46, TextAnchor.MiddleCenter, Teal, new Vector2(0f, 0.90f), new Vector2(0.70f, 1f), Z, Z);
         readyTitle.fontStyle = FontStyle.Bold;
+        popDelay = 0f;
+        Btn(card, "SHOW ME", Blue, null, 30, new Vector2(0.72f, 0.915f), new Vector2(0.98f, 0.985f), Z, Z, () => OpenGuide(2));
         Label(card,
             "1. Stand in a row, side by side, close together.\n" +
             "2. Hold your phone UP, camera facing the same wall as everyone else. Do not lay it flat.\n" +
@@ -491,7 +500,7 @@ public sealed class GameHud : MonoBehaviour
             });
         Btn(readyPanel.transform, "BACK", Grey, null, 40, new Vector2(0.66f, 0.13f), new Vector2(0.94f, 0.24f), Z, Z,
             () => { readyOpen = false; if (game != null) game.SetReadyPrepare(false); UiSfx.Play(UiSfx.Back); });
-        Label(readyPanel.transform, BuildTag, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
+        Label(readyPanel.transform, TagText, 24, TextAnchor.LowerCenter, new Color(1, 1, 1, 0.35f), new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.03f), Z, Z);
     }
 
     // Why READY NOW cannot work yet, or null when it can. The button stays tappable
@@ -666,8 +675,9 @@ public sealed class GameHud : MonoBehaviour
                 regroupAsk = -99f;
                 readyOpen = true; game.SetReadyPrepare(true); UiSfx.Play(UiSfx.Confirm);
             });
-        Btn(hud.transform, "DBG", new Color(0.2f, 0.2f, 0.25f, 0.75f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(150, 90),
-            ToggleDebug);
+        if (Debug.isDebugBuild)      // debug tools are for development builds only
+            Btn(hud.transform, "DBG", new Color(0.2f, 0.2f, 0.25f, 0.75f), null, 28, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(150, 90),
+                ToggleDebug);
     }
 
     // The player's laser blaster (drawn in code), and the laser beam from its tip.
@@ -805,6 +815,7 @@ public sealed class GameHud : MonoBehaviour
 
     void ToggleDebug()
     {
+        if (!Debug.isDebugBuild) return;
         debugOn = !debugOn;
         if (detection != null) detection.SetDebugVisible(debugOn, debugOn);
         if (legacyStatus != null) legacyStatus.SetActive(debugOn);
@@ -883,6 +894,8 @@ public sealed class GameHud : MonoBehaviour
         }
         countdownGo.SetActive(phase == GameManager.Phase.Countdown);
         over.SetActive(phase == GameManager.Phase.Over);
+        GuideUpdate(phase);
+        HealthUpdate(phase);
 
         if (phase == GameManager.Phase.Menu && menuMessage != null && game.Message.Length > 0)
             menuMessage.text = game.Message;

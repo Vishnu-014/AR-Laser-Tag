@@ -29,3 +29,9 @@
 
 # macOS
 .DS_Store
+
+# Signing keys and release output: NEVER commit these
+*.keystore
+*.jks
+user.keystore
+/Builds/
