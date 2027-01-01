@@ -30,6 +30,10 @@ public sealed class PersonTargeting : MonoBehaviour
     public PersonMaskSegmenter maskSegmenter;
     [Tooltip("Use the body mask (when a model is installed) to decide if the crosshair is on the body.")]
     public bool useMask = true;
+    [Tooltip("At FIRE, read the person's clothes colours from body pixels only (needs the mask) and check them again. " +
+             "If they disagree with the tracked identity the shot is refused. Unclear colours also refuse when Strict is on.")]
+    public bool maskColourCheck = true;
+    public bool strictMaskIdentity = true;
     public GameManager game;
     public NetManager net;
     public Camera arCamera;
@@ -81,6 +85,7 @@ public sealed class PersonTargeting : MonoBehaviour
         public bool isTeammate;
         public bool isHead;        // the crosshair is on the head (double damage)
         public bool maskUsed;      // the answer came from the body mask, not only the outline
+        public string headMethod;  // "neck" or "fallback" when the mask decided the head area
         public Rect box;           // viewport 0..1, origin top-left (moved forward for delay)
         public string reason;      // why not, when canHit is false
     }
@@ -240,9 +245,13 @@ public sealed class PersonTargeting : MonoBehaviour
     }
 
     // Decide who a track is, from the averaged clothes colours.
-    bool Identify(PersonTracker.Track t, out int id, out float dist, out string why)
+    // sigOverride: use these six colour numbers instead of the track's averaged ones
+    // (used at FIRE with colours read from body pixels only).
+    bool Identify(PersonTracker.Track t, out int id, out float dist, out string why, float[] sigOverride = null)
     {
         id = -1; dist = float.MaxValue; why = "";
+        float[] tsig = sigOverride ?? t.sig;
+        int tsigCount = sigOverride != null ? 1 : t.sigCount;
 
         int myId = net.MyId;
         GameManager.PlayerInfo me = null;
@@ -263,7 +272,7 @@ public sealed class PersonTargeting : MonoBehaviour
             return true;
         }
 
-        if (t.sigCount == 0) { why = "cannot read clothes"; return false; }
+        if (tsigCount == 0) { why = "cannot read clothes"; return false; }
 
         // Candidates: every other alive player with scanned clothes, and ME.
         // Each gets a colour distance and, when the shared start point (READY)
@@ -276,14 +285,14 @@ public sealed class PersonTargeting : MonoBehaviour
         float meD = float.MaxValue, otherBest = float.MaxValue;
         if (iScanned)
         {
-            meD = ColourMath.SigDistance(t.sig, me.sig);
+            meD = ColourMath.SigDistance(tsig, me.sig);
             candId.Add(myId); candCol.Add(meD); candMis.Add(-1f); candAng.Add(0f);
         }
         bool anyPos = false;
         for (int i = 0; i < others.Count; i++)
         {
             if (!others[i].hasSig) continue;
-            float d = ColourMath.SigDistance(t.sig, others[i].sig);
+            float d = ColourMath.SigDistance(tsig, others[i].sig);
             if (d < otherBest) otherBest = d;
             float ang;
             float m = PositionMismatch(others[i].id, t.box, out ang);
@@ -411,6 +420,9 @@ public sealed class PersonTargeting : MonoBehaviour
         info.isHead = BodyShape.HeadContainsPoint(bestBox, centre, headForgiveness);
         info.distance = EstimateDistance(best.box);
         info.age = now - best.lastSeen;
+        int resolvedId = best.identityId;      // who this is; may be corrected by the body colours below
+        string resolvedWhy = best.reason;
+        float[] maskSig = null;
 
         // Real body mask: the outline above is generous; the mask says whether the
         // crosshair is really on the person (and whether it is on the head).
@@ -428,6 +440,36 @@ public sealed class PersonTargeting : MonoBehaviour
                     return info;
                 }
                 info.isHead = maskSegmenter.IsHead(imgPoint);
+                info.headMethod = maskSegmenter.HeadMethod;
+
+                // Read the clothes colours again from body pixels only. The box colours
+                // include wall, floor and other people; this does not.
+                if (maskColourCheck && game != null && net != null && bestBox.yMin >= 0.01f && bestBox.yMax <= 0.99f)
+                {
+                    float[] sig = new float[6];
+                    Vector3 gain = ColourMath.FrameGains(mchw, frameRing.Size, whiteBalance);
+                    if (maskSegmenter.MaskedSignature(mchw, frameRing.Size, gain, sig)) maskSig = sig;
+                }
+            }
+        }
+
+        if (maskSig != null)
+        {
+            int mid; float md; string mwhy;
+            if (Identify(best, out mid, out md, out mwhy, maskSig))
+            {
+                if (resolvedId >= 0 && mid != resolvedId)
+                {
+                    info.reason = "not sure who (body colours disagree)";
+                    return info;
+                }
+                resolvedId = mid;
+                resolvedWhy = mwhy;
+            }
+            else if (strictMaskIdentity || resolvedId < 0)
+            {
+                info.reason = mwhy.Length > 0 ? mwhy : "not sure who";
+                return info;
             }
         }
 
@@ -437,20 +479,20 @@ public sealed class PersonTargeting : MonoBehaviour
             return info;
         }
 
-        if (best.identityId < 0)
+        if (resolvedId < 0)
         {
-            info.reason = best.reason.Length > 0 ? best.reason : "not sure who";
+            info.reason = resolvedWhy.Length > 0 ? resolvedWhy : "not sure who";
             return info;
         }
-        if (best.identityId == net.MyId)
+        if (resolvedId == net.MyId)
         {
-            info.reason = best.reason.Length > 0 ? best.reason : "THAT IS YOU";
+            info.reason = resolvedWhy.Length > 0 ? resolvedWhy : "THAT IS YOU";
             return info;
         }
 
         info.canHit = true;
-        info.targetId = best.identityId;
-        GameManager.PlayerInfo p = game != null ? game.GetPlayer(best.identityId) : null;
+        info.targetId = resolvedId;
+        GameManager.PlayerInfo p = game != null ? game.GetPlayer(resolvedId) : null;
         if (p != null)
         {
             if (!p.Alive) { info.canHit = false; info.reason = "already out"; }
@@ -489,7 +531,7 @@ public sealed class PersonTargeting : MonoBehaviour
         if (!info.canHit) { Say(false, info.reason.ToUpperInvariant()); return; }
 
         net.ReportHit(info.targetId, info.distance, info.age, info.isHead);
-        Say(true, (info.isHead ? "HEADSHOT " : "HIT ") + info.name + (info.maskUsed ? " (mask)" : ""));
+        Say(true, (info.isHead ? "HEADSHOT " : "HIT ") + info.name + (info.maskUsed ? " (mask" + (info.isHead && !string.IsNullOrEmpty(info.headMethod) ? ", " + info.headMethod : "") + ")" : ""));
     }
 
     void Say(bool hit, string msg)
