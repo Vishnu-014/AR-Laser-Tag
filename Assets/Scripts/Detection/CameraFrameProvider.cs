@@ -80,6 +80,7 @@ public sealed class CameraFrameProvider : MonoBehaviour
 
     private void Awake()
     {
+        if (!Debug.isDebugBuild) showOnScreenDiagnostics = false;   // release builds draw no debug panel
         if (cameraManager == null)
             cameraManager = FindAnyObjectByType<ARCameraManager>();
     }
