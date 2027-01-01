@@ -347,6 +347,17 @@ Status: IMPLEMENTED — Unity compile and device test NOT RUN. Owner asked for: 
 - **Colour: not changed beyond G8** (white balance + position). Zone histograms and colour bands need a longer signature, protocol and scan-flow change; not done blind.
 - Test plan (NOT RUN): HP shows 200 on all phones and 10 body hits are needed; aim at the head and see 40 damage and "HEADSHOT"; host taps REGROUP twice, all phones show the paused screen, FIRE is blocked, timer stops, READY NOW + BACK resumes; radar dots move as players walk (check left/right is not mirrored).
 
+### G10 — Optional real body mask (M3-001/002/004, 2026-12-21, branch `feature/body-mask-segmentation`)
+
+Status: IMPLEMENTED (code only) — NO MODEL FILE ADDED, Unity compile and device test NOT RUN. The game behaves exactly as before until a model file is installed.
+
+- New `PersonMaskSegmenter` (idle without a model). Model is loaded from `Assets/Resources/PersonMask/selfie_segmentation.onnx` (or a ModelAsset assigned in the Inspector) 3 s after start on the CPU backend; input layout NHWC/NCHW is found by trial, output of 1 class (probability or logits), 2 or 6 classes (class 0 = background) is detected from its size. It turns itself off after 3 failed runs.
+- `PersonTargeting`: when FIRE is pressed, the person under the crosshair (found with the normal detector box and outline) is cut out: a square crop of the newest camera picture around the predicted box (8% margin) is scaled to 256x256 and run through the model. If the crosshair is not on the mask (6 mask px forgiveness) the shot says "NOT ON THE BODY"; the headshot test then uses the top 17% of the mask's height instead of the fixed head ellipse. An empty mask is ignored (outline is used). Shot text shows "(mask)". Switch: `PersonTargeting.useMask`.
+- Why a crop: selfie-type models struggle with several similar-sized people in one picture; one person per crop avoids that and keeps cost to one small run per shot.
+- Candidate model (NOT bundled, licence to be checked on the exact file's card): MediaPipe Selfie Segmentation (Apache-2.0, ~250 KB, 256x256), ONNX copy `onnx-community/mediapipe_selfie_segmentation`. Alternatives: PP-HumanSeg Lite (Apache-2.0, 2.3 MB, 398x224, ~30 ms on an Arm CPU in Paddle's table), RTMDet-Ins (Apache-2.0, heavy, Unity support unverified). YOLOv8/YOLO11 segmentation are AGPL-3.0 and are NOT to be used. Record file name, version and licence here when one is added (rule: document every dependency).
+- Limits: selfie models are trained on close, large people; far or partly hidden people may get poor masks (then shots can be refused as "not on the body" — switch `useMask` off if so). Unity supports most ONNX models with opset 7-15. Mask time per shot is unmeasured. The mask is not used for the lock-on box, only when firing.
+- Test plan (NOT RUN): install the model, check Console "Mask model ready"; shoot at the corner of a person's box (empty space) and see "NOT ON THE BODY"; shoot at the body and see "HIT ... (mask)"; shoot at the head for "HEADSHOT"; shoot at someone 10 m away; note ms per shot.
+
 ---
 
 ## 6. Current task details
@@ -464,6 +475,7 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2026-12-21 | Claude | G8 (shared start point READY, position + colour identity, white balance) | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/ready-sync-position-identity` (from `feature/m3-m4-tracking-identity`) | New START POINT guide screen, host READY broadcast (`RDY|n`), per-phone ack in `POS`, tracking flag in `GJOIN`, position mismatch score combined with colour in `PersonTargeting`, grey-world white balance in `ColourMath`/`ClothesScanner`, capsules off in game. | Brace balance only; Unity compile, Android run and accuracy NOT RUN. |
 | 2026-12-21 | Claude | G8b (READY NOW feedback) | IMPLEMENTED — Unity compile and device test NOT RUN | `fix/ready-now-feedback` | Owner reported "nothing happens" on READY NOW. Button was greyed until 2+ players and all phones tracking, with no message. Now always tappable: shows the reason when blocked or "START POINT SENT"; camera falls back to `Camera.main` if the NetManager field is empty. | Brace balance only; NOT RUN. |
 | 2026-12-21 | Claude | G9 (HP 200, headshot, regroup, radar) | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/g9-hp-headshot-radar` | `maxHp` 200, head hit x2 via `SHOT|...|secret|head`, host REGROUP pause screen, radar from shared start point. Speed and colour zones not changed (see G9). | Brace balance only; NOT RUN. |
+| 2026-12-21 | Claude | G10 (optional body mask, M3) | IMPLEMENTED (code only, no model) — Unity compile and device test NOT RUN | `feature/body-mask-segmentation` | `PersonMaskSegmenter` + use in `PersonTargeting.Fire`; model folder README. Idle until an ONNX model is installed. | Brace balance only; NOT RUN. |
 
 ---
 
