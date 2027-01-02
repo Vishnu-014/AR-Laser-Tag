@@ -23,7 +23,7 @@ public static class LaserTagReleaseSetup
     // Set this BEFORE the first upload to Google Play. The package name can never be
     // changed afterwards. Example: "com.yourname.arlasertag". Leave empty to keep the
     // name that is in Player Settings (which must not start with com.example).
-    const string PackageName = "";
+    const string PackageName = "com.vishnu.lasertag";
 
     const string Version = "1.0.0";
     const string GameName = "AR Laser Tag";
