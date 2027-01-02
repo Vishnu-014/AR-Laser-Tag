@@ -377,12 +377,12 @@ Status: IMPLEMENTED (code and documents only) — Unity compile, device test and
 - **Game creates itself:** `GameBootstrap` creates and wires `GameSystems` at start-up when the scene has none, so a build no longer needs editor menu 6 first (menu 6 still works; the bootstrap skips when a `GameManager` exists).
 - **Crash-safe start** (`GameHud.Health.cs`): camera permission request and a "camera is off" message with OPEN SETTINGS; ARCore unsupported / installing messages; tracking-lost message after 3 s during play with the reason in plain words. Skipped in the editor.
 - **Release tooling** (`Assets/Editor/LaserTagReleaseSetup.cs`): menu 7 sets release Player Settings (IL2CPP, ARM64, min API 26, target = highest installed, App Bundle, development off, version 1.0.0, name "AR Laser Tag", app icon `Assets/Icons/AppIcon.png`) and lists what is missing; menu 8 builds `Builds/ARLaserTag-<version>-<code>.aab` only when the package name is not `com.example*`/`com.unity*` and a release keystore is set; menu 9 bumps the version code. `.gitignore` now blocks `*.keystore`, `*.jks`, `/Builds/`.
-- **Store files:** `docs/privacy-policy.html` (needs the owner's email), `docs/STORE_LISTING.md`, `docs/RELEASE_CHECKLIST.md`, icon 512 and feature graphic in `docs/store/`.
+- **Store files:** `docs/production/privacy-policy.html` (needs the owner's email), `docs/production/STORE_LISTING.md`, `docs/production/RELEASE_CHECKLIST.md`, icon 512 and feature graphic in `docs/store/`.
 - **Mask model not in git:** `Assets/Resources/PersonMask/selfie_segmentation.onnx` must be added and committed by the owner (this workspace cannot reach Hugging Face). Without it the G10/G11 mask features are idle. Record the file's licence here when added.
 - **Owner decisions still open:** package name (permanent after first upload; currently `com.example.lasertag`, which Google Play refuses), signing keystore, contact email, screenshots.
 - **External requirements found (checked 2027-01-01, Google Play Console Help):** new apps must target Android 16 (API 36) since 31 Aug 2026; personal developer accounts created after 13 Nov 2023 need a closed test with 12+ opted-in testers for 14 continuous days before production access; one-time registration fee. Not changed by this task.
 - **Not done / limits:** none of G8-G12 has been run on a phone (see each section); the privacy policy and Data safety answers are drafts, not legal advice; the unity analytics built-in module is present in the manifest but no Unity Services package is installed (owner should confirm the Data safety form against the merged Android manifest after the first build); the app uses plain UDP on the local network (unencrypted) and says so in the Data safety suggestions.
-- Test plan (NOT RUN): see `docs/RELEASE_CHECKLIST.md` section 1.
+- Test plan (NOT RUN): see `docs/production/RELEASE_CHECKLIST.md` section 1.
 
 ### G13 — Face detection for real headshots (2027-01-01, branch `feature/face-head-detection`)
 
@@ -394,6 +394,16 @@ Status: IMPLEMENTED (code only) — NO MODEL FILE ADDED, Unity compile and devic
 - Identity: NOT improved by this. `strictMaskIdentity` renamed `requireClearColours`, default OFF (see G11). The remaining "not sure who" refusals come from the colour/position matcher (`matchThreshold` 45, `matchMargin` 12); needs the numbers printed in the refusal text (`me x / them y / pos N deg`) before tuning.
 - Limits: faces are small beyond about 5 m and invisible when the person faces away; expect fallback most of the time at range.
 - Test plan (NOT RUN): add the model; Console shows "Face model ready"; shoot the face of a player facing you at 2, 4 and 8 m and see `HEADSHOT ... (face)`; shoot the chest and see `HIT`; shoot a player facing away and see the fallback tag.
+
+### G14 — Saved clothes scan, screen-awake, production folder
+
+**Status:** IMPLEMENTED — Unity compile and device test NOT RUN.
+- Clothes scan is kept in memory (`GameManager.savedSig`, `HasSavedClothes`) and re-applied on host, join and after each round (`ReapplySavedClothes`). Leaving a game does not re-apply; closing the app clears it. Never written to disk. Button shows CHANGE CLOTHES once scanned.
+- `GameBootstrap` sets `Screen.sleepTimeout = NeverSleep` so the screen does not lock mid-match.
+- `ProjectSettings`: version 1.0.0, product name "AR Laser Tag".
+- All store/release files moved to `docs/production/` (README index, checklist, listing, release notes, privacy policy, `store-assets/`, `screenshots/README.md`). Privacy policy and listing updated: colour numbers are kept only while the app is open.
+- Still owner decisions: package name, keystore, contact email, real screenshots.
+- Test plan (NOT RUN): scan, finish a match, PLAY AGAIN: no new scan asked; close and reopen app: asked again; CHANGE CLOTHES replaces the saved scan; screen stays on for 5 min.
 
 ---
 
@@ -516,6 +526,7 @@ Append a short entry under **Progress log** whenever a meaningful change is made
 | 2027-01-01 | Claude | G11 (head by neck, body-colour identity at fire) | IMPLEMENTED — Unity compile and device test NOT RUN | `fix/head-and-identity` | Neck-based head area in `PersonMaskSegmenter`; fire-time colour check from body pixels in `PersonTargeting`. | Brace balance only; NOT RUN. |
 | 2027-01-01 | Claude | G12 (production candidate, guide animations, release tooling) | IMPLEMENTED — Unity compile, device test and Play upload NOT RUN | `release/production-v1` | Debug tools hidden in release, game bootstraps itself, permission/AR messages, 6-page animated guide, release menus 7-9, store docs and icon. Owner decisions open: package name, keystore, email. | Brace balance only; NOT RUN. |
 | 2027-01-01 | Claude | G13 (face detection for headshots) | IMPLEMENTED (code only, no model) — Unity compile and device test NOT RUN | `feature/face-head-detection` | `FaceHeadDetector` (BlazeFace) used at FIRE for the head area; `requireClearColours` default off. Identity accuracy not changed. | Brace balance only; NOT RUN. |
+| 2027-01-02 | Claude | G14 (saved clothes scan, screen-awake, `docs/production/` folder) | IMPLEMENTED — Unity compile and device test NOT RUN | `feature/keep-clothes-prod-folder` | Scan kept in memory until app closes, screen-awake, version/name, production files gathered in one folder. | Source review and brace check only. |
 
 ---
 

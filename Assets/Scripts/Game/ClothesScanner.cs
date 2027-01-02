@@ -2,8 +2,9 @@ using UnityEngine;
 
 // Lobby step for games with 3 or more players: point the centre ring at the
 // player's shirt and tap CAPTURE, then the same for the trousers. Only six
-// numbers (two colours) are kept. No picture is stored or sent, and the
-// numbers are deleted when the game ends.
+// numbers (two colours) are kept. No picture is stored or sent. The numbers
+// stay in memory while the app is open (so the scan is not repeated for every
+// match) and are gone when the app is closed. They are never written to disk.
 [DisallowMultipleComponent]
 public sealed class ClothesScanner : MonoBehaviour
 {

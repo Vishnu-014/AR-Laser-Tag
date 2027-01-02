@@ -26,14 +26,14 @@ MODES
 - Teams: play together against another team.
 
 FAIR AND SIMPLE
-- Scan your shirt and trousers once so the game can tell players apart.
+- Scan your shirt and trousers once so the game can tell players apart. The scan is remembered until you close the app.
 - Players set a shared start point together, so positions line up.
 - If the phones drift, the host can pause and set the start point again (REGROUP).
 - If the Wi-Fi drops for a moment, you can rejoin your game.
 
 PRIVACY
 - No photos or video are saved or sent anywhere.
-- Clothes colours are kept only as a few numbers and are deleted when the game ends.
+- Clothes colours are kept only as a few numbers, only while the app is open, and are gone when you close the app.
 - No ads. No tracking.
 
 SAFETY
@@ -47,15 +47,15 @@ Games > Action (or Games > Casual)
 ## Tags / keywords to choose
 Augmented reality, Multiplayer, Shooter, Action
 
-## Graphics (already in docs/store/)
-- App icon 512 x 512: `docs/store/icon-512.png`
-- Feature graphic 1024 x 500: `docs/store/feature-graphic-1024x500.png`
-- Phone screenshots: you must take these yourself from a real game (at least 2, ideally 4 to 8): menu, lobby, start point screen, aiming at a friend, radar, scoreboard. Do not add anyone's face without their permission.
+## Graphics (already in docs/production/store-assets/)
+- App icon 512 x 512: `docs/production/store-assets/icon-512.png`
+- Feature graphic 1024 x 500: `docs/production/store-assets/feature-graphic-1024x500.png`
+- Phone screenshots: you must take these yourself from a real game. See `docs/production/screenshots/README.md`.
 
 ## Privacy policy URL
 Use GitHub Pages (free): in the repository go to Settings > Pages > Source: "Deploy from a branch", Branch: `main`, Folder: `/docs`.
-The page will be at `https://vishnu-014.github.io/AR-Laser-Tag/privacy-policy.html`.
-First put your real email address into `docs/privacy-policy.html` (search for `[YOUR CONTACT EMAIL]`).
+The page will be at `https://vishnu-014.github.io/AR-Laser-Tag/production/privacy-policy.html`.
+First put your real email address into `docs/production/privacy-policy.html` (search for `[YOUR CONTACT EMAIL]`).
 
 ## Content rating (IARC questionnaire)
 Answer honestly in Play Console. What the game has: pretend laser tag between real players (no blood, no realistic weapon art, cartoon sci-fi blaster), players in the same game can see each other's callsigns, no chat, no purchases, no ads, no location sharing. Let the questionnaire calculate the rating.

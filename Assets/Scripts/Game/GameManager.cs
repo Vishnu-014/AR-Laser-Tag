@@ -56,6 +56,9 @@ public sealed class GameManager : MonoBehaviour
     public static string TeamName(int team) { return team == 1 ? "RED" : team == 2 ? "BLUE" : ""; }
     public string Message { get; private set; } = "";
     public bool HasMySignature { get; private set; }
+    // The clothes scan is kept in memory for as long as the app is open, so it does not have to be
+    // repeated for every match. Never written to disk. Gone when the app is closed.
+    public bool HasSavedClothes { get; private set; }
     public float[] MySignature { get { return mySig; } }
     public List<PlayerInfo> Roster { get { return roster; } }
     public bool IsHost { get { return net != null && net.CurrentRole == NetManager.Role.Host; } }
@@ -75,6 +78,7 @@ public sealed class GameManager : MonoBehaviour
     readonly List<PlayerInfo> roster = new List<PlayerInfo>();
     readonly Dictionary<int, float[]> hostSigs = new Dictionary<int, float[]>();   // host side
     readonly float[] mySig = new float[6];
+    readonly float[] savedSig = new float[6];      // in memory only, until the app closes
     readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     readonly Dictionary<int, int> frozenTeams = new Dictionary<int, int>();   // host: teams are fixed once the game starts
     float broadcastTimer, sigResendTimer, lastGsTime, searchingSince;
@@ -121,6 +125,7 @@ public sealed class GameManager : MonoBehaviour
         net.ResetPlayers();
         net.StartHost();
         ClearSignatures();
+        ReapplySavedClothes();
         Message = "";
         SetPhase(net.CurrentRole == NetManager.Role.Host ? Phase.Lobby : Phase.Menu);
         if (CurrentPhase == Phase.Menu) Message = "Could not start the room. Is Wi-Fi or the hotspot on?";
@@ -135,6 +140,7 @@ public sealed class GameManager : MonoBehaviour
         lastGsTime = Time.time;
         searchingSince = 0f;
         ClearSignatures();
+        ReapplySavedClothes();
         roster.Clear();
         Message = "";
         SetPhase(net.CurrentRole == NetManager.Role.Client ? Phase.Lobby : Phase.Menu);
@@ -254,6 +260,8 @@ public sealed class GameManager : MonoBehaviour
     public void SetMySignature(float[] sig)
     {
         Array.Copy(sig, mySig, 6);
+        Array.Copy(sig, savedSig, 6);
+        HasSavedClothes = true;
         HasMySignature = true;
         if (IsHost) hostSigs[0] = (float[])sig.Clone();
         else SendSignature();
@@ -367,7 +375,8 @@ public sealed class GameManager : MonoBehaviour
         ReadyPrepare = false;
         net.combatEnabled = false;
         RebuildHostRoster();
-        ClearSignatures();             // clothes numbers are deleted when the game ends
+        ClearSignatures();             // everyone's numbers are cleared for the next round ...
+        ReapplySavedClothes();         // ... and my own saved scan is put back, so no new scan is needed
         RebuildHostRoster();
         SetPhase(Phase.Over);
         Broadcast();
@@ -545,13 +554,27 @@ public sealed class GameManager : MonoBehaviour
             }
         }
 
-        // Round over: delete my own colour numbers too.
-        if (newPhase == Phase.Over && CurrentPhase != Phase.Over) { HasMySignature = false; Array.Clear(mySig, 0, 6); }
-        if (newPhase == Phase.Lobby && CurrentPhase != Phase.Lobby) { HasMySignature = false; Array.Clear(mySig, 0, 6); }
+        // Round over: the active numbers are reset.
+        // (a client puts its saved scan straight back, so it is sent again in the next lobby)
+        if ((newPhase == Phase.Over && CurrentPhase != Phase.Over) || (newPhase == Phase.Lobby && CurrentPhase != Phase.Lobby))
+        {
+            HasMySignature = false; Array.Clear(mySig, 0, 6);
+            ReapplySavedClothes();
+        }
 
         // Time only jumps when it is clearly different, to avoid flicker.
         if (Mathf.Abs(timeLeft - TimeLeft) > 0.6f || newPhase != CurrentPhase) TimeLeft = timeLeft;
         if (newPhase != CurrentPhase) SetPhase(newPhase);
+    }
+
+    // Puts the scan from earlier in this app session back in use (host: into the host list; client: it is
+    // sent to the host by the normal once-a-second resend while in the lobby). Does nothing before the first scan.
+    void ReapplySavedClothes()
+    {
+        if (!HasSavedClothes) return;
+        Array.Copy(savedSig, mySig, 6);
+        HasMySignature = true;
+        if (IsHost) hostSigs[0] = (float[])savedSig.Clone();
     }
 
     void ClearSignatures()

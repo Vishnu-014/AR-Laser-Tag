@@ -341,7 +341,7 @@ public sealed partial class GameHud : MonoBehaviour
             "-  Watch for stairs, roads, walls and people\n" +
             "-  Only play with people who agreed to play\n" +
             "-  The phone is the only blaster. No toy guns\n" +
-            "-  No photos or face data are kept. Clothes colours are numbers, deleted when the game ends",
+            "-  No photos or face data are kept. Clothes colours are just numbers, kept only while the app is open",
             38, TextAnchor.UpperLeft, Color.white, Z, O, new Vector2(40, 30), new Vector2(-40, -30));
         popDelay = 0.1f;
         Btn(safety.transform, "I UNDERSTAND", Green, null, 48, new Vector2(0.12f, 0.15f), new Vector2(0.88f, 0.24f), Z, Z,
@@ -957,7 +957,8 @@ public sealed partial class GameHud : MonoBehaviour
         }
         else info = "Waiting for the host to start";
         if (anyAlike) info += "\nSome players wear similar clothes. Change a shirt or hits may be missed.";
-        if (game.HasMySignature == false) info += needScan ? "\nTap SCAN MY CLOTHES (needed with 3+ players)" : "\nTip: both scan clothes so you cannot hit yourself";
+        if (game.HasMySignature == false) info += needScan ? "\nTap SCAN CLOTHES (needed with 3+ players)" : "\nTip: both scan clothes so you cannot hit yourself";
+        else info += "\nYour clothes are saved until you close the app. Tap CHANGE CLOTHES if you changed your outfit.";
         if (net.Connected && game.Roster.Count >= 3 && !(net.Calibrated && net.ReadyNumber != 0))
             info += "\nTip: tap START POINT (everyone together) so hits also use position.";
         lobbyInfo.text = info;
@@ -966,7 +967,7 @@ public sealed partial class GameHud : MonoBehaviour
         string w;
         startButton.interactable = host && game.CanStart(out w);
         scanButton.interactable = net.Connected;
-        scanButton.GetComponentInChildren<Text>().text = game.HasMySignature ? "SCAN AGAIN" : "SCAN CLOTHES";
+        scanButton.GetComponentInChildren<Text>().text = game.HasMySignature ? "CHANGE CLOTHES" : "SCAN CLOTHES";
         readyButton.interactable = net.Connected;
         readyButton.GetComponentInChildren<Text>().text = net.Calibrated && net.ReadyNumber != 0 ? "START POINT: SET" : "START POINT";
     }
