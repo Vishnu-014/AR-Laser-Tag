@@ -12,6 +12,7 @@ public static class GameBootstrap
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Create()
     {
+        Screen.sleepTimeout = SleepTimeout.NeverSleep;      // the phone must not dim or lock in the middle of a match
         if (Object.FindAnyObjectByType<GameManager>() != null) return;     // the scene already has the game
 
         NetManager net = Object.FindAnyObjectByType<NetManager>();

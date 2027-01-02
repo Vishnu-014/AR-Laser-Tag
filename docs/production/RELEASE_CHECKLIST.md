@@ -13,10 +13,11 @@ Do the steps in order. Tick each one. Nothing on this list has been run by Claud
 
 Use 3 or more Android phones, all with the SAME build (install an APK with "Development Build" ON for testing, so the DBG panel is available).
 
+- [ ] The screen never dims or locks during a 5 minute match.
 - [ ] Every phone opens: safety screen, then the how-to-play guide (first time only), then the menu.
 - [ ] Menu > HOW TO PLAY opens the guide; NEXT/BACK/SKIP work; the animations move.
 - [ ] Host, join with the code, everyone appears in the lobby.
-- [ ] Scan clothes works. START POINT > SHOW ME opens the start point page of the guide.
+- [ ] Scan clothes works. Play a match, then PLAY AGAIN: the lobby still shows your clothes as saved (button says CHANGE CLOTHES) and you are not asked to scan again. Close the app fully and reopen it: it asks again. START POINT > SHOW ME opens the start point page of the guide.
 - [ ] READY NOW: every name shows START POINT SET. BACK. START GAME. 5 second countdown.
 - [ ] Body hit takes 20 HP (200 HP total). Shot beside the shoulder says NOT ON THE BODY.
 - [ ] Headshot says HEADSHOT (mask, neck) and takes 40. Note any HEADSHOT on the chest.
@@ -50,9 +51,9 @@ Write the results in `PROJECT_PLAN.md` (test evidence). Only then can items be m
 
 1. Create a developer account (fee above). Verify your identity.
 2. Create app: name "AR Laser Tag", game, free.
-3. Store listing: text from `docs/STORE_LISTING.md`, icon `docs/store/icon-512.png`, feature graphic `docs/store/feature-graphic-1024x500.png`, your own phone screenshots.
-4. Privacy policy: enable GitHub Pages (steps in `docs/STORE_LISTING.md`), put your real email in `docs/privacy-policy.html` first, paste the URL.
-5. App content: privacy policy, ads (no), app access (no login needed), content rating questionnaire, target audience (13+), data safety (suggestions in `docs/STORE_LISTING.md`).
+3. Store listing: text from `docs/production/STORE_LISTING.md`, icon `docs/production/store-assets/icon-512.png`, feature graphic `docs/production/store-assets/feature-graphic-1024x500.png`, your own phone screenshots.
+4. Privacy policy: enable GitHub Pages (steps in `docs/production/STORE_LISTING.md`), put your real email in `docs/production/privacy-policy.html` first, paste the URL.
+5. App content: privacy policy, ads (no), app access (no login needed), content rating questionnaire, target audience (13+), data safety (suggestions in `docs/production/STORE_LISTING.md`).
 6. Testing > Internal testing: upload the `.aab`, add your own email, install from the test link. Check that it installs and starts.
 7. Personal account after Nov 2023: Testing > Closed testing: upload the same `.aab`, add 12+ testers, wait 14 days, then apply for production access.
 8. Production: create a release, upload, review, roll out.
