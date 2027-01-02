@@ -33,7 +33,11 @@ public sealed class PersonTargeting : MonoBehaviour
     [Tooltip("At FIRE, read the person's clothes colours from body pixels only (needs the mask) and check them again. " +
              "If they disagree with the tracked identity the shot is refused. Unclear colours also refuse when Strict is on.")]
     public bool maskColourCheck = true;
-    public bool strictMaskIdentity = true;
+    [Tooltip("ON: a shot is also refused when the body-pixel colours are unclear. OFF (default): unclear colours fall back to the tracked identity; only a clear disagreement refuses.")]
+    public bool requireClearColours = false;
+    [Tooltip("Optional face detector. Finds the real head so HEADSHOT means the crosshair is on the head. Idle when no face model file is installed.")]
+    public FaceHeadDetector faceDetector;
+    public bool useFace = true;
     public GameManager game;
     public NetManager net;
     public Camera arCamera;
@@ -85,7 +89,7 @@ public sealed class PersonTargeting : MonoBehaviour
         public bool isTeammate;
         public bool isHead;        // the crosshair is on the head (double damage)
         public bool maskUsed;      // the answer came from the body mask, not only the outline
-        public string headMethod;  // "neck" or "fallback" when the mask decided the head area
+        public string headMethod;  // "face", "neck" or "fallback": what decided the head area
         public Rect box;           // viewport 0..1, origin top-left (moved forward for delay)
         public string reason;      // why not, when canHit is false
     }
@@ -110,6 +114,8 @@ public sealed class PersonTargeting : MonoBehaviour
         if (arCamera == null) arCamera = Camera.main;
         if (maskSegmenter == null) maskSegmenter = GetComponent<PersonMaskSegmenter>();
         if (maskSegmenter == null) maskSegmenter = gameObject.AddComponent<PersonMaskSegmenter>();   // idle until a model file is present
+        if (faceDetector == null) faceDetector = GetComponent<FaceHeadDetector>();
+        if (faceDetector == null) faceDetector = gameObject.AddComponent<FaceHeadDetector>();         // idle until a model file is present
         CameraFrameProvider provider = FindAnyObjectByType<CameraFrameProvider>();
         if (provider != null) provider.SetTargetCaptureFps(captureFps);
     }
@@ -424,6 +430,19 @@ public sealed class PersonTargeting : MonoBehaviour
         string resolvedWhy = best.reason;
         float[] maskSig = null;
 
+        // Face: where is the real head? Only on FIRE. A found face decides the headshot; no face = keep the answer below.
+        bool faceKnown = false, faceHead = false;
+        if (useMaskNow && useFace && faceDetector != null && faceDetector.Ready && frameRing != null)
+        {
+            float[] fchw; Rect fvis; float fage;
+            if (frameRing.TryGet(-1, out fchw, out fvis, out fage) && fage < 0.6f &&
+                faceDetector.Detect(fchw, frameRing.Size, CameraFrameRing.ViewportToImage(bestBox, fvis)))
+            {
+                faceKnown = true;
+                faceHead = faceDetector.HeadContains(new Vector2(fvis.x + 0.5f * fvis.width, fvis.y + 0.5f * fvis.height));
+            }
+        }
+
         // Real body mask: the outline above is generous; the mask says whether the
         // crosshair is really on the person (and whether it is on the head).
         if (useMaskNow && useMask && maskSegmenter != null && maskSegmenter.Ready && frameRing != null)
@@ -453,6 +472,8 @@ public sealed class PersonTargeting : MonoBehaviour
             }
         }
 
+        if (faceKnown) { info.isHead = faceHead; info.headMethod = "face"; }
+
         if (maskSig != null)
         {
             int mid; float md; string mwhy;
@@ -466,7 +487,7 @@ public sealed class PersonTargeting : MonoBehaviour
                 resolvedId = mid;
                 resolvedWhy = mwhy;
             }
-            else if (strictMaskIdentity || resolvedId < 0)
+            else if (requireClearColours || resolvedId < 0)
             {
                 info.reason = mwhy.Length > 0 ? mwhy : "not sure who";
                 return info;
@@ -531,7 +552,9 @@ public sealed class PersonTargeting : MonoBehaviour
         if (!info.canHit) { Say(false, info.reason.ToUpperInvariant()); return; }
 
         net.ReportHit(info.targetId, info.distance, info.age, info.isHead);
-        Say(true, (info.isHead ? "HEADSHOT " : "HIT ") + info.name + (info.maskUsed ? " (mask" + (info.isHead && !string.IsNullOrEmpty(info.headMethod) ? ", " + info.headMethod : "") + ")" : ""));
+        string how = info.maskUsed ? "mask" : "";
+        if (info.isHead && !string.IsNullOrEmpty(info.headMethod)) how = how.Length > 0 ? how + ", " + info.headMethod : info.headMethod;
+        Say(true, (info.isHead ? "HEADSHOT " : "HIT ") + info.name + (how.Length > 0 ? " (" + how + ")" : ""));
     }
 
     void Say(bool hit, string msg)
