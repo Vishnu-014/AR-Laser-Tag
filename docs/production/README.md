@@ -5,6 +5,7 @@ Everything needed to publish AR Laser Tag on Google Play lives here.
 | What | File |
 |---|---|
 | Step-by-step release guide | `RELEASE_CHECKLIST.md` |
+| Create and use the signing keystore | `KEYSTORE.md` |
 | Store text (title, descriptions, data safety answers) | `STORE_LISTING.md` |
 | What's new text for version 1.0.0 | `RELEASE_NOTES.md` |
 | Privacy policy (publish with GitHub Pages) | `privacy-policy.html` |
@@ -16,4 +17,4 @@ Everything needed to publish AR Laser Tag on Google Play lives here.
 Privacy policy link after enabling GitHub Pages (main branch, /docs folder):
 `https://vishnu-014.github.io/AR-Laser-Tag/production/privacy-policy.html`
 
-Still needed from the owner: package name, signing keystore (keep a backup, never commit it), contact email in the privacy policy, real screenshots.
+Package name: `com.vishnu.lasertag` (set). Still needed from the owner: signing keystore (follow `KEYSTORE.md`, keep a backup, never commit it), contact email in the privacy policy, real screenshots.

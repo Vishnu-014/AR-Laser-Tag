@@ -17,7 +17,7 @@ public static class LaserTagSetup
     {
         PlayerSettings.companyName = "LaserTagDev";
         PlayerSettings.productName = "LaserTag";
-        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.example.lasertag");
+        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.vishnu.lasertag");
 
         // ARCore needs OpenGLES3 only and 64-bit ARM.
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
