@@ -395,6 +395,15 @@ Status: IMPLEMENTED (code only) — NO MODEL FILE ADDED, Unity compile and devic
 - Limits: faces are small beyond about 5 m and invisible when the person faces away; expect fallback most of the time at range.
 - Test plan (NOT RUN): add the model; Console shows "Face model ready"; shoot the face of a player facing you at 2, 4 and 8 m and see `HEADSHOT ... (face)`; shoot the chest and see `HIT`; shoot a player facing away and see the fallback tag.
 
+### Model files added to the repo (2027-01-02, PRs #13 and #14)
+
+| File | Size | Source | Licence | Used by |
+|---|---|---|---|---|
+| `Assets/Resources/PersonMask/selfie_segmentation.onnx` | 462,352 bytes (float32) | `onnx-community/mediapipe_selfie_segmentation` (Hugging Face), `onnx/model.onnx` renamed | Apache-2.0 per the owner's earlier research; owner to confirm on the model card | `PersonMaskSegmenter` (G10/G11) |
+| `Assets/Resources/FaceDetect/blaze_face_short_range.onnx` | 418,465 bytes | `unity/inference-engine-blaze-face` (Hugging Face), `models/` | Apache-2.0 per that model card; owner to confirm | `FaceHeadDetector` (G13) |
+
+Status: files committed, Unity import and phone run NOT RUN. Expected Console lines after a rebuild: `[PersonMaskSegmenter] Mask model ready`, `[FaceHeadDetector] Face model ready`. `model_int8.onnx` (a quantised mask variant, not loadable by name) was added in #13 and removed in #14.
+
 ---
 
 ## 6. Current task details
